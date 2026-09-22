@@ -1,0 +1,9 @@
+Discovered 8 tools via tools/list (real discovery, no hardcoding):
+  - get_playbook_clause  (server: clause-search)
+  - search_similar_contracts  (server: clause-search)
+  - draft_redline  (server: clause-search)
+  - list_required_clause_types  (server: clause-search)
+  - flag_missing_clause  (server: clause-search)
+  - lookup_contract  (server: contract-repository)
+  - get_effective_date  (server: contract-repository)
+  - get_amendment_chain  (server: contract-repository)
