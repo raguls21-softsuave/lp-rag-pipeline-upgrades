@@ -1,0 +1,16 @@
+diff --git a/agent_loops/week9/mcp_config.json b/agent_loops/week9/mcp_config.json
+index bdf71ec..d9edac4 100644
+--- a/agent_loops/week9/mcp_config.json
++++ b/agent_loops/week9/mcp_config.json
+@@ -4,6 +4,11 @@
+       "name": "clause-search",
+       "command": "D:/Personal/Learning_stuffs/RAG_SS/Rag/.venv/Scripts/python.exe",
+       "args": ["-m", "week9.servers.clause_search_server"]
++    },
++    {
++      "name": "contract-repository",
++      "command": "D:/Personal/Learning_stuffs/RAG_SS/Rag/.venv/Scripts/python.exe",
++      "args": ["-m", "week9.servers.contract_repository_server"]
+     }
+   ]
+ }
