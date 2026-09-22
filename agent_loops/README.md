@@ -1,4 +1,11 @@
-# Legal Contract Review Agent — Track F (Week 7 & 8, Module 4)
+# Legal Contract Review Agent — Track F (Weeks 7-10)
+
+**Weeks 8-10's Task Set F practicals (agent failure modes/trajectory
+evals, MCP, multi-agent/A2A) live in `week8/`, `week9/`, `week10/` — see
+[`WEEKS_8_9_10_REPORT.md`](WEEKS_8_9_10_REPORT.md) for the full report,
+real measured numbers, and how to run each piece yourself.** Everything
+below this line documents the original Week 7/8 build those three
+practicals extend.
 
 Lives inside the `Rag` project (`Rag/agent_loops/`) alongside `Rag/evals/`,
 which covers Week 5 (error analysis) and Week 6 (evals) for the same
