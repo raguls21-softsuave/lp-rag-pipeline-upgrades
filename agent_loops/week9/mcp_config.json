@@ -4,6 +4,11 @@
       "name": "clause-search",
       "command": "D:/Personal/Learning_stuffs/RAG_SS/Rag/.venv/Scripts/python.exe",
       "args": ["-m", "week9.servers.clause_search_server"]
+    },
+    {
+      "name": "contract-repository",
+      "command": "D:/Personal/Learning_stuffs/RAG_SS/Rag/.venv/Scripts/python.exe",
+      "args": ["-m", "week9.servers.contract_repository_server"]
     }
   ]
 }
