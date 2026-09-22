@@ -73,8 +73,8 @@ class GroqLLMClient(LLMClient):
 
     @retry(
         retry=retry_if_exception_type(_RETRYABLE_EXCEPTIONS),
-        stop=stop_after_attempt(6),
-        wait=wait_exponential(multiplier=1, min=2, max=30),
+        stop=stop_after_attempt(20),
+        wait=wait_exponential(multiplier=1, min=2, max=45),
         before_sleep=before_sleep_log(_logger, logging.WARNING),
         reraise=True,
     )

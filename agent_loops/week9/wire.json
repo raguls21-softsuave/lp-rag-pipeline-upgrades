@@ -1,0 +1,30 @@
+[
+  {
+    "direction": "client -> server",
+    "raw": "{\"jsonrpc\": \"2.0\", \"id\": 1, \"method\": \"initialize\", \"params\": {\"protocolVersion\": \"2025-06-18\", \"capabilities\": {}, \"clientInfo\": {\"name\": \"week9-wire-capture\", \"version\": \"0.1\"}}}"
+  },
+  {
+    "direction": "server -> client",
+    "raw": "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"capabilities\":{\"experimental\":{},\"prompts\":{\"listChanged\":false},\"resources\":{\"listChanged\":false,\"subscribe\":false},\"tools\":{\"listChanged\":false}},\"protocolVersion\":\"2025-06-18\",\"serverInfo\":{\"name\":\"contract-repository\",\"version\":\"\"}}}"
+  },
+  {
+    "direction": "client -> server",
+    "raw": "{\"jsonrpc\": \"2.0\", \"method\": \"notifications/initialized\"}"
+  },
+  {
+    "direction": "client -> server",
+    "raw": "{\"jsonrpc\": \"2.0\", \"id\": 2, \"method\": \"tools/list\", \"params\": {}}"
+  },
+  {
+    "direction": "server -> client",
+    "raw": "{\"jsonrpc\":\"2.0\",\"id\":2,\"result\":{\"tools\":[{\"description\":\"Look up a contract's basic record by its contract id (e.g.\\n'MSA-2021-0142'). Returns effective_date, current clause_count, and\\nthe number of amendments on file. Use get_amendment_chain for the\\nfull amendment history.\",\"inputSchema\":{\"properties\":{\"contract_id\":{\"title\":\"Contract Id\",\"type\":\"string\"}},\"required\":[\"contract_id\"],\"type\":\"object\",\"title\":\"lookup_contractArguments\"},\"name\":\"lookup_contract\"},{\"description\":\"Get a contract's original effective date. This is the BASE\\ncontract's date -- it does not account for amendments; call\\nget_amendment_chain separately to check whether a later amendment\\nsupersedes a specific clause as of a given date.\",\"inputSchema\":{\"properties\":{\"contract_id\":{\"title\":\"Contract Id\",\"type\":\"string\"}},\"required\":[\"contract_id\"],\"type\":\"object\",\"title\":\"get_effective_dateArguments\"},\"name\":\"get_effective_date\"},{\"description\":\"Get the full amendment history for a contract, in effective-date\\norder. A clause reference that only makes sense under a later\\namendment (e.g. 'clause 12' on MSA-2021-0142, added by Amendment 2\\neffective 2023-06-01) will not exist in the base contract -- check\\nthis chain BEFORE concluding a clause number is invalid; a clause\\nthat predates the amendment that introduced it is a date problem,\\nnot a missing-clause problem.\",\"inputSchema\":{\"properties\":{\"contract_id\":{\"title\":\"Contract Id\",\"type\":\"string\"}},\"required\":[\"contract_id\"],\"type\":\"object\",\"title\":\"get_amendment_chainArguments\"},\"name\":\"get_amendment_chain\"}]}}"
+  },
+  {
+    "direction": "client -> server",
+    "raw": "{\"jsonrpc\": \"2.0\", \"id\": 3, \"method\": \"tools/call\", \"params\": {\"name\": \"get_amendment_chain\", \"arguments\": {\"contract_id\": \"MSA-2021-0142\"}}}"
+  },
+  {
+    "direction": "server -> client",
+    "raw": "{\"jsonrpc\":\"2.0\",\"id\":3,\"result\":{\"content\":[{\"text\":\"{\\n  \\\"found\\\": true,\\n  \\\"contract_id\\\": \\\"MSA-2021-0142\\\",\\n  \\\"amendments\\\": [\\n    {\\n      \\\"amendment_id\\\": \\\"Amendment 1\\\",\\n      \\\"effective_date\\\": \\\"2022-01-15\\\",\\n      \\\"summary\\\": \\\"Updated payment terms (clause 6) from net-30 to net-45.\\\"\\n    },\\n    {\\n      \\\"amendment_id\\\": \\\"Amendment 2\\\",\\n      \\\"effective_date\\\": \\\"2023-06-01\\\",\\n      \\\"summary\\\": \\\"Added clause 12 (data processing addendum reference); clauses now run 1-12 as of this date.\\\"\\n    }\\n  ]\\n}\",\"type\":\"text\"}],\"isError\":false}}"
+  }
+]

@@ -214,23 +214,44 @@ def run_case(agent, case: EvalCase, playbook_keys: set[str]) -> CaseRow:
     )
 
 
-def run_batch(agent_factory, label: str) -> list[CaseRow]:
+def run_batch(agent_factory, label: str, resume: bool = True) -> list[CaseRow]:
+    """Saves a partial-results file after every case (not just at the
+    end), and can resume from it -- this Groq key's free-tier TPM cap
+    (8000) is tight enough for a multi-step agent loop that a single
+    exhausted-retry crash losing all prior progress is a real risk worth
+    designing around, not a hypothetical."""
     import time
 
     from domain.playbook_data import PLAYBOOK
     playbook_keys = set(PLAYBOOK.keys())
 
-    rows = []
+    RESULTS_DIR.mkdir(exist_ok=True)
+    partial_path = RESULTS_DIR / f"{label}.partial.json"
+
+    done: dict[str, CaseRow] = {}
+    if resume and partial_path.exists():
+        raw = json.loads(partial_path.read_text(encoding="utf-8"))
+        for r in raw:
+            done[r["case_id"]] = CaseRow(**r)
+        print(f"[{label}] resuming: {len(done)} case(s) already completed: {sorted(done)}")
+
+    rows: list[CaseRow] = []
     for i, case in enumerate(CASES):
-        if i > 0:
+        if case.id in done:
+            print(f"[{label}] skipping {case.id} (already done)")
+            rows.append(done[case.id])
+            continue
+        if rows:
             time.sleep(8)  # this Groq key's TPM cap (8000) is tight for a multi-step agent loop
         agent = agent_factory()  # fresh reviewer per case (fresh redline/step state)
-        print(f"[{label}] running {case.id} ...")
+        print(f"[{label}] running {case.id} ...", flush=True)
         row = run_case(agent, case, playbook_keys)
-        print(f"  tools={row.actual_tools}")
+        print(f"  tools={row.actual_tools}", flush=True)
         print(f"  tool_choice_accuracy={row.tool_choice_accuracy:.2f} step_efficiency={row.step_efficiency:.2f} "
-              f"outcome_ok={row.outcome_ok} trajectory_ok={row.trajectory_ok} modes={row.modes}")
+              f"outcome_ok={row.outcome_ok} trajectory_ok={row.trajectory_ok} modes={row.modes}", flush=True)
         rows.append(row)
+        partial_path.write_text(json.dumps([asdict(r) for r in rows], indent=2), encoding="utf-8")
+
     return rows
 
 
