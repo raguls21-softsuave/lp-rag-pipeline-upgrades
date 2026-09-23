@@ -100,13 +100,27 @@ class SearchDocumentsTool(Tool):
         return self._all_hits
 
 
-def ask_with_agent_loop(question: str, max_steps: int = 4, max_cost_usd: float = 0.05) -> dict:
+def ask_with_agent_loop(
+    question: str,
+    retriever: RetrievalService | None = None,
+    max_steps: int = 4,
+    max_cost_usd: float = 0.05,
+) -> dict:
     """Same return shape as rag_service.ask() (answer/refused/sources/
     retrieved/invalid_citations/usage), plus tool_call_sequence and
     steps_taken/stopped_reason so a caller can tell this apart from the
-    fixed-sequence version and see the loop actually looped."""
+    fixed-sequence version and see the loop actually looped.
+
+    `retriever` should be the app's ALREADY-CONSTRUCTED shared instance
+    (src.services.shared.rag_service.retriever) whenever one exists --
+    Qdrant's embedded local mode allows only one client per storage
+    folder per process, so building a second RetrievalService() here
+    while the shared one is already open raises "Storage folder .qdrant
+    is already accessed by another instance". Only construct a fresh one
+    (the `or RetrievalService()` fallback) for standalone/test usage
+    where no shared instance exists yet."""
     llm = GroqLLMClient()
-    tool = SearchDocumentsTool(RetrievalService())
+    tool = SearchDocumentsTool(retriever or RetrievalService())
     registry = ToolRegistry([tool])
     budget = StepAndCostBudget(max_steps=max_steps, max_cost_usd=max_cost_usd)
 

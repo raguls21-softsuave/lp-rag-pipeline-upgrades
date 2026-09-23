@@ -135,7 +135,7 @@ async def chat_agent(request: ChatRequest):
 
     require_index()
 
-    result = ask_with_agent_loop(question)
+    result = ask_with_agent_loop(question, retriever=rag_service.retriever)
 
     return {
         "answer": result["answer"],
