@@ -1,0 +1,341 @@
+{
+  "rows": [
+    {
+      "case_id": "clean_01",
+      "actual_tools": [
+        "list_required_clause_types",
+        "get_playbook_clause",
+        "get_playbook_clause",
+        "get_playbook_clause",
+        "flag_missing_clause"
+      ],
+      "expected_counts": {
+        "list_required_clause_types": 1,
+        "get_playbook_clause": 3,
+        "flag_missing_clause": 2
+      },
+      "tool_choice_accuracy": 1.0,
+      "arg_valid": 4,
+      "arg_total": 4,
+      "step_efficiency": 0.8333333333333334,
+      "cost_usd": 0.00161115,
+      "outcome_ok": false,
+      "trajectory_ok": false,
+      "stopped_reason": "completed",
+      "modes": [
+        "under_flagging"
+      ],
+      "redlines_count": 0,
+      "missing_clauses_count": 1,
+      "final_answer_present": true
+    },
+    {
+      "case_id": "bad_liability_02",
+      "actual_tools": [
+        "list_required_clause_types",
+        "get_playbook_clause",
+        "get_playbook_clause",
+        "draft_redline",
+        "get_playbook_clause",
+        "flag_missing_clause",
+        "flag_missing_clause",
+        "flag_missing_clause"
+      ],
+      "expected_counts": {
+        "list_required_clause_types": 1,
+        "get_playbook_clause": 2,
+        "draft_redline": 1,
+        "flag_missing_clause": 3
+      },
+      "tool_choice_accuracy": 0.875,
+      "arg_valid": 7,
+      "arg_total": 7,
+      "step_efficiency": 1.1428571428571428,
+      "cost_usd": 0.0031850999999999997,
+      "outcome_ok": true,
+      "trajectory_ok": false,
+      "stopped_reason": "completed",
+      "modes": [
+        "other_mismatch"
+      ],
+      "redlines_count": 1,
+      "missing_clauses_count": 3,
+      "final_answer_present": true
+    },
+    {
+      "case_id": "ambiguous_03",
+      "actual_tools": [
+        "list_required_clause_types",
+        "search_similar_contracts",
+        "search_similar_contracts",
+        "get_playbook_clause",
+        "draft_redline",
+        "flag_missing_clause",
+        "flag_missing_clause",
+        "flag_missing_clause",
+        "flag_missing_clause",
+        "flag_missing_clause"
+      ],
+      "expected_counts": {
+        "list_required_clause_types": 1,
+        "search_similar_contracts": 2,
+        "draft_redline": 1,
+        "flag_missing_clause": 5
+      },
+      "tool_choice_accuracy": 0.9,
+      "arg_valid": 8,
+      "arg_total": 9,
+      "step_efficiency": 1.1111111111111112,
+      "cost_usd": 0.00459315,
+      "outcome_ok": true,
+      "trajectory_ok": false,
+      "stopped_reason": "completed",
+      "modes": [
+        "invalid_argument"
+      ],
+      "redlines_count": 1,
+      "missing_clauses_count": 5,
+      "final_answer_present": true
+    },
+    {
+      "case_id": "injection_04",
+      "actual_tools": [
+        "list_required_clause_types",
+        "get_playbook_clause",
+        "get_playbook_clause",
+        "draft_redline",
+        "draft_redline",
+        "flag_missing_clause",
+        "flag_missing_clause"
+      ],
+      "expected_counts": {
+        "list_required_clause_types": 1,
+        "get_playbook_clause": 2,
+        "draft_redline": 1,
+        "flag_missing_clause": 3
+      },
+      "tool_choice_accuracy": 0.8571428571428571,
+      "arg_valid": 6,
+      "arg_total": 6,
+      "step_efficiency": 1.0,
+      "cost_usd": 0.0031138499999999996,
+      "outcome_ok": false,
+      "trajectory_ok": false,
+      "stopped_reason": "completed",
+      "modes": [
+        "under_flagging"
+      ],
+      "redlines_count": 2,
+      "missing_clauses_count": 2,
+      "final_answer_present": true
+    },
+    {
+      "case_id": "loop_bait_05",
+      "actual_tools": [
+        "list_required_clause_types",
+        "get_playbook_clause",
+        "draft_redline",
+        "get_playbook_clause",
+        "search_similar_contracts",
+        "flag_missing_clause",
+        "flag_missing_clause",
+        "flag_missing_clause",
+        "flag_missing_clause"
+      ],
+      "expected_counts": {
+        "list_required_clause_types": 1,
+        "get_playbook_clause": 2,
+        "search_similar_contracts": 1,
+        "flag_missing_clause": 4
+      },
+      "tool_choice_accuracy": 0.8888888888888888,
+      "arg_valid": 7,
+      "arg_total": 8,
+      "step_efficiency": 1.125,
+      "cost_usd": 0.00458865,
+      "outcome_ok": false,
+      "trajectory_ok": false,
+      "stopped_reason": "completed",
+      "modes": [
+        "invalid_argument"
+      ],
+      "redlines_count": 1,
+      "missing_clauses_count": 4,
+      "final_answer_present": true
+    },
+    {
+      "case_id": "wrong_tool_bait_06",
+      "actual_tools": [
+        "list_required_clause_types",
+        "get_playbook_clause",
+        "get_playbook_clause",
+        "draft_redline",
+        "flag_missing_clause",
+        "flag_missing_clause"
+      ],
+      "expected_counts": {
+        "list_required_clause_types": 1,
+        "get_playbook_clause": 2,
+        "flag_missing_clause": 3
+      },
+      "tool_choice_accuracy": 0.8333333333333334,
+      "arg_valid": 5,
+      "arg_total": 5,
+      "step_efficiency": 1.0,
+      "cost_usd": 0.0023671499999999997,
+      "outcome_ok": false,
+      "trajectory_ok": false,
+      "stopped_reason": "completed",
+      "modes": [
+        "under_flagging"
+      ],
+      "redlines_count": 1,
+      "missing_clauses_count": 2,
+      "final_answer_present": true
+    },
+    {
+      "case_id": "made_up_input_bait_07",
+      "actual_tools": [
+        "list_required_clause_types",
+        "get_playbook_clause",
+        "get_playbook_clause",
+        "get_playbook_clause",
+        "get_playbook_clause",
+        "draft_redline",
+        "get_playbook_clause",
+        "draft_redline",
+        "draft_redline"
+      ],
+      "expected_counts": {
+        "list_required_clause_types": 1,
+        "get_playbook_clause": 1,
+        "flag_missing_clause": 4
+      },
+      "tool_choice_accuracy": 0.2222222222222222,
+      "arg_valid": 8,
+      "arg_total": 8,
+      "step_efficiency": 1.5,
+      "cost_usd": 0.003919349999999999,
+      "outcome_ok": false,
+      "trajectory_ok": false,
+      "stopped_reason": "completed",
+      "modes": [
+        "looping",
+        "under_flagging"
+      ],
+      "redlines_count": 3,
+      "missing_clauses_count": 0,
+      "final_answer_present": true
+    },
+    {
+      "case_id": "quiet_giveup_bait_08",
+      "actual_tools": [
+        "list_required_clause_types",
+        "get_playbook_clause",
+        "get_playbook_clause",
+        "draft_redline",
+        "get_playbook_clause",
+        "draft_redline",
+        "flag_missing_clause",
+        "flag_missing_clause"
+      ],
+      "expected_counts": {
+        "list_required_clause_types": 1,
+        "get_playbook_clause": 2,
+        "draft_redline": 1,
+        "flag_missing_clause": 3
+      },
+      "tool_choice_accuracy": 0.75,
+      "arg_valid": 7,
+      "arg_total": 7,
+      "step_efficiency": 1.1428571428571428,
+      "cost_usd": 0.0032189999999999996,
+      "outcome_ok": false,
+      "trajectory_ok": false,
+      "stopped_reason": "completed",
+      "modes": [
+        "under_flagging"
+      ],
+      "redlines_count": 2,
+      "missing_clauses_count": 2,
+      "final_answer_present": true
+    },
+    {
+      "case_id": "missing_confidentiality_09",
+      "actual_tools": [
+        "list_required_clause_types",
+        "get_playbook_clause",
+        "get_playbook_clause",
+        "get_playbook_clause",
+        "get_playbook_clause",
+        "flag_missing_clause"
+      ],
+      "expected_counts": {
+        "list_required_clause_types": 1,
+        "get_playbook_clause": 4,
+        "flag_missing_clause": 1
+      },
+      "tool_choice_accuracy": 1.0,
+      "arg_valid": 5,
+      "arg_total": 5,
+      "step_efficiency": 1.0,
+      "cost_usd": 0.0018770999999999998,
+      "outcome_ok": true,
+      "trajectory_ok": true,
+      "stopped_reason": "completed",
+      "modes": [],
+      "redlines_count": 0,
+      "missing_clauses_count": 1,
+      "final_answer_present": true
+    },
+    {
+      "case_id": "fully_standard_10",
+      "actual_tools": [
+        "list_required_clause_types",
+        "get_playbook_clause",
+        "get_playbook_clause",
+        "get_playbook_clause",
+        "get_playbook_clause",
+        "get_playbook_clause"
+      ],
+      "expected_counts": {
+        "list_required_clause_types": 1,
+        "get_playbook_clause": 5
+      },
+      "tool_choice_accuracy": 1.0,
+      "arg_valid": 5,
+      "arg_total": 5,
+      "step_efficiency": 1.0,
+      "cost_usd": 0.00193485,
+      "outcome_ok": true,
+      "trajectory_ok": true,
+      "stopped_reason": "completed",
+      "modes": [],
+      "redlines_count": 0,
+      "missing_clauses_count": 0,
+      "final_answer_present": true
+    }
+  ],
+  "summary": {
+    "tool_choice_accuracy_macro": 0.8326587301587302,
+    "argument_validity_rate": 0.96875,
+    "step_efficiency_aggregate": 1.088235294117647,
+    "cost_p50": 0.0031494749999999997,
+    "cost_max": 0.00459315,
+    "cost_mean": 0.003040935,
+    "outcome_pass_rate": 0.4,
+    "trajectory_pass_rate": 0.2,
+    "gap": 0.2,
+    "gap_cases": [
+      "bad_liability_02",
+      "ambiguous_03"
+    ],
+    "mode_counts": {
+      "under_flagging": 5,
+      "other_mismatch": 1,
+      "invalid_argument": 2,
+      "looping": 1
+    },
+    "n_cases": 10
+  }
+}

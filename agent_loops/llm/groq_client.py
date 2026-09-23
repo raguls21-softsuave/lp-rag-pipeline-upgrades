@@ -27,6 +27,8 @@ import logging
 import os
 
 import groq
+import re
+
 from groq import Groq
 from tenacity import (
     retry,
@@ -51,6 +53,28 @@ _logger = logging.getLogger(__name__)
 # agent loop and each 429 is transient, not a real error.
 _RETRYABLE_EXCEPTIONS = (groq.RateLimitError, groq.APIConnectionError, groq.InternalServerError)
 
+# Groq's 429 body states its OWN suggested wait, e.g. "Please try again
+# in 45.2ms." or "Please try again in 19m3.936s." -- and that number is
+# categorically different depending on which limit tripped: a per-MINUTE
+# cap (TPM) needs a few seconds; the per-DAY cap (TPD) needs many
+# minutes. Blind exponential backoff (capped at ~45s) survives the first
+# kind fine but reliably loses to the second -- it exhausts every retry
+# attempt while still short of the real wait needed. Parsing Groq's own
+# number and sleeping exactly that (plus a small buffer) survives both.
+_WAIT_PATTERN = re.compile(r"try again in (?:(\d+)m)?([\d.]+)s")
+_MAX_WAIT_SECONDS = 25 * 60  # refuse to sleep longer than this per attempt
+
+
+def _wait_for_groq_retry(retry_state) -> float:
+    exc = retry_state.outcome.exception() if retry_state.outcome else None
+    message = str(exc) if exc else ""
+    match = _WAIT_PATTERN.search(message)
+    if match:
+        minutes = float(match.group(1) or 0)
+        seconds = float(match.group(2))
+        return min(minutes * 60 + seconds + 2, _MAX_WAIT_SECONDS)  # +2s buffer past Groq's own estimate
+    return wait_exponential(multiplier=1, min=2, max=45)(retry_state)
+
 
 def _to_openai_tool_schema(anthropic_schema: dict) -> dict:
     """AgentReviewer's ToolRegistry.schemas() returns Anthropic-format tool
@@ -73,8 +97,8 @@ class GroqLLMClient(LLMClient):
 
     @retry(
         retry=retry_if_exception_type(_RETRYABLE_EXCEPTIONS),
-        stop=stop_after_attempt(20),
-        wait=wait_exponential(multiplier=1, min=2, max=45),
+        stop=stop_after_attempt(8),  # each wait can now be minutes long, not seconds -- fewer attempts needed
+        wait=_wait_for_groq_retry,
         before_sleep=before_sleep_log(_logger, logging.WARNING),
         reraise=True,
     )
