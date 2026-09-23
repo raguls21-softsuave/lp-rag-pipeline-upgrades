@@ -2,311 +2,281 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Insurance Claims RAG</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Ask questions about your legal contracts">
+<title>Clausewise | Legal Contracts Assistant</title>
 <style>
   :root {
-    color-scheme: light dark;
-    --bg: #f5f5f4;
-    --card: #ffffff;
-    --text: #1c1c1c;
-    --muted: #6b6b6b;
-    --border: #ddd;
-    --accent: #2f5d50;
-    --accent-text: #ffffff;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #1a1a1a;
-      --card: #242424;
-      --text: #eaeaea;
-      --muted: #999;
-      --border: #3a3a3a;
-      --accent: #4f9d87;
-      --accent-text: #0d0d0d;
-    }
+    color-scheme: light;
+    --bg: #f4f7f6;
+    --panel: #fff;
+    --ink: #17231f;
+    --muted: #6f7d77;
+    --line: #dfe8e3;
+    --brand: #176b55;
+    --brand-dark: #0f513f;
+    --soft: #e7f3ee;
+    --user: #176b55;
+    --shadow: 0 20px 55px rgba(24, 62, 49, .10);
   }
   * { box-sizing: border-box; }
   body {
-    margin: 0;
-    font-family: -apple-system, Segoe UI, Roboto, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    display: flex;
-    justify-content: center;
-    padding: 40px 16px;
+    margin: 0; min-height: 100vh; background: var(--bg); color: var(--ink);
+    font: 15px/1.5 Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif;
   }
-  main {
-    width: 100%;
-    max-width: 640px;
-  }
-  h1 {
-    font-size: 1.3rem;
-    margin: 0 0 4px;
-  }
-  p.subtitle {
-    color: var(--muted);
-    margin: 0 0 24px;
-    font-size: 0.9rem;
-  }
-  .card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 20px;
-    margin-bottom: 16px;
-  }
-  textarea {
-    width: 100%;
-    min-height: 70px;
-    padding: 10px 12px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    background: var(--bg);
-    color: var(--text);
-    font-size: 1rem;
-    font-family: inherit;
-    resize: vertical;
-  }
-  .row {
-    display: flex;
-    gap: 8px;
-    margin-top: 10px;
-    align-items: center;
-  }
-  button {
-    border: none;
-    border-radius: 8px;
-    padding: 10px 16px;
-    font-size: 0.9rem;
-    cursor: pointer;
-    font-family: inherit;
-  }
-  button.primary {
-    background: var(--accent);
-    color: var(--accent-text);
-  }
-  button.secondary {
-    background: transparent;
-    color: var(--muted);
-    border: 1px solid var(--border);
-  }
-  button:disabled {
-    opacity: 0.5;
-    cursor: default;
-  }
-  select {
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 9px 10px;
-    font-size: 0.85rem;
-    font-family: inherit;
-    background: var(--card);
-    color: var(--text);
-  }
-  select:disabled {
-    opacity: 0.5;
-    cursor: default;
-  }
-  .status {
-    font-size: 0.85rem;
-    color: var(--muted);
-  }
-  .answer {
-    margin-top: 4px;
-    white-space: pre-wrap;
-    line-height: 1.5;
-  }
-  .sources {
-    margin-top: 12px;
-    font-size: 0.85rem;
-    color: var(--muted);
-  }
-  .sources span {
-    display: inline-block;
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 2px 8px;
-    margin-right: 6px;
-  }
-  .error {
-    color: #c0392b;
-  }
+  button, textarea, select { font: inherit; }
+  button { cursor: pointer; }
+  .app { min-height: 100vh; display: grid; grid-template-columns: 275px minmax(0, 1fr); }
+  aside { padding: 30px 22px; background: #17362d; color: #e9f4ef; display: flex; flex-direction: column; }
+  .brand { display: flex; gap: 11px; align-items: center; font-weight: 750; font-size: 1.15rem; letter-spacing: -.02em; }
+  .logo { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 10px; background: #75c9a9; color: #17362d; font-weight: 900; }
+  .eyebrow { margin: 38px 0 10px; color: #8eb7a8; font-size: .7rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+  .feature-list { list-style: none; padding: 0; margin: 0; }
+  .feature-list li { margin: 15px 0; color: #c5ddd3; font-size: .88rem; }
+  .feature-list strong { display: block; color: #fff; margin-bottom: 2px; font-size: .9rem; }
+  .feature-list strong::before { content: "✓"; margin-right: 8px; color: #75c9a9; }
+  .side-note { margin-top: auto; padding: 14px; border: 1px solid #315b4e; border-radius: 12px; color: #b9d2c8; font-size: .8rem; }
+  .side-note b { display: block; color: #fff; margin-bottom: 4px; }
+  main { min-width: 0; display: flex; flex-direction: column; max-width: 980px; width: 100%; margin: 0 auto; }
+  header { padding: 27px 42px 19px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--line); background: rgba(255,255,255,.55); }
+  header h1 { margin: 0; font-size: 1.2rem; letter-spacing: -.02em; }
+  header p { margin: 3px 0 0; color: var(--muted); font-size: .82rem; }
+  .status { display: flex; align-items: center; gap: 7px; color: var(--muted); font-size: .78rem; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #45aa78; }
+  .chat { flex: 1; overflow: auto; padding: 35px 42px 145px; }
+  .welcome { max-width: 660px; margin: 3vh auto 28px; text-align: center; }
+  .welcome h2 { margin: 0 0 8px; font-size: clamp(1.65rem, 3vw, 2.25rem); letter-spacing: -.045em; }
+  .welcome p { margin: 0 auto 22px; max-width: 560px; color: var(--muted); }
+  .prompts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; text-align: left; }
+  .prompt { padding: 12px 14px; border: 1px solid var(--line); border-radius: 11px; background: var(--panel); color: var(--ink); transition: border-color .15s, transform .15s; }
+  .prompt:hover { border-color: #82b9a4; transform: translateY(-1px); }
+  .messages { max-width: 720px; margin: 0 auto; }
+  .message { display: flex; gap: 11px; margin: 20px 0; align-items: flex-start; }
+  .message.user { justify-content: flex-end; }
+  .avatar { flex: 0 0 30px; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 9px; background: var(--soft); color: var(--brand); font-size: .76rem; font-weight: 800; }
+  .user .avatar { order: 2; background: var(--user); color: white; }
+  .bubble { max-width: min(610px, 80%); padding: 12px 15px; border-radius: 15px; background: var(--panel); box-shadow: 0 3px 14px rgba(30,65,53,.05); white-space: pre-wrap; }
+  .user .bubble { background: var(--user); color: white; border-bottom-right-radius: 4px; }
+  .assistant .bubble { border-bottom-left-radius: 4px; }
+  .sources { margin-top: 10px; color: var(--muted); font-size: .78rem; }
+  .sources b { color: var(--ink); }
+  .source { display: inline-block; margin: 5px 5px 0 0; padding: 3px 8px; border: 1px solid var(--line); border-radius: 6px; }
+  .composer-wrap { position: fixed; bottom: 0; left: 275px; right: 0; padding: 16px 42px 22px; background: linear-gradient(transparent, var(--bg) 22%); }
+  .composer { max-width: 720px; margin: 0 auto; padding: 8px; display: flex; gap: 8px; align-items: flex-end; border: 1px solid #cbdcd4; border-radius: 15px; background: var(--panel); box-shadow: var(--shadow); }
+  textarea { flex: 1; min-height: 42px; max-height: 130px; padding: 10px 9px; border: 0; outline: 0; resize: none; color: var(--ink); background: transparent; }
+  .send { width: 42px; height: 42px; border: 0; border-radius: 11px; background: var(--brand); color: #fff; font-size: 1.1rem; }
+  .send:hover { background: var(--brand-dark); }
+  .send:disabled { opacity: .5; cursor: default; }
+  .tools { max-width: 720px; margin: 8px auto 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--muted); font-size: .75rem; }
+  .tools button, .tools select { border: 0; background: transparent; color: var(--muted); font-size: .75rem; }
+  .tools button:hover { color: var(--brand); }
+  .tools .ingest { margin-left: auto; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; }
+  .tools .diagnostic { padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; }
+  .tools label.ingest { cursor: pointer; }
+  .tools label.ingest:hover { color: var(--brand); }
+  .error { color: #bd4339; }
   .hidden { display: none; }
-  .samples {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-top: 12px;
-  }
-  .samples button {
-    background: transparent;
-    color: var(--text);
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    padding: 6px 12px;
-    font-size: 0.8rem;
-  }
-  .samples button:hover {
-    border-color: var(--accent);
+  @media (max-width: 720px) {
+    .app { display: block; }
+    aside { display: none; }
+    header { padding: 20px; }
+    .chat { padding: 25px 16px 145px; }
+    .composer-wrap { left: 0; padding: 12px 14px 16px; }
+    .prompts { grid-template-columns: 1fr; }
+    .status { display: none; }
   }
 </style>
 </head>
 <body>
-<main>
-  <h1>Insurance Claims RAG</h1>
-  <p class="subtitle">Answers only from the documents in <code>data/</code>. Cites the file and page.</p>
-
-  <div class="card">
-    <textarea id="question" placeholder="e.g. What deductible applies to a water backup claim?"></textarea>
-    <div class="row">
-      <button class="primary" id="ask">Ask</button>
-      <select id="strategy" title="Chunking strategy used when rebuilding the index">
-        <option value="heading">Chunk by heading</option>
-        <option value="fixed_size">Chunk by fixed size</option>
-      </select>
-      <button class="secondary" id="ingest" title="Rebuild the index from data/">Rebuild index</button>
-      <span class="status" id="status"></span>
-    </div>
-    <div class="samples" id="samples"></div>
+<div class="app">
+  <aside>
+    <div class="brand"><span class="logo">C</span> Clausewise</div>
+    <div class="eyebrow">What you can do</div>
+    <ul class="feature-list">
+      <li><strong>Ask contract questions</strong>Get grounded answers from your documents.</li>
+      <li><strong>See trusted sources</strong>Every answer includes its file and page.</li>
+      <li><strong>Rebuild your index</strong>Refresh the search index whenever documents change.</li>
+      <li><strong>Stay grounded</strong>Questions outside your contracts are declined.</li>
+    </ul>
+    <div class="side-note"><b>Private by design</b>Documents are searched locally. Only answer generation uses your configured Groq model.</div>
+  </aside>
+  <main>
+    <header>
+      <div><h1>Legal contracts assistant</h1><p>Ask anything about your indexed contract library</p></div>
+      <div class="status"><span class="dot"></span> API ready</div>
+    </header>
+    <section class="chat" id="chat">
+      <div class="welcome" id="welcome">
+        <h2>What would you like to find?</h2>
+        <p>Ask in plain language. I’ll search your legal contracts and cite the exact source used.</p>
+        <div class="prompts" id="prompts"></div>
+      </div>
+      <div class="messages" id="messages"></div>
+    </section>
+  </main>
+</div>
+<div class="composer-wrap">
+  <form class="composer" id="composer">
+    <textarea id="question" rows="1" placeholder="Ask a question about your contracts..." aria-label="Your contract question"></textarea>
+    <button class="send" id="send" type="submit" aria-label="Send question">↑</button>
+  </form>
+  <div class="tools">
+    <button id="clear" type="button">Clear chat</button>
+    <span>Enter to send · Shift+Enter for a new line</span>
+    <label class="ingest" for="file-upload">＋ Upload contracts</label>
+    <input id="file-upload" type="file" accept=".pdf,.md,.markdown,.txt" multiple hidden>
+    <button class="ingest" id="ingest" type="button">↻ Rebuild index</button>
+    <select id="strategy" aria-label="Indexing strategy">
+      <option value="heading">By heading</option>
+      <option value="fixed_size">Fixed size</option>
+    </select>
+    <select id="mode" aria-label="Retrieval mode">
+      <option value="">Default retrieval</option>
+      <option value="vector">Vector</option>
+      <option value="bm25">BM25 keywords</option>
+      <option value="hybrid">Hybrid RRF</option>
+    </select>
+    <button class="diagnostic" id="inspect" type="button">Inspect retrieval</button>
+    <label style="display:inline-flex; align-items:center; gap:5px; font-size:0.85rem; cursor:pointer;" title="Week 7/8's agent loop: the model may search more than once before answering, instead of always exactly one search.">
+      <input type="checkbox" id="agentMode"> Agent mode
+    </label>
+    <span id="status" aria-live="polite"></span>
   </div>
-
-  <div class="card hidden" id="result">
-    <div class="answer" id="answerText"></div>
-    <div class="sources" id="sourcesText"></div>
-  </div>
-</main>
-
+</div>
 <script>
-  const questionEl = document.getElementById("question");
-  const askBtn = document.getElementById("ask");
-  const ingestBtn = document.getElementById("ingest");
-  const strategyEl = document.getElementById("strategy");
-  const statusEl = document.getElementById("status");
-  const resultEl = document.getElementById("result");
-  const answerEl = document.getElementById("answerText");
-  const sourcesEl = document.getElementById("sourcesText");
-  const samplesEl = document.getElementById("samples");
-
-  const SAMPLE_QUESTIONS = [
-    "What deductible applies to a water backup claim?",
-    "Is a dented metal roof covered?",
-    "Someone opened a credit card in my name, what's covered?",
-    "My air conditioner broke down suddenly, is that a claim?",
-    "How much jewellery is covered without an appraisal?",
-    "How quickly will someone contact me after I report a claim?",
+  const samples = [
+    "What are the termination conditions?",
+    "Which party is responsible for confidentiality?",
+    "What is the governing law?",
+    "When does this agreement expire?"
   ];
+  const question = document.getElementById("question");
+  const composer = document.getElementById("composer");
+  const send = document.getElementById("send");
+  const messages = document.getElementById("messages");
+  const welcome = document.getElementById("welcome");
+  const status = document.getElementById("status");
+  const prompts = document.getElementById("prompts");
+  const fileUpload = document.getElementById("file-upload");
+  const mode = document.getElementById("mode");
+  const escapeHtml = text => { const el = document.createElement("div"); el.textContent = text; return el.innerHTML; };
 
-  for (const sample of SAMPLE_QUESTIONS) {
+  samples.forEach(text => {
     const button = document.createElement("button");
-    button.type = "button";
-    button.textContent = sample;
-    button.addEventListener("click", () => {
-      questionEl.value = sample;
-      questionEl.focus();
-    });
-    samplesEl.appendChild(button);
-  }
-
-  function setBusy(busy, message) {
-    askBtn.disabled = busy;
-    ingestBtn.disabled = busy;
-    strategyEl.disabled = busy;
-    statusEl.textContent = message || "";
-    statusEl.classList.remove("error");
-  }
-
-  function escapeHtml(text) {
-    const div = document.createElement("div");
-    div.textContent = text;
-    return div.innerHTML;
-  }
-
-  function showError(message) {
-    resultEl.classList.remove("hidden");
-    answerEl.textContent = "";
-    answerEl.classList.add("error");
-    answerEl.textContent = message;
-    sourcesEl.textContent = "";
-  }
-
-  async function ask() {
-    const question = questionEl.value.trim();
-    if (!question) return;
-
-    setBusy(true, "Thinking...");
-    resultEl.classList.add("hidden");
-    answerEl.classList.remove("error");
-
-    try {
-      const response = await fetch("/api/v1/chat/", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ question }),
-      });
-
-      if (!response.ok) {
-        const body = await response.json().catch(() => ({}));
-        showError(body.detail || `Request failed (${response.status})`);
-        return;
-      }
-
-      const data = await response.json();
-      resultEl.classList.remove("hidden");
-      answerEl.textContent = data.answer;
-
-      sourcesEl.innerHTML = data.sources.length
-        ? "Sources: " + data.sources.map(s =>
-            `<span>${escapeHtml(s.source)} &gt; ${escapeHtml(s.heading)} (${escapeHtml(s.page)})</span>`
-          ).join(", ")
-        : "No sources cited.";
-    } catch (err) {
-      showError("Could not reach the API. Is the server running?");
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  async function ingest() {
-    const strategy = strategyEl.value;
-
-    setBusy(true, `Rebuilding index (${strategy})...`);
-    resultEl.classList.add("hidden");
-
-    try {
-      const response = await fetch("/api/v1/ingest", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ strategy }),
-      });
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        showError(data.detail || `Request failed (${response.status})`);
-        return;
-      }
-
-      resultEl.classList.remove("hidden");
-      answerEl.textContent =
-        `Indexed ${data.documents} documents, ${data.chunks} chunks ` +
-        `using the "${data.strategy}" strategy.`;
-      sourcesEl.textContent = "";
-    } catch (err) {
-      showError("Could not reach the API. Is the server running?");
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  askBtn.addEventListener("click", ask);
-  ingestBtn.addEventListener("click", ingest);
-  questionEl.addEventListener("keydown", (e) => {
-    if (e.key === "Enter" && !e.shiftKey) {
-      e.preventDefault();
-      ask();
-    }
+    button.className = "prompt"; button.type = "button"; button.textContent = text;
+    button.addEventListener("click", () => { question.value = text; question.focus(); });
+    prompts.appendChild(button);
   });
+
+  function setBusy(busy, label = "") {
+    send.disabled = busy; document.getElementById("ingest").disabled = busy; fileUpload.disabled = busy;
+    status.textContent = label; status.classList.toggle("error", false);
+  }
+  function addMessage(kind, text, sources = [], trace = null) {
+    welcome.classList.add("hidden");
+    const row = document.createElement("div"); row.className = `message ${kind}`;
+    const avatar = document.createElement("div"); avatar.className = "avatar"; avatar.textContent = kind === "user" ? "You" : "CW";
+    const content = document.createElement("div"); content.className = "bubble"; content.textContent = text;
+    if (trace) {
+      const traceBox = document.createElement("div"); traceBox.className = "sources";
+      traceBox.style.color = "#8a7f4a";
+      traceBox.innerHTML = "<b>Agent trace</b> " +
+        `<span class="source">tools called: ${trace.tool_call_sequence.length ? trace.tool_call_sequence.join(", ") : "(none -- answered directly)"}</span>` +
+        `<span class="source">steps: ${trace.steps_taken} (${trace.stopped_reason})</span>` +
+        `<span class="source">cost: $${trace.cost_usd}</span>`;
+      content.appendChild(traceBox);
+    }
+    if (sources.length) {
+      const sourceBox = document.createElement("div"); sourceBox.className = "sources";
+      sourceBox.innerHTML = "<b>Sources</b> " + sources.map(s => `<span class="source">${escapeHtml(s.source)} · ${escapeHtml(s.heading)} · ${escapeHtml(s.page)}</span>`).join("");
+      content.appendChild(sourceBox);
+    }
+    row.append(avatar, content); messages.appendChild(row);
+    document.getElementById("chat").scrollTop = document.getElementById("chat").scrollHeight;
+  }
+  async function ask(event) {
+    event.preventDefault();
+    const value = question.value.trim(); if (!value || send.disabled) return;
+    const useAgent = document.getElementById("agentMode").checked;
+    addMessage("user", value); question.value = ""; question.style.height = "auto";
+    setBusy(true, useAgent ? "Agent thinking (may search more than once)..." : "Searching documents...");
+    try {
+      let response, data;
+      if (useAgent) {
+        response = await fetch("/api/v1/chat/agent", { method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({question: value}) });
+        data = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(data.detail || `Request failed (${response.status})`);
+        addMessage("assistant", data.answer, data.sources || [], {
+          tool_call_sequence: data.tool_call_sequence, steps_taken: data.steps_taken,
+          stopped_reason: data.stopped_reason, cost_usd: data.cost_usd,
+        });
+      } else {
+        const payload = {question: value}; if (mode.value) payload.mode = mode.value;
+        response = await fetch("/api/v1/chat/", { method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(payload) });
+        data = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(data.detail || `Request failed (${response.status})`);
+        addMessage("assistant", data.answer, data.sources || []);
+      }
+    } catch (error) {
+      addMessage("assistant", error.message === "Failed to fetch" ? "Could not reach the API. Is the server running?" : error.message);
+    } finally { setBusy(false); question.focus(); }
+  }
+  async function inspectRetrieval() {
+    const value = question.value.trim(); if (!value || send.disabled) return;
+    setBusy(true, "Inspecting retrieval and generation...");
+    try {
+      const payload = {question: value, include_answer: true}; if (mode.value) payload.mode = mode.value;
+      const response = await fetch("/api/v1/inspect", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(payload)});
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.detail || `Request failed (${response.status})`);
+      const retrieval = data.retrieval || {};
+      const lines = [
+        `Mode: ${retrieval.mode || "vector"} · retrieved ${retrieval.hits?.length || 0} chunk(s)`,
+        `Gate score: ${(retrieval.gate_score || 0).toFixed(3)} · passed: ${retrieval.passes_gate}`,
+        retrieval.rewritten_query ? `Rewritten query: ${retrieval.rewritten_query}` : "",
+        data.generation ? `Generated answer: ${data.generation.answer}` : `Generation unavailable: ${data.generation_error || "disabled"}`
+      ].filter(Boolean);
+      addMessage("assistant", lines.join("\n"), retrieval.hits || []);
+    } catch (error) { addMessage("assistant", error.message); }
+    finally { setBusy(false); question.focus(); }
+  }
+  async function ingest() {
+    const strategy = document.getElementById("strategy").value; setBusy(true, "Rebuilding index...");
+    try {
+      const response = await fetch("/api/v1/ingest", { method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({strategy}) });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.detail || `Request failed (${response.status})`);
+      addMessage("assistant", `Index rebuilt successfully: ${data.documents} document(s), ${data.chunks} searchable chunk(s) using ${data.strategy} chunking.`);
+      status.textContent = "Index updated";
+    } catch (error) { status.textContent = error.message; status.classList.add("error"); }
+    finally { send.disabled = false; document.getElementById("ingest").disabled = false; }
+  }
+  async function uploadAndIngest() {
+    if (!fileUpload.files.length) return;
+    const strategy = document.getElementById("strategy").value;
+    const form = new FormData();
+    [...fileUpload.files].forEach(file => form.append("files", file));
+    form.append("strategy", strategy);
+    setBusy(true, `Uploading ${fileUpload.files.length} contract(s)...`);
+    try {
+      const response = await fetch("/api/v1/upload", { method: "POST", body: form });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.detail || `Upload failed (${response.status})`);
+      addMessage("assistant", `Uploaded and indexed ${data.documents} document(s), ${data.chunks} searchable chunk(s) using ${data.strategy} chunking.`);
+      status.textContent = "Contracts indexed";
+    } catch (error) {
+      status.textContent = error.message; status.classList.add("error");
+    } finally {
+      fileUpload.value = ""; send.disabled = false; document.getElementById("ingest").disabled = false; fileUpload.disabled = false;
+    }
+  }
+  composer.addEventListener("submit", ask);
+  document.getElementById("ingest").addEventListener("click", ingest);
+  document.getElementById("inspect").addEventListener("click", inspectRetrieval);
+  fileUpload.addEventListener("change", uploadAndIngest);
+  document.getElementById("clear").addEventListener("click", () => { messages.replaceChildren(); welcome.classList.remove("hidden"); status.textContent = ""; question.focus(); });
+  question.addEventListener("input", () => { question.style.height = "auto"; question.style.height = `${Math.min(question.scrollHeight, 130)}px`; });
+  question.addEventListener("keydown", event => { if (event.key === "Enter" && !event.shiftKey) { event.preventDefault(); composer.requestSubmit(); } });
 </script>
 </body>
 </html>

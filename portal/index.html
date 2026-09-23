@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Legal Contracts Platform</title>
+<style>
+  :root {
+    --bg: #0b1120; --panel: #131c31; --panel-2: #1a2540; --border: #253357;
+    --text: #e6ebf5; --text-dim: #8b96b3; --accent: #d4af6a; --accent-2: #6ab0d4;
+    --ok: #4fd48a; --warn: #e8b34c;
+    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); height: 100%; }
+  body { display: flex; flex-direction: column; height: 100vh; }
+
+  header { padding: 16px clamp(16px, 4vw, 40px) 0; flex-shrink: 0; }
+  h1 { font-size: 1.4rem; margin: 0 0 2px; }
+  h1 span { color: var(--accent); }
+  .subtitle { color: var(--text-dim); font-size: 0.82rem; margin-bottom: 14px; }
+
+  .tabs { display: flex; gap: 6px; border-bottom: 1px solid var(--border); padding: 0 clamp(16px, 4vw, 40px); flex-shrink: 0; }
+  .tab {
+    border: none; background: transparent; color: var(--text-dim); padding: 10px 16px;
+    font-size: 0.85rem; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px;
+    display: flex; align-items: center; gap: 7px;
+  }
+  .tab .weeks { font-size: 0.65rem; color: var(--text-dim); }
+  .tab.active { color: var(--accent); border-bottom-color: var(--accent); font-weight: 600; }
+  .tab .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--text-dim); }
+  .tab .dot.ok { background: var(--ok); }
+  .tab .dot.warn { background: var(--warn); }
+
+  .panes { flex: 1; position: relative; overflow: hidden; }
+  .pane { position: absolute; inset: 0; display: none; }
+  .pane.active { display: block; }
+  .pane iframe { width: 100%; height: 100%; border: none; background: var(--bg); }
+
+  .overview { padding: 20px clamp(16px, 4vw, 40px); overflow-y: auto; height: 100%; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; max-width: 1100px; }
+  .card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
+    padding: 20px; cursor: pointer; transition: transform 0.15s ease, border-color 0.15s ease;
+  }
+  .card:hover { transform: translateY(-3px); border-color: var(--accent); }
+  .card .weeks { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.6px; color: var(--accent); font-weight: 700; margin-bottom: 8px; }
+  .card h2 { font-size: 1.1rem; margin: 0 0 8px; }
+  .card p { font-size: 0.83rem; color: var(--text-dim); line-height: 1.5; margin: 0 0 12px; }
+  .status-row { display: flex; align-items: center; gap: 6px; font-size: 0.74rem; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--text-dim); }
+  .dot.ok { background: var(--ok); }
+  .dot.warn { background: var(--warn); }
+  .status-label { color: var(--text-dim); }
+
+  .loading-msg { color: var(--text-dim); font-size: 0.85rem; padding: 40px; text-align: center; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Legal Contracts <span>Platform</span></h1>
+  <div class="subtitle">One project, all weeks &mdash; Module 2, 3 &amp; 4</div>
+</header>
+
+<div class="tabs" id="tabs">
+  <button class="tab active" data-tab="overview">Overview</button>
+  <button class="tab" data-tab="chat">RAG Chat <span class="weeks">W1-4</span> <span class="dot" id="dotRagTab"></span></button>
+  <button class="tab" data-tab="evals">Evals <span class="weeks">W5-6</span> <span class="dot" id="dotEvalsTab"></span></button>
+  <button class="tab" data-tab="agents">Agent Loop <span class="weeks">W7-8</span> <span class="dot" id="dotAgentsTab"></span></button>
+</div>
+
+<div class="panes">
+  <div class="pane active" id="pane-overview">
+    <div class="overview">
+      <div class="cards">
+        <div class="card" data-goto="chat">
+          <div class="weeks">Weeks 1&ndash;4</div>
+          <h2>RAG Chat Assistant</h2>
+          <p>Ask questions about the legal contract library. Cited, page-referenced answers; retrieval inspection endpoint included.</p>
+          <div class="status-row"><span class="dot" id="dotRag"></span><span class="status-label" id="statusRag">checking...</span></div>
+        </div>
+        <div class="card" data-goto="evals">
+          <div class="weeks">Weeks 5&ndash;6</div>
+          <h2>Error Analysis &amp; Evals</h2>
+          <p>Ranked problem taxonomy from reading real traces, plus a validated LLM-judge eval set with before/after scores.</p>
+          <div class="status-row"><span class="dot" id="dotEvals"></span><span class="status-label" id="statusEvals">checking...</span></div>
+        </div>
+        <div class="card" data-goto="agents">
+          <div class="weeks">Weeks 7&ndash;8</div>
+          <h2>Agent Loop Showcase</h2>
+          <p>Hand-rolled agent vs. fixed sequence vs. LangGraph, raced live. Trajectory evals and prompt-injection defense included.</p>
+          <div class="status-row"><span class="dot" id="dotAgents"></span><span class="status-label" id="statusAgents">checking...</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pane" id="pane-chat"><div class="loading-msg">Loading RAG Chat...</div></div>
+  <div class="pane" id="pane-evals"><div class="loading-msg">Loading Evals dashboard...</div></div>
+  <div class="pane" id="pane-agents"><div class="loading-msg">Loading Agent Loop Showcase...</div></div>
+</div>
+
+<script>
+const IFRAME_SRC = { chat: "/chat", evals: "/evals", agents: "/agent-loops/" };
+const loaded = new Set();
+
+function showTab(name) {
+  document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.tab === name));
+  document.querySelectorAll(".pane").forEach(p => p.classList.toggle("active", p.id === "pane-" + name));
+  if (name !== "overview" && !loaded.has(name)) {
+    loaded.add(name);
+    const pane = document.getElementById("pane-" + name);
+    const iframe = document.createElement("iframe");
+    iframe.src = IFRAME_SRC[name];
+    pane.innerHTML = "";
+    pane.appendChild(iframe);
+  }
+}
+
+document.getElementById("tabs").addEventListener("click", (e) => {
+  const btn = e.target.closest(".tab");
+  if (btn) showTab(btn.dataset.tab);
+});
+
+document.querySelectorAll(".card").forEach(card => {
+  card.addEventListener("click", () => showTab(card.dataset.goto));
+});
+
+(async function () {
+  try {
+    const res = await fetch("/api/platform-status");
+    const data = await res.json();
+    setStatus("Rag", data.rag_ingested, "ingested", "not yet ingested");
+    setStatus("Evals", data.evals_available, "reports available", "reports missing");
+    setStatus("Agents", data.agent_loops_live, "live mode", "demo mode");
+  } catch (e) {
+    document.querySelectorAll(".status-label").forEach(el => el.textContent = "status unavailable");
+  }
+})();
+
+function setStatus(key, ok, okText, notOkText) {
+  const cls = "dot " + (ok ? "ok" : "warn");
+  const cardDot = document.getElementById("dot" + key);
+  const tabDot = document.getElementById("dot" + key + "Tab");
+  if (cardDot) cardDot.className = cls;
+  if (tabDot) tabDot.className = cls;
+  const label = document.getElementById("status" + key);
+  if (label) label.textContent = ok ? okText : notOkText;
+}
+</script>
+
+</body>
+</html>

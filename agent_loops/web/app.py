@@ -27,6 +27,14 @@ from pathlib import Path
 # up from web/) is importable either way.
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+# Load .env BEFORE anything checks os.environ for a key. composition.py
+# also calls load_dotenv(), but only on its own first import, which is
+# lazy (inside _get_reviewer, below) and only happens once _has_live_key()
+# has already returned True -- a chicken-and-egg deadlock that made every
+# key silently look absent. Load it here, unconditionally, at import time.
+from dotenv import load_dotenv
+load_dotenv(Path(__file__).resolve().parents[2] / ".env")
+
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
@@ -48,7 +56,12 @@ _WEEK8_RESULTS_DIR = Path(__file__).resolve().parents[1] / "week8" / "results"
 
 
 def _has_live_key() -> bool:
-    return bool(os.environ.get("ANTHROPIC_API_KEY"))
+    """True if either backend LLMClient (llm/anthropic_client.py or
+    llm/groq_client.py) can actually be constructed. composition.py's
+    build_llm_client() already auto-selects Anthropic if present, else
+    Groq -- this just needs to agree with that same rule, not only
+    check the provider this project started with."""
+    return bool(os.environ.get("ANTHROPIC_API_KEY") or os.environ.get("GROQ_API_KEY"))
 
 
 def _get_reviewer(name: str):

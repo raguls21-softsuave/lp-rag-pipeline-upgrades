@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Error Analysis &amp; Evals</title>
+<style>
+  :root {
+    --bg: #0b1120; --panel: #131c31; --panel-2: #1a2540; --border: #253357;
+    --text: #e6ebf5; --text-dim: #8b96b3; --accent: #d4af6a; --accent-2: #6ab0d4;
+    --ok: #4fd48a; --warn: #e8b34c; --bad: #e0637a;
+    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); }
+  body { padding: 24px clamp(16px, 4vw, 48px) 60px; }
+  header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+  h1 { font-size: 1.5rem; margin: 0; }
+  a.back { color: var(--accent-2); font-size: 0.85rem; text-decoration: none; }
+
+  .tabs { display: flex; gap: 6px; margin-bottom: 20px; flex-wrap: wrap; }
+  .tab { border: 1px solid var(--border); background: var(--panel-2); color: var(--text-dim); padding: 8px 14px; border-radius: 8px; font-size: 0.85rem; cursor: pointer; }
+  .tab.active { background: var(--accent); color: #1a1204; border-color: var(--accent); font-weight: 600; }
+
+  .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 20px 24px; }
+  .markdown h1 { font-size: 1.3rem; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+  .markdown h2 { font-size: 1.1rem; margin-top: 26px; color: var(--accent); }
+  .markdown h3 { font-size: 0.98rem; margin-top: 20px; color: var(--accent-2); }
+  .markdown p { font-size: 0.88rem; line-height: 1.6; color: var(--text); }
+  .markdown li { font-size: 0.88rem; line-height: 1.6; }
+  .markdown code { background: var(--panel-2); padding: 1px 6px; border-radius: 4px; font-size: 0.82rem; }
+  .markdown pre { background: #0b1120; border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; overflow-x: auto; font-size: 0.8rem; }
+  .markdown a { color: var(--accent-2); }
+  .markdown strong { color: var(--accent); }
+  .markdown .table-wrap { overflow-x: auto; margin: 14px 0; }
+  .markdown table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+  .markdown th, .markdown td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  .markdown th { color: var(--text-dim); font-weight: 600; text-transform: uppercase; font-size: 0.68rem; letter-spacing: 0.4px; background: var(--panel-2); }
+  .markdown tbody tr:hover { background: var(--panel-2); }
+
+  table.score-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+  table.score-table th, table.score-table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+  table.score-table th { color: var(--text-dim); font-weight: 600; text-transform: uppercase; font-size: 0.7rem; letter-spacing: 0.4px; }
+  .bar-track { width: 100px; height: 7px; background: #0b1120; border-radius: 999px; overflow: hidden; display: inline-block; vertical-align: middle; margin-right: 8px; }
+  .bar-fill { height: 100%; border-radius: 999px; }
+  .empty { color: var(--text-dim); font-size: 0.85rem; padding: 30px 0; text-align: center; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Error Analysis &amp; Evals <span style="color:var(--text-dim); font-weight:400; font-size:1rem;">(Week 5 &amp; 6)</span></h1>
+  <a class="back" href="/">&larr; Back to platform</a>
+</header>
+
+<div class="tabs" id="tabs"></div>
+<div class="panel" id="content"><div class="empty">Loading...</div></div>
+
+<script>
+const REPORT_TABS = [
+  {id: "results_summary", label: "Results Summary"},
+  {id: "error_analysis", label: "Error Analysis"},
+  {id: "judge_validation", label: "Judge Validation"},
+  {id: "scores", label: "Score Breakdown"},
+];
+
+let activeTab = "results_summary";
+
+function mdToHtml(md) {
+  // Minimal, dependency-free markdown renderer -- headings, bold, inline
+  // code, fenced code blocks, links, bullet lists, paragraphs. Enough for
+  // this project's own reports; not a general-purpose parser.
+  const lines = md.split("\n");
+  let html = "";
+  let inCode = false;
+  let inList = false;
+  let i = 0;
+
+  const inline = (s) => s
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/`([^`]+)`/g, "<code>$1</code>")
+    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+
+  const isTableRow = (l) => /^\s*\|.*\|\s*$/.test(l);
+  const isTableSeparator = (l) => /^\s*\|?(\s*:?-+:?\s*\|)+\s*:?-+:?\s*\|?\s*$/.test(l);
+  const splitCells = (l) => l.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map(c => c.trim());
+
+  while (i < lines.length) {
+    const line = lines[i];
+
+    if (line.trim().startsWith("```")) {
+      if (!inCode) { html += "<pre><code>"; inCode = true; }
+      else { html += "</code></pre>"; inCode = false; }
+      i++; continue;
+    }
+    if (inCode) { html += line.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;") + "\n"; i++; continue; }
+
+    // A markdown table: a row of |cells|, a |---|---| separator, then more rows.
+    if (isTableRow(line) && isTableSeparator(lines[i + 1] || "")) {
+      const headerCells = splitCells(line);
+      html += "<div class=\"table-wrap\"><table><thead><tr>" +
+        headerCells.map(c => `<th>${inline(c)}</th>`).join("") + "</tr></thead><tbody>";
+      i += 2; // skip header + separator
+      while (i < lines.length && isTableRow(lines[i])) {
+        const cells = splitCells(lines[i]);
+        html += "<tr>" + cells.map(c => `<td>${inline(c)}</td>`).join("") + "</tr>";
+        i++;
+      }
+      html += "</tbody></table></div>";
+      continue;
+    }
+
+    const h3 = line.match(/^### (.*)/);
+    const h2 = line.match(/^## (.*)/);
+    const h1 = line.match(/^# (.*)/);
+    const li = line.match(/^[-*] (.*)/);
+
+    if (li) {
+      if (!inList) { html += "<ul>"; inList = true; }
+      html += `<li>${inline(li[1])}</li>`;
+      i++; continue;
+    } else if (inList) { html += "</ul>"; inList = false; }
+
+    if (h3) html += `<h3>${inline(h3[1])}</h3>`;
+    else if (h2) html += `<h2>${inline(h2[1])}</h2>`;
+    else if (h1) html += `<h1>${inline(h1[1])}</h1>`;
+    else if (line.trim() === "") html += "";
+    else html += `<p>${inline(line)}</p>`;
+    i++;
+  }
+  if (inList) html += "</ul>";
+  if (inCode) html += "</code></pre>";
+  return html;
+}
+
+function renderTabs() {
+  const tabsEl = document.getElementById("tabs");
+  tabsEl.innerHTML = "";
+  for (const t of REPORT_TABS) {
+    const btn = document.createElement("button");
+    btn.className = "tab" + (t.id === activeTab ? " active" : "");
+    btn.textContent = t.label;
+    btn.onclick = () => { activeTab = t.id; renderTabs(); loadActive(); };
+    tabsEl.appendChild(btn);
+  }
+}
+
+async function loadActive() {
+  const content = document.getElementById("content");
+  content.innerHTML = '<div class="empty">Loading...</div>';
+  if (activeTab === "scores") {
+    await renderScores();
+    return;
+  }
+  try {
+    const res = await fetch(`/api/evals/reports/${activeTab}`);
+    if (!res.ok) throw new Error("not found");
+    const data = await res.json();
+    content.innerHTML = `<div class="markdown">${mdToHtml(data.markdown)}</div>`;
+  } catch (e) {
+    content.innerHTML = '<div class="empty">Report not available yet.</div>';
+  }
+}
+
+function barColor(rate) {
+  if (rate >= 0.8) return "var(--ok)";
+  if (rate >= 0.5) return "var(--warn)";
+  return "var(--bad)";
+}
+
+async function renderScores() {
+  const content = document.getElementById("content");
+  try {
+    const res = await fetch("/api/evals/results");
+    const data = await res.json();
+    const files = Object.keys(data);
+    if (!files.length) {
+      content.innerHTML = '<div class="empty">No eval result files found under evals/results/.</div>';
+      return;
+    }
+    let html = "";
+    for (const fname of files) {
+      const d = data[fname];
+      html += `<h3 style="color:var(--accent-2); margin-top:0;">${fname}</h3>`;
+      html += '<table class="score-table"><thead><tr><th>Problem type</th><th>Cases</th><th>Checks pass rate</th><th>Avg judge score</th></tr></thead><tbody>';
+      for (const [ptype, s] of Object.entries(d.summary || {})) {
+        const pct = Math.round(s.checks_pass_rate * 100);
+        html += `<tr>
+          <td>${ptype}</td>
+          <td>${s.cases}</td>
+          <td><span class="bar-track"><span class="bar-fill" style="width:${pct}%; background:${barColor(s.checks_pass_rate)};"></span></span>${pct}%</td>
+          <td>${s.avg_judge_score.toFixed(2)} / 5</td>
+        </tr>`;
+      }
+      html += "</tbody></table>";
+    }
+    content.innerHTML = html;
+  } catch (e) {
+    content.innerHTML = '<div class="empty">Could not load results.</div>';
+  }
+}
+
+renderTabs();
+loadActive();
+</script>
+
+</body>
+</html>

@@ -1,8 +1,33 @@
+import logging
 import re
 
+import groq
 from groq import Groq
+from tenacity import retry, retry_if_exception_type, stop_after_attempt, wait_exponential, before_sleep_log
 
 from src.core.config import settings
+
+_logger = logging.getLogger(__name__)
+
+# Groq's 429 body states its own suggested wait, and a per-minute limit
+# vs. the per-day limit differ by two orders of magnitude -- blind
+# exponential backoff (seconds) reliably loses to the daily one (minutes).
+# Parsing Groq's own number and sleeping exactly that survives both.
+# (Same fix as agent_loops/llm/groq_client.py -- this service predates
+# that one and had no retry handling at all.)
+_WAIT_PATTERN = re.compile(r"try again in (?:(\d+)m)?([\d.]+)s")
+_MAX_WAIT_SECONDS = 25 * 60
+_RETRYABLE_EXCEPTIONS = (groq.RateLimitError, groq.APIConnectionError, groq.InternalServerError)
+
+
+def _wait_for_groq_retry(retry_state):
+    exc = retry_state.outcome.exception() if retry_state.outcome else None
+    match = _WAIT_PATTERN.search(str(exc) if exc else "")
+    if match:
+        minutes = float(match.group(1) or 0)
+        seconds = float(match.group(2))
+        return min(minutes * 60 + seconds + 2, _MAX_WAIT_SECONDS)
+    return wait_exponential(multiplier=1, min=2, max=45)(retry_state)
 
 # The model sometimes writes a citation as [S1] like it's told to - but
 # sometimes as full-width brackets (S1) or with a stray zero-width space
@@ -64,6 +89,16 @@ class LLMService:
             api_key=settings.GROQ_API_KEY
         ) if settings.GROQ_API_KEY else None
 
+    @retry(
+        retry=retry_if_exception_type(_RETRYABLE_EXCEPTIONS),
+        stop=stop_after_attempt(8),
+        wait=_wait_for_groq_retry,
+        before_sleep=before_sleep_log(_logger, logging.WARNING),
+        reraise=True,
+    )
+    def _create(self, **kwargs):
+        return self.client.chat.completions.create(**kwargs)
+
     def generate_answer(self, question: str, hits: list[dict]) -> dict:
 
         if self.client is None:
@@ -85,7 +120,7 @@ class LLMService:
             f'If the answer is not there, reply exactly: "{REFUSAL_MESSAGE}"'
         )
 
-        response = self.client.chat.completions.create(
+        response = self._create(
             model=settings.MODEL_NAME,
             temperature=TEMPERATURE,
             max_tokens=MAX_TOKENS,

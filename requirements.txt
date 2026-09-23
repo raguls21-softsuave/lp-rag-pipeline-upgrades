@@ -8,3 +8,6 @@ qdrant-client>=1.15,<2
 fastembed>=0.8,<1
 groq>=1.6,<2
 pypdf>=6,<7
+python-multipart>=0.0.20,<1
+langfuse>=2,<3
+tenacity>=8.2,<10
