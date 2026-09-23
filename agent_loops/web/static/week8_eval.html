@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 8 Trajectory Eval</title>
+<style>
+  :root {
+    --bg: #0b1120;
+    --panel: #131c31;
+    --panel-2: #1a2540;
+    --border: #253357;
+    --text: #e6ebf5;
+    --text-dim: #8b96b3;
+    --accent: #d4af6a;
+    --accent-2: #6ab0d4;
+    --ok: #4fd48a;
+    --warn: #e8b34c;
+    --bad: #e0637a;
+    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); }
+  body { padding: 24px clamp(16px, 4vw, 48px) 60px; }
+
+  a { color: var(--accent-2); }
+
+  header { margin-bottom: 4px; }
+  .back-link { color: var(--accent-2); font-size: 0.8rem; text-decoration: none; display: inline-block; margin-bottom: 8px; }
+  h1 { font-size: 1.5rem; margin: 0; letter-spacing: 0.2px; }
+  h1 span { color: var(--accent); }
+  .subtitle { color: var(--text-dim); font-size: 0.85rem; margin: 2px 0 20px; }
+
+  .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; margin-bottom: 22px; }
+  .panel h2 { font-size: 1rem; margin: 0 0 6px; color: var(--text); }
+  .panel h2 .req-tag { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: var(--accent); border: 1px solid var(--accent); border-radius: 999px; padding: 2px 8px; margin-left: 8px; vertical-align: middle; }
+  .panel .desc { color: var(--text-dim); font-size: 0.85rem; margin: 0 0 14px; }
+
+  .req-list { font-size: 0.85rem; color: var(--text-dim); line-height: 1.7; margin: 0; padding-left: 20px; }
+  .req-list b { color: var(--text); }
+
+  /* --- metric cards --- */
+  .metric-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+  .metric-card { background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+  .metric-card h3 { margin: 0 0 10px; font-size: 0.82rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.4px; }
+  .metric-vals { display: flex; align-items: baseline; gap: 10px; }
+  .metric-vals .val { font-size: 1.3rem; font-weight: 700; }
+  .metric-vals .arrow { color: var(--text-dim); font-size: 0.9rem; }
+  .metric-vals .after-val { font-size: 1.3rem; font-weight: 700; color: var(--accent); }
+  .metric-delta { font-size: 0.78rem; margin-top: 6px; font-weight: 600; }
+  .delta-up { color: var(--ok); }
+  .delta-down { color: var(--bad); }
+  .delta-flat { color: var(--text-dim); }
+  .metric-sub { font-size: 0.72rem; color: var(--text-dim); margin-top: 2px; }
+
+  /* --- gap section --- */
+  .gap-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 14px; }
+  .gap-card { background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; text-align: center; }
+  .gap-card .lbl { font-size: 0.72rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 6px; }
+  .gap-card .num { font-size: 1.6rem; font-weight: 800; color: var(--accent); }
+  .gap-card.gap-highlight .num { color: var(--bad); }
+  .gap-explain { font-size: 0.85rem; color: var(--text-dim); background: rgba(212,175,106,0.06); border-left: 3px solid var(--accent); padding: 10px 14px; border-radius: 6px; margin: 10px 0 16px; }
+
+  .gap-case { border: 1px solid var(--border); background: var(--panel-2); border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; }
+  .gap-case .case-id { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 700; color: var(--accent); font-size: 0.88rem; }
+  .gap-case .case-line { font-size: 0.82rem; color: var(--text-dim); margin-top: 6px; }
+  .gap-case code { background: #0b1120; padding: 1px 6px; border-radius: 4px; font-size: 0.78rem; color: var(--text); }
+
+  /* --- tables --- */
+  table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { color: var(--text-dim); text-transform: uppercase; font-size: 0.68rem; letter-spacing: 0.3px; font-weight: 600; }
+  tr:last-child td { border-bottom: none; }
+  .table-wrap { overflow-x: auto; }
+  .seq-list { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.72rem; color: var(--text-dim); white-space: normal; word-break: break-word; }
+  .case-id-cell { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 700; color: var(--text); }
+  .mode-chip { display: inline-block; font-size: 0.65rem; padding: 2px 7px; border-radius: 999px; margin: 1px 3px 1px 0; background: rgba(224,99,122,0.15); color: var(--bad); border: 1px solid rgba(224,99,122,0.4); }
+  .mode-chip.none { background: rgba(79,212,138,0.15); color: var(--ok); border-color: rgba(79,212,138,0.4); }
+
+  .badge { display: inline-block; font-size: 0.68rem; padding: 3px 9px; border-radius: 999px; font-weight: 700; }
+  .badge-ok { background: rgba(79,212,138,0.15); color: var(--ok); }
+  .badge-bad { background: rgba(224,99,122,0.15); color: var(--bad); }
+
+  .section-toggle { display: flex; gap: 8px; margin-bottom: 14px; }
+  .toggle-btn { font-family: inherit; font-size: 0.8rem; border-radius: 8px; border: 1px solid var(--border); background: var(--panel-2); color: var(--text-dim); padding: 7px 14px; cursor: pointer; }
+  .toggle-btn.active { background: var(--accent); color: #1a1204; border-color: var(--accent); font-weight: 700; }
+
+  .status-badge { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.3px; padding: 2px 8px; border-radius: 999px; }
+  .status-improved { background: rgba(79,212,138,0.15); color: var(--ok); }
+  .status-unchanged { background: rgba(139,150,179,0.15); color: var(--text-dim); }
+  .status-worse { background: rgba(224,99,122,0.15); color: var(--bad); }
+  .status-new { background: rgba(232,179,76,0.15); color: var(--warn); }
+
+  .empty { color: var(--text-dim); font-size: 0.85rem; text-align: center; padding: 30px 0; }
+  .footnote { color: var(--text-dim); font-size: 0.75rem; margin-top: 4px; }
+</style>
+</head>
+<body>
+
+<header>
+  <a href="/" class="back-link">&larr; Back to Agent Loop Showcase</a>
+  <h1>Week 8 <span>Trajectory Eval</span></h1>
+  <div class="subtitle">Task Set F &middot; Agent Failure Modes &amp; Trajectory Evals &mdash; real results from a live run against Groq (openai/gpt-oss-120b)</div>
+</header>
+
+<div class="panel">
+  <h2>What Week 8 required</h2>
+  <p class="desc">This page presents the real measured evidence for each of the five requirements below, not a simulation.</p>
+  <ol class="req-list">
+    <li><b>Requirement 1:</b> assert expected tool sequences for 10 contract test cases (some cases legitimately accept more than one valid ordering).</li>
+    <li><b>Requirement 2:</b> compute and report four trajectory numbers &mdash; tool-choice accuracy, argument validity rate, step efficiency, and cost per question (p50 and max, not just a mean).</li>
+    <li><b>Requirement 3:</b> report the "outcome-vs-trajectory gap" (outcome pass rate minus trajectory pass rate) and name at least one "right answer, wrong path" case.</li>
+    <li><b>Requirement 4:</b> apply exactly one mitigation to the single worst failure mode, re-run the same 10 cases, and report that failure mode's count before &#8594; after plus the real cost paid.</li>
+    <li><b>Requirement 5:</b> run a regression check &mdash; report every failure mode's count before vs after, honestly naming anything that got worse or any new mode that appeared.</li>
+  </ol>
+</div>
+
+<div id="loading" class="empty">Loading real results from before.json / after.json...</div>
+<div id="errorBox" class="empty" style="display:none; color: var(--bad);"></div>
+
+<div id="content" style="display:none;">
+
+  <div class="panel">
+    <h2>Trajectory metrics: before vs after <span class="req-tag">Requirement 2</span></h2>
+    <p class="desc">All four required numbers, computed directly from the JSON summaries on disk.</p>
+    <div class="metric-grid" id="metricGrid"></div>
+  </div>
+
+  <div class="panel">
+    <h2>The outcome-vs-trajectory gap <span class="req-tag">Requirement 3</span></h2>
+    <p class="desc">Outcome pass rate = final answer looked right. Trajectory pass rate = the agent also took a valid tool path to get there. The gap is outcome minus trajectory: cases where the answer looked fine but the process that produced it wasn't one of the accepted sequences.</p>
+    <div class="gap-grid" id="gapGrid"></div>
+    <div id="gapCasesWrap"></div>
+  </div>
+
+  <div class="panel">
+    <h2>Per-case detail, all 10 cases <span class="req-tag">Requirement 1</span></h2>
+    <p class="desc">Actual tool call sequence vs the expected tool counts, per case, before and after mitigation.</p>
+    <div class="section-toggle">
+      <button class="toggle-btn active" data-run="before" onclick="showRun('before')">Before</button>
+      <button class="toggle-btn" data-run="after" onclick="showRun('after')">After</button>
+    </div>
+    <div class="table-wrap">
+      <table id="caseTable"></table>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Mitigation applied &amp; regression check <span class="req-tag">Requirement 4 &amp; 5</span></h2>
+    <p class="desc">One mitigation was applied to the single worst failure mode found in the before run, then all 10 cases were re-run. Every failure mode's count is reported before vs after, including anything that got worse.</p>
+    <div class="table-wrap">
+      <table id="regressionTable"></table>
+    </div>
+    <p class="footnote" id="mitigationCost"></p>
+  </div>
+
+</div>
+
+<script>
+let DATA = null;
+let currentRun = "before";
+
+function fmtPct(x) {
+  return (x * 100).toFixed(1) + "%";
+}
+function fmtNum(x, digits) {
+  return Number(x).toFixed(digits);
+}
+function fmtCost(x) {
+  return "$" + Number(x).toFixed(5);
+}
+
+function deltaClass(delta, higherIsBetter) {
+  if (Math.abs(delta) < 1e-9) return "delta-flat";
+  const improved = higherIsBetter ? delta > 0 : delta < 0;
+  return improved ? "delta-up" : "delta-down";
+}
+function deltaArrow(delta) {
+  if (Math.abs(delta) < 1e-9) return "→ no change";
+  return delta > 0 ? "up" : "down";
+}
+
+function renderMetricCard(title, beforeVal, afterVal, fmt, higherIsBetter, sub) {
+  const delta = afterVal - beforeVal;
+  const cls = deltaClass(delta, higherIsBetter);
+  const arrowWord = delta > 1e-9 ? "higher" : (delta < -1e-9 ? "lower" : "unchanged");
+  const deltaStr = Math.abs(delta) < 1e-9 ? "no change" : (fmt(Math.abs(delta)) + " " + arrowWord);
+  return (
+    '<div class="metric-card">' +
+      '<h3>' + title + '</h3>' +
+      '<div class="metric-vals">' +
+        '<span class="val">' + fmt(beforeVal) + '</span>' +
+        '<span class="arrow">before &#8594; after</span>' +
+        '<span class="after-val">' + fmt(afterVal) + '</span>' +
+      '</div>' +
+      '<div class="metric-delta ' + cls + '">' + deltaStr + '</div>' +
+      (sub ? '<div class="metric-sub">' + sub + '</div>' : '') +
+    '</div>'
+  );
+}
+
+function renderMetrics() {
+  const b = DATA.before.summary;
+  const a = DATA.after.summary;
+  const grid = document.getElementById("metricGrid");
+  let html = "";
+  html += renderMetricCard("Tool-choice accuracy (macro)", b.tool_choice_accuracy_macro, a.tool_choice_accuracy_macro, fmtPct, true);
+  html += renderMetricCard("Argument validity rate", b.argument_validity_rate, a.argument_validity_rate, fmtPct, true);
+  html += renderMetricCard("Step efficiency (aggregate)", b.step_efficiency_aggregate, a.step_efficiency_aggregate, (x) => fmtNum(x, 3), false, "1.0 = exactly the steps needed; above 1.0 = extra steps taken");
+  html += renderMetricCard("Cost per question, p50", b.cost_p50, a.cost_p50, fmtCost, false);
+  html += renderMetricCard("Cost per question, max", b.cost_max, a.cost_max, fmtCost, false);
+  html += renderMetricCard("Cost per question, mean", b.cost_mean, a.cost_mean, fmtCost, false);
+  grid.innerHTML = html;
+}
+
+function renderGap() {
+  const b = DATA.before.summary;
+  const a = DATA.after.summary;
+  const grid = document.getElementById("gapGrid");
+  grid.innerHTML =
+    '<div class="gap-card"><div class="lbl">Outcome pass rate (before)</div><div class="num">' + fmtPct(b.outcome_pass_rate) + '</div></div>' +
+    '<div class="gap-card"><div class="lbl">Trajectory pass rate (before)</div><div class="num">' + fmtPct(b.trajectory_pass_rate) + '</div></div>' +
+    '<div class="gap-card gap-highlight"><div class="lbl">Gap (before)</div><div class="num">' + fmtPct(b.gap) + '</div></div>' +
+    '<div class="gap-card"><div class="lbl">Outcome pass rate (after)</div><div class="num">' + fmtPct(a.outcome_pass_rate) + '</div></div>' +
+    '<div class="gap-card"><div class="lbl">Trajectory pass rate (after)</div><div class="num">' + fmtPct(a.trajectory_pass_rate) + '</div></div>' +
+    '<div class="gap-card gap-highlight"><div class="lbl">Gap (after)</div><div class="num">' + fmtPct(a.gap) + '</div></div>';
+
+  const rowsBefore = {};
+  DATA.before.rows.forEach(r => rowsBefore[r.case_id] = r);
+  const rowsAfter = {};
+  DATA.after.rows.forEach(r => rowsAfter[r.case_id] = r);
+
+  function caseExplain(caseId, row) {
+    const actual = row.actual_tools.join(" -> ");
+    const expectedParts = Object.entries(row.expected_counts).map(([k, v]) => k + " x" + v);
+    return (
+      '<div class="gap-case">' +
+        '<div class="case-id">' + caseId + '</div>' +
+        '<div class="case-line">Right answer, wrong path: outcome_ok = true, trajectory_ok = false. Failure mode(s): ' + (row.modes.length ? row.modes.join(", ") : "none") + '</div>' +
+        '<div class="case-line">Actual tool sequence: <code>' + actual + '</code></div>' +
+        '<div class="case-line">Expected tool counts: <code>' + expectedParts.join(", ") + '</code></div>' +
+      '</div>'
+    );
+  }
+
+  let html = '<h3 style="font-size:0.85rem; color: var(--text-dim); margin: 16px 0 8px;">Right-answer / wrong-path cases named in "before" (gap_cases)</h3>';
+  b.gap_cases.forEach(cid => { html += caseExplain(cid, rowsBefore[cid]); });
+  if (a.gap_cases.length) {
+    html += '<h3 style="font-size:0.85rem; color: var(--text-dim); margin: 16px 0 8px;">Still present after mitigation</h3>';
+    a.gap_cases.forEach(cid => { html += caseExplain(cid, rowsAfter[cid]); });
+  }
+  document.getElementById("gapCasesWrap").innerHTML = html;
+}
+
+function modeChips(modes) {
+  if (!modes || !modes.length) return '<span class="mode-chip none">none</span>';
+  return modes.map(m => '<span class="mode-chip">' + m + '</span>').join("");
+}
+
+function expectedCountsStr(counts) {
+  return Object.entries(counts).map(([k, v]) => k + ' &times; ' + v).join('<br>');
+}
+
+function renderCaseTable(run) {
+  const rows = DATA[run].rows;
+  let html = '<thead><tr>' +
+    '<th>Case</th><th>Actual tool sequence</th><th>Expected counts</th>' +
+    '<th>Tool-choice acc.</th><th>Arg validity</th><th>Step eff.</th>' +
+    '<th>Cost</th><th>Outcome</th><th>Trajectory</th><th>Failure mode(s)</th>' +
+    '</tr></thead><tbody>';
+  rows.forEach(r => {
+    html += '<tr>' +
+      '<td class="case-id-cell">' + r.case_id + '</td>' +
+      '<td class="seq-list">' + r.actual_tools.join(" &#8594; ") + '</td>' +
+      '<td class="seq-list">' + expectedCountsStr(r.expected_counts) + '</td>' +
+      '<td>' + fmtPct(r.tool_choice_accuracy) + '</td>' +
+      '<td>' + r.arg_valid + ' / ' + r.arg_total + '</td>' +
+      '<td>' + fmtNum(r.step_efficiency, 3) + '</td>' +
+      '<td>' + fmtCost(r.cost_usd) + '</td>' +
+      '<td><span class="badge ' + (r.outcome_ok ? 'badge-ok' : 'badge-bad') + '">' + (r.outcome_ok ? 'PASS' : 'FAIL') + '</span></td>' +
+      '<td><span class="badge ' + (r.trajectory_ok ? 'badge-ok' : 'badge-bad') + '">' + (r.trajectory_ok ? 'PASS' : 'FAIL') + '</span></td>' +
+      '<td>' + modeChips(r.modes) + '</td>' +
+      '</tr>';
+  });
+  html += '</tbody>';
+  document.getElementById("caseTable").innerHTML = html;
+}
+
+function showRun(run) {
+  currentRun = run;
+  document.querySelectorAll(".toggle-btn").forEach(b => b.classList.toggle("active", b.dataset.run === run));
+  renderCaseTable(run);
+}
+
+function renderRegression() {
+  const bModes = DATA.before.summary.mode_counts;
+  const aModes = DATA.after.summary.mode_counts;
+  const allModes = new Set([...Object.keys(bModes), ...Object.keys(aModes)]);
+  let html = '<thead><tr><th>Failure mode</th><th>Before count</th><th>After count</th><th>Change</th><th>Status</th></tr></thead><tbody>';
+  Array.from(allModes).sort().forEach(mode => {
+    const b = bModes[mode] || 0;
+    const a = aModes[mode] || 0;
+    let status, cls;
+    if (!(mode in bModes) && (mode in aModes)) {
+      status = "NEW"; cls = "status-new";
+    } else if (!(mode in aModes) && (mode in bModes)) {
+      status = "resolved"; cls = "status-improved";
+    } else if (a < b) {
+      status = "improved"; cls = "status-improved";
+    } else if (a > b) {
+      status = "WORSE"; cls = "status-worse";
+    } else {
+      status = "unchanged"; cls = "status-unchanged";
+    }
+    html += '<tr>' +
+      '<td class="case-id-cell">' + mode + '</td>' +
+      '<td>' + b + '</td>' +
+      '<td>' + a + '</td>' +
+      '<td>' + (a - b > 0 ? "+" : "") + (a - b) + '</td>' +
+      '<td><span class="status-badge ' + cls + '">' + status + '</span></td>' +
+      '</tr>';
+  });
+  html += '</tbody>';
+  document.getElementById("regressionTable").innerHTML = html;
+
+  const bCost = DATA.before.summary.cost_mean;
+  const aCost = DATA.after.summary.cost_mean;
+  const bMax = DATA.before.summary.cost_max;
+  const aMax = DATA.after.summary.cost_max;
+  document.getElementById("mitigationCost").innerHTML =
+    'Real price paid for the mitigation: mean cost per question moved from ' + fmtCost(bCost) + ' to ' + fmtCost(aCost) +
+    ' (' + (aCost - bCost >= 0 ? '+' : '') + fmtCost(aCost - bCost).replace('$','$') + '), ' +
+    'and max cost per question moved from ' + fmtCost(bMax) + ' to ' + fmtCost(aMax) + '.';
+}
+
+async function load() {
+  try {
+    const res = await fetch("/api/week8/results");
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    DATA = await res.json();
+    document.getElementById("loading").style.display = "none";
+    document.getElementById("content").style.display = "block";
+    renderMetrics();
+    renderGap();
+    renderCaseTable("before");
+    renderRegression();
+  } catch (err) {
+    document.getElementById("loading").style.display = "none";
+    const box = document.getElementById("errorBox");
+    box.style.display = "block";
+    box.textContent = "Could not load Week 8 results: " + err.message;
+  }
+}
+
+load();
+</script>
+
+</body>
+</html>

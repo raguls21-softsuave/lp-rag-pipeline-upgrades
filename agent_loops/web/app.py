@@ -17,6 +17,7 @@ from inside agent_loops/.
 """
 
 from __future__ import annotations
+import json
 import os
 import sys
 from pathlib import Path
@@ -42,6 +43,8 @@ app.mount("/static", StaticFiles(directory=str(_STATIC_DIR)), name="static")
 
 _CONTRACTS_BY_ID = {c["id"]: c for c in CONTRACTS}
 _REVIEWER_CACHE: dict[str, object] = {}
+
+_WEEK8_RESULTS_DIR = Path(__file__).resolve().parents[1] / "week8" / "results"
 
 
 def _has_live_key() -> bool:
@@ -118,6 +121,27 @@ class RunRequest(BaseModel):
 @app.get("/")
 def index():
     return FileResponse(str(_STATIC_DIR / "index.html"))
+
+
+@app.get("/week8-eval")
+def week8_eval_page():
+    return FileResponse(str(_STATIC_DIR / "week8_eval.html"))
+
+
+@app.get("/api/week8/results")
+def week8_results():
+    """Reads the real Week 8 trajectory-eval results fresh from disk on
+    every request (no caching), so edits to the JSON files are reflected
+    immediately."""
+    before_path = _WEEK8_RESULTS_DIR / "before.json"
+    after_path = _WEEK8_RESULTS_DIR / "after.json"
+    if not before_path.exists() or not after_path.exists():
+        raise HTTPException(404, "Week 8 result files not found on disk")
+    with open(before_path, "r", encoding="utf-8") as f:
+        before = json.load(f)
+    with open(after_path, "r", encoding="utf-8") as f:
+        after = json.load(f)
+    return {"before": before, "after": after}
 
 
 @app.get("/api/status")
