@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agent Evidence</title>
+<script src="/agent-loops/static/markdown.js"></script>
+<style>
+  :root {
+    --bg: #0b1120; --panel: #131c31; --panel-2: #1a2540; --border: #253357;
+    --text: #e6ebf5; --text-dim: #8b96b3; --accent: #d4af6a; --accent-2: #6ab0d4;
+    --ok: #4fd48a; --warn: #e8b34c; --bad: #e0637a;
+    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); }
+  body { padding: 22px clamp(16px, 4vw, 44px) 60px; }
+  a { color: var(--accent-2); }
+  h1 { font-size: 1.4rem; margin: 0 0 4px; } h1 span { color: var(--accent); }
+  .sub { color: var(--text-dim); font-size: .84rem; margin-bottom: 18px; max-width: 900px; line-height: 1.5; }
+  .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; margin-bottom: 18px; }
+  .panel h2 { font-size: .98rem; margin: 0 0 10px; }
+  .panel h2 .n { color: var(--text-dim); font-weight: 400; font-size: .8rem; }
+  .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  @media (max-width: 900px) { .cards { grid-template-columns: 1fr; } }
+  .arm { background: var(--panel-2); border: 1px solid var(--border); border-radius: 11px; padding: 13px 14px; }
+  .arm h3 { margin: 0 0 3px; font-size: .9rem; } .arm .how { font-size: .74rem; color: var(--text-dim); min-height: 2.6em; }
+  .big { display: flex; gap: 16px; margin: 10px 0 6px; }
+  .big div { font-size: .66rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: .5px; }
+  .big b { display: block; font-size: 1.45rem; letter-spacing: 0; text-transform: none; }
+  .small { font-size: .76rem; color: var(--text-dim); line-height: 1.6; }
+  .ok { color: var(--ok); } .bad { color: var(--bad); } .warn { color: var(--warn); } .dim { color: var(--text-dim); }
+  .legend { font-size: .78rem; color: var(--text-dim); margin: 0 0 10px; line-height: 1.6; }
+  .pill { display: inline-block; font-size: .66rem; font-weight: 800; padding: 2px 7px; border-radius: 999px; letter-spacing: .3px; }
+  .pill.lucky { background: rgba(232,179,76,.15); color: var(--warn); border: 1px solid var(--warn); }
+  .pill.earned { background: rgba(79,212,138,.12); color: var(--ok); border: 1px solid var(--ok); }
+  .pill.fail { background: rgba(224,99,122,.12); color: var(--bad); border: 1px solid var(--bad); }
+  table.matrix { width: 100%; border-collapse: collapse; font-size: .8rem; }
+  table.matrix th, table.matrix td { border-bottom: 1px solid var(--border); padding: 9px 8px; text-align: left; vertical-align: top; }
+  table.matrix th { font-size: .66rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: .4px; }
+  .q { font-weight: 600; } .cat { font-size: .66rem; color: var(--accent); text-transform: uppercase; letter-spacing: .5px; font-weight: 800; }
+  .needs { font-size: .74rem; color: var(--text-dim); margin-top: 4px; }
+  .cell { cursor: pointer; border: 1px solid var(--border); border-radius: 9px; padding: 7px 9px; background: var(--panel-2); min-width: 150px; }
+  .cell:hover { border-color: var(--accent-2); }
+  .cell.sel { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .cell .row { font-size: .74rem; margin: 1px 0; }
+  .cell .modes { font-size: .68rem; color: var(--text-dim); margin-top: 3px; }
+  .detail { display: none; }
+  .detail h3 { margin: 0 0 8px; font-size: .92rem; }
+  .cols { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 16px; }
+  @media (max-width: 900px) { .cols { grid-template-columns: 1fr; } }
+  .answer { background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: .84rem; }
+  .answer p { margin: 5px 0; } .answer table { border-collapse: collapse; font-size: .76rem; } .answer td, .answer th { border: 1px solid var(--border); padding: 3px 6px; }
+  .ev { font-size: .76rem; line-height: 1.6; }
+  .step { border: 1px solid var(--border); border-radius: 9px; margin-bottom: 7px; overflow: hidden; background: var(--panel-2); }
+  .step .h { padding: 5px 10px; font-size: .74rem; font-weight: 800; border-bottom: 1px solid var(--border); }
+  .step .h code { color: var(--accent); }
+  .step .r { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 6px; padding: 4px 10px; font-size: .74rem; color: var(--text-dim); overflow-wrap: anywhere; }
+  .step .r b { font-size: .62rem; letter-spacing: .6px; padding-top: 2px; }
+  .r b.t { color: #6ab0d4; } .r b.a { color: #d4af6a; } .r b.o { color: #a99bf0; }
+  .contract-card { display: flex; gap: 22px; flex-wrap: wrap; align-items: center; }
+  .contract-card .kpi b { font-size: 1.2rem; display: block; } .contract-card .kpi { font-size: .7rem; color: var(--text-dim); text-transform: uppercase; }
+  .empty { color: var(--text-dim); font-size: .84rem; padding: 26px 0; text-align: center; }
+</style>
+</head>
+<body>
+
+<h1>Agent <span>evidence</span></h1>
+<div class="sub">
+  Week 8's method (grade the <b>outcome</b> and the <b>path</b> separately) applied to both agents in this project.
+  An answer that is right but was <b>not</b> backed by the evidence it needed is marked
+  <span class="pill lucky">LUCKY</span>: it happened to work this time, nothing guarantees it next time.
+  Every number below comes from a real recorded run against the live model; click any cell to replay it.
+</div>
+
+<div class="panel">
+  <h2>Contract review agent &mdash; Week 8 before / after <span class="n">(10 contracts, one prompt mitigation)</span></h2>
+  <div class="contract-card" id="contractCard"><span class="dim">Loading&hellip;</span></div>
+</div>
+
+<div class="panel">
+  <h2>Chat &mdash; same 10 questions: fixed path vs agent (plus the retired v1, the &ldquo;before&rdquo;) <span class="n">(evals/run_agent_scenarios.py)</span></h2>
+  <div class="cards" id="armCards"><div class="empty">Loading&hellip;</div></div>
+</div>
+
+<div class="panel">
+  <h2>Scenario matrix <span class="n">&mdash; what each kind of question needs, and what each path actually did</span></h2>
+  <div class="legend">
+    <b>Outcome</b> = the answer states the required facts (or refuses when it must).
+    <b>Path</b> = every passage the answer depends on was actually read <i>and</i> cited.
+    <span class="pill earned">EARNED</span> both &middot; <span class="pill lucky">LUCKY</span> right answer, missing evidence &middot; <span class="pill fail">FAIL</span> wrong answer.
+  </div>
+  <div id="matrix"><div class="empty">Loading&hellip;</div></div>
+</div>
+
+<div class="panel detail" id="detail"></div>
+
+<script>
+const esc = Markdown.escapeHtml;
+const ARM_HOW = {
+  fixed: "Code decides: 1 search (top 5) -> score gate -> 1 answer call.",
+  v1: "RETIRED - the agent before the fix: one search tool, up to 2 searches. Recorded runs only.",
+  agent: "LangGraph agent: plan -> table of contents -> read each needed section -> verify -> answer.",
+};
+let DATA = null;
+
+function verdictPill(row) {
+  if (!row) return '<span class="dim">not run</span>';
+  if (!row.outcome_ok) return '<span class="pill fail">FAIL</span>';
+  return row.trajectory_ok ? '<span class="pill earned">EARNED</span>' : '<span class="pill lucky">LUCKY</span>';
+}
+const mark = (v) => (v ? '<span class="ok">&#10003;</span>' : '<span class="bad">&#10007;</span>');
+const pct = (x) => Math.round(x * 100) + "%";
+
+async function loadContractCard() {
+  try {
+    const res = await fetch("/agent-loops/api/week8/results");
+    const { before, after } = await res.json();
+    const b = before.summary, a = after.summary;
+    const u = (s) => s.mode_counts.under_flagging || 0;
+    document.getElementById("contractCard").innerHTML = `
+      <div class="kpi"><b>${pct(b.trajectory_pass_rate)} &rarr; <span class="ok">${pct(a.trajectory_pass_rate)}</span></b>right-path rate</div>
+      <div class="kpi"><b>${b.gap.toFixed(2)} &rarr; <span class="ok">${a.gap.toFixed(2)}</span></b>lucky gap (outcome &minus; path)</div>
+      <div class="kpi"><b>${u(b)} &rarr; <span class="ok">${u(a)}</span></b>under-flagging cases</div>
+      <div class="kpi"><b>$${b.cost_mean.toFixed(5)} &rarr; <span class="warn">$${a.cost_mean.toFixed(5)}</span></b>mean cost (the price of the fix)</div>
+      <a href="/agent-loops/week8-eval">Full before / after breakdown &rarr;</a>`;
+  } catch (e) {
+    document.getElementById("contractCard").innerHTML = '<span class="dim">Week 8 results not available.</span>';
+  }
+}
+
+function renderCards() {
+  const arms = ["fixed", "v1", "agent"];
+  document.getElementById("armCards").innerHTML = arms.map((arm) => {
+    const d = DATA.arms[arm];
+    if (!d) return `<div class="arm"><h3>${esc(arm)}</h3><div class="how">${esc(ARM_HOW[arm])}</div><div class="empty">not run yet</div></div>`;
+    const s = d.summary;
+    const modes = Object.entries(s.mode_counts).map(([m, n]) => `${esc(m)} &times;${n}`).join(", ") || "none";
+    return `<div class="arm"><h3>${esc(d.label)}</h3><div class="how">${esc(ARM_HOW[arm])}</div>
+      <div class="big"><div>outcome<b>${pct(s.outcome_pass_rate)}</b></div><div>path<b>${pct(s.trajectory_pass_rate)}</b></div><div>lucky<b class="${s.lucky.length ? "warn" : "ok"}">${s.lucky.length}</b></div></div>
+      <div class="small">${s.n < DATA.scenarios.length ? `<span class="warn">based on ${s.n} of ${DATA.scenarios.length} questions so far</span><br>` : `all ${s.n} questions<br>`}failure modes: ${modes}<br>per question: ${s.mean_tool_calls.toFixed(1)} steps &middot; ${Math.round(s.mean_tokens)} tokens &middot; $${s.mean_cost_usd.toFixed(5)} &middot; ${s.mean_seconds.toFixed(1)}s</div></div>`;
+  }).join("");
+}
+
+function renderMatrix() {
+  const byArm = {};
+  for (const [arm, d] of Object.entries(DATA.arms)) byArm[arm] = Object.fromEntries(d.rows.map((r) => [r.scenario_id, r]));
+  const arms = ["fixed", "v1", "agent"];
+  document.getElementById("matrix").innerHTML = `<table class="matrix"><thead><tr><th style="width:38%">Question &amp; what it needs</th>${arms.map((a) => `<th>${esc(DATA.arms[a]?.label || a)}</th>`).join("")}</tr></thead><tbody>` +
+    DATA.scenarios.map((s) => `<tr><td><div class="cat">${esc(s.category)}</div><div class="q">${esc(s.question)}</div><div class="needs">Needs: ${esc(s.needed_steps)}</div></td>` +
+      arms.map((a) => {
+        const r = byArm[a]?.[s.id];
+        if (!r) return '<td><span class="dim">not run</span></td>';
+        return `<td><div class="cell" data-arm="${a}" data-id="${s.id}">${verdictPill(r)}
+          <div class="row">outcome ${mark(r.outcome_ok)} &middot; path ${mark(r.trajectory_ok)}</div>
+          <div class="row dim">${r.tool_call_sequence.length} step(s)</div>
+          ${r.modes.length ? `<div class="modes">${r.modes.map(esc).join(", ")}</div>` : ""}</div></td>`;
+      }).join("") + "</tr>").join("") + "</tbody></table>";
+}
+
+function stepHtml(step, n) {
+  const obs = step.observation || {};
+  const o = Object.entries(obs).map(([k, v]) => `<div><i>${esc(k)}</i>: ${esc(Array.isArray(v) ? v.join(" | ") : typeof v === "object" ? JSON.stringify(v) : String(v))}</div>`).join("") || "&mdash;";
+  if (step.kind === "final_answer") return `<div class="step"><div class="h">${n}. ANSWER</div><div class="r"><b class="o">CHECK</b><span>${o}</span></div></div>`;
+  if (step.kind === "stopped_budget") return `<div class="step"><div class="h bad">${n}. STOPPED &mdash; ${esc(step.detail || "")}</div></div>`;
+  const think = step.thought ? esc(step.thought.length > 380 ? step.thought.slice(0, 380) + "..." : step.thought) : '<i>(no reasoning text this turn)</i>';
+  return `<div class="step"><div class="h">${n}. <code>${esc(step.tool_name)}</code></div>
+    <div class="r"><b class="t">THINK</b><span>${think}</span></div>
+    <div class="r"><b class="a">ACT</b><span><code>${esc(step.tool_name)}(${esc(JSON.stringify(step.tool_input || {}))})</code></span></div>
+    <div class="r"><b class="o">OBSERVE</b><span>${o}</span></div></div>`;
+}
+
+function showDetail(arm, id) {
+  document.querySelectorAll(".cell").forEach((c) => c.classList.toggle("sel", c.dataset.arm === arm && c.dataset.id === id));
+  const r = DATA.arms[arm].rows.find((x) => x.scenario_id === id);
+  const s = DATA.scenarios.find((x) => x.id === id);
+  const ev = s.required_evidence.map((p) => `<div>${r.evidence_seen[p] ? '<span class="ok">seen</span>' : '<span class="bad">NOT seen</span>'} &middot; ${r.evidence_cited[p] ? '<span class="ok">cited</span>' : '<span class="bad">NOT cited</span>'} &mdash; &ldquo;${esc(p)}&rdquo;</div>`).join("") || '<div class="dim">(no passage required &mdash; the correct behaviour is to refuse)</div>';
+  const el = document.getElementById("detail");
+  el.style.display = "block";
+  el.innerHTML = `<h3>${esc(DATA.arms[arm].label)} &mdash; ${esc(s.category)} ${verdictPill(r)}</h3>
+    <div class="small" style="margin-bottom:10px"><b>Q:</b> ${esc(s.question)}<br><b>Needs:</b> ${esc(s.needed_steps)}</div>
+    <div class="cols"><div>
+      <div class="answer">${Markdown.render(r.answer)}</div>
+      <div class="ev" style="margin-top:10px"><b>Required evidence</b>${ev}</div>
+      <div class="ev" style="margin-top:8px"><b>Seen by the model:</b> ${esc(r.seen.join(" | ") || "nothing")}<br><b>Cited:</b> ${esc(r.cited.join(" | ") || "nothing")}</div>
+      <div class="small" style="margin-top:8px">${r.input_tokens + r.output_tokens} tokens &middot; $${r.cost_usd.toFixed(5)} &middot; ${r.elapsed_seconds}s &middot; stopped: ${esc(r.stopped_reason)}</div>
+    </div><div>${r.steps.map((st, i) => stepHtml(st, i + 1)).join("")}</div></div>`;
+  el.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+document.getElementById("matrix").addEventListener("click", (e) => {
+  const cell = e.target.closest(".cell");
+  if (cell) showDetail(cell.dataset.arm, cell.dataset.id);
+});
+
+(async function () {
+  loadContractCard();
+  try {
+    DATA = await (await fetch("/api/evals/agent-scenarios")).json();
+    renderCards();
+    renderMatrix();
+  } catch (e) {
+    document.getElementById("matrix").innerHTML = '<div class="empty">Could not load results.</div>';
+  }
+})();
+</script>
+</body>
+</html>

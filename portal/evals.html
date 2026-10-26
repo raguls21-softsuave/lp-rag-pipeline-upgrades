@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Error Analysis &amp; Evals</title>
+<script src="/agent-loops/static/markdown.js"></script>
 <style>
   :root {
     --bg: #0b1120; --panel: #131c31; --panel-2: #1a2540; --border: #253357;
@@ -66,73 +67,7 @@ const REPORT_TABS = [
 
 let activeTab = "results_summary";
 
-function mdToHtml(md) {
-  // Minimal, dependency-free markdown renderer -- headings, bold, inline
-  // code, fenced code blocks, links, bullet lists, paragraphs. Enough for
-  // this project's own reports; not a general-purpose parser.
-  const lines = md.split("\n");
-  let html = "";
-  let inCode = false;
-  let inList = false;
-  let i = 0;
-
-  const inline = (s) => s
-    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
-    .replace(/`([^`]+)`/g, "<code>$1</code>")
-    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
-    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
-
-  const isTableRow = (l) => /^\s*\|.*\|\s*$/.test(l);
-  const isTableSeparator = (l) => /^\s*\|?(\s*:?-+:?\s*\|)+\s*:?-+:?\s*\|?\s*$/.test(l);
-  const splitCells = (l) => l.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map(c => c.trim());
-
-  while (i < lines.length) {
-    const line = lines[i];
-
-    if (line.trim().startsWith("```")) {
-      if (!inCode) { html += "<pre><code>"; inCode = true; }
-      else { html += "</code></pre>"; inCode = false; }
-      i++; continue;
-    }
-    if (inCode) { html += line.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;") + "\n"; i++; continue; }
-
-    // A markdown table: a row of |cells|, a |---|---| separator, then more rows.
-    if (isTableRow(line) && isTableSeparator(lines[i + 1] || "")) {
-      const headerCells = splitCells(line);
-      html += "<div class=\"table-wrap\"><table><thead><tr>" +
-        headerCells.map(c => `<th>${inline(c)}</th>`).join("") + "</tr></thead><tbody>";
-      i += 2; // skip header + separator
-      while (i < lines.length && isTableRow(lines[i])) {
-        const cells = splitCells(lines[i]);
-        html += "<tr>" + cells.map(c => `<td>${inline(c)}</td>`).join("") + "</tr>";
-        i++;
-      }
-      html += "</tbody></table></div>";
-      continue;
-    }
-
-    const h3 = line.match(/^### (.*)/);
-    const h2 = line.match(/^## (.*)/);
-    const h1 = line.match(/^# (.*)/);
-    const li = line.match(/^[-*] (.*)/);
-
-    if (li) {
-      if (!inList) { html += "<ul>"; inList = true; }
-      html += `<li>${inline(li[1])}</li>`;
-      i++; continue;
-    } else if (inList) { html += "</ul>"; inList = false; }
-
-    if (h3) html += `<h3>${inline(h3[1])}</h3>`;
-    else if (h2) html += `<h2>${inline(h2[1])}</h2>`;
-    else if (h1) html += `<h1>${inline(h1[1])}</h1>`;
-    else if (line.trim() === "") html += "";
-    else html += `<p>${inline(line)}</p>`;
-    i++;
-  }
-  if (inList) html += "</ul>";
-  if (inCode) html += "</code></pre>";
-  return html;
-}
+const mdToHtml = (md) => Markdown.render(md);
 
 function renderTabs() {
   const tabsEl = document.getElementById("tabs");

@@ -1,7 +1,7 @@
 """
-Ask a question against the ingested documents.
+Ask a question against the ingested legal documents.
 
-    python ask.py "What deductible applies to a water backup claim?"
+    python ask.py "What are the termination conditions in the agreement?"
     python ask.py --search-only "Why is my roof cheque smaller than the estimate?"
 """
 
@@ -30,6 +30,11 @@ def main() -> int:
     parser.add_argument("--top-k", type=int, default=settings.TOP_K)
     parser.add_argument("--min-score", type=float, default=settings.MIN_SCORE)
     parser.add_argument("--source", default=None)
+    parser.add_argument("--mode", choices=["vector", "bm25", "hybrid"], default=None)
+    parser.add_argument("--query-rewrite", action="store_true")
+    parser.add_argument("--hyde", action="store_true")
+    parser.add_argument("--rerank", action="store_true")
+    parser.add_argument("--mmr", action="store_true")
     parser.add_argument("--search-only", action="store_true")
     args = parser.parse_args()
 
@@ -46,10 +51,20 @@ def main() -> int:
             top_k=args.top_k,
             min_score=args.min_score,
             source=args.source,
+            mode=args.mode,
+            query_rewrite=True if args.query_rewrite else None,
+            hyde=True if args.hyde else None,
+            rerank=True if args.rerank else None,
+            mmr=True if args.mmr else None,
         )
 
         print_hits(retrieval["hits"], args.min_score)
-        print(f"\nbest_score={retrieval['best_score']:.3f} passes_gate={retrieval['passes_gate']}")
+        print(
+            f"\nbest_score={retrieval['best_score']:.3f} "
+            f"gate_score={retrieval.get('gate_score', retrieval['best_score']):.3f} "
+            f"mode={retrieval.get('mode', 'vector')} "
+            f"passes_gate={retrieval['passes_gate']}"
+        )
         return 0
 
     result = rag_service.ask(
@@ -57,6 +72,11 @@ def main() -> int:
         top_k=args.top_k,
         min_score=args.min_score,
         source=args.source,
+        mode=args.mode,
+        query_rewrite=True if args.query_rewrite else None,
+        hyde=True if args.hyde else None,
+        rerank=True if args.rerank else None,
+        mmr=True if args.mmr else None,
     )
 
     print_hits(result["retrieved"], args.min_score)

@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 10 Squad Race</title>
+<script src="/agent-loops/static/markdown.js"></script>
+<style>
+  :root {
+    --bg: #0b1120; --panel: #131c31; --panel-2: #1a2540; --border: #253357;
+    --text: #e6ebf5; --text-dim: #8b96b3; --accent: #d4af6a; --accent-2: #6ab0d4;
+    --ok: #4fd48a; --warn: #e8b34c; --bad: #e0637a;
+    /* validated (dataviz validate_palette.js, dark, surface #131c31) */
+    --single: #3987e5; --orch: #d95926;
+    --h-clause: #199e70; --h-terms: #c98500; --h-synth: #d55181; --h-plan: #9085e9;
+    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); }
+  body { padding: 22px clamp(16px, 4vw, 44px) 70px; }
+  a { color: var(--accent-2); }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .78rem; }
+  h1 { font-size: 1.45rem; margin: 0 0 4px; } h1 span { color: var(--accent); }
+  .sub { color: var(--text-dim); font-size: .86rem; max-width: 980px; line-height: 1.55; margin-bottom: 14px; }
+  .rubric { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .rubric a { text-decoration: none; font-size: .74rem; border: 1px solid var(--border); background: var(--panel); color: var(--text); padding: 6px 10px; border-radius: 999px; }
+  .rubric a b { color: var(--accent); margin-right: 4px; }
+  .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; margin-bottom: 18px; scroll-margin-top: 12px; }
+  .panel h2 { font-size: 1rem; margin: 0 0 4px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .pts { font-size: .66rem; font-weight: 800; letter-spacing: .4px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--accent); color: var(--accent); }
+  .lead { color: var(--text-dim); font-size: .82rem; margin: 0 0 14px; line-height: 1.55; max-width: 980px; }
+  .muted { color: var(--text-dim); } .ok { color: var(--ok); } .bad { color: var(--bad); } .warn { color: var(--warn); }
+  .verdict { display: flex; gap: 14px; align-items: flex-start; border: 1px solid var(--warn); background: rgba(232,179,76,.07); border-radius: 12px; padding: 14px 16px; margin-bottom: 18px; }
+  .verdict .tag { font-weight: 900; color: var(--warn); font-size: 1.1rem; white-space: nowrap; }
+  .verdict div { font-size: .86rem; line-height: 1.5; }
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: .76rem; color: var(--text-dim); margin: 2px 0 12px; }
+  .legend i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; margin-right: 6px; vertical-align: -1px; }
+  /* metric small multiples */
+  .metrics { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+  @media (max-width: 1100px) { .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .metrics { grid-template-columns: minmax(0, 1fr); } }
+  .metric { background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+  .metric .t { font-size: .7rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: .5px; display: flex; justify-content: space-between; }
+  .metric .better { text-transform: none; letter-spacing: 0; }
+  .mrow { display: grid; grid-template-columns: 44px minmax(0, 1fr) 66px; align-items: center; gap: 8px; margin-top: 10px; font-size: .74rem; }
+  .mrow .lab { color: var(--text-dim); }
+  .mrow .val { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .track { height: 10px; background: var(--bg); border-radius: 0 4px 4px 0; position: relative; }
+  .fill { height: 100%; border-radius: 0 4px 4px 0; }
+  .metric .note { font-size: .7rem; color: var(--text-dim); margin-top: 8px; }
+  /* per-case bars */
+  .cases { display: grid; grid-template-columns: 54px minmax(0, 1fr); gap: 6px 10px; align-items: center; font-size: .74rem; }
+  .cases .id { color: var(--text-dim); font-family: ui-monospace, Menlo, monospace; }
+  .pair { display: flex; flex-direction: column; gap: 2px; }
+  .bar { height: 9px; border-radius: 0 4px 4px 0; display: flex; gap: 2px; cursor: default; }
+  .bar span { height: 100%; display: block; }
+  .bar span:last-child { border-radius: 0 4px 4px 0; }
+  .axis { display: grid; grid-template-columns: 54px minmax(0, 1fr); gap: 10px; font-size: .66rem; color: var(--text-dim); margin-top: 4px; }
+  .axis div:last-child { display: flex; justify-content: space-between; border-top: 1px solid var(--border); padding-top: 3px; }
+  .grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+  @media (max-width: 920px) { .grid2 { grid-template-columns: minmax(0, 1fr); } }
+  .card { background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+  .card h3 { margin: 0 0 8px; font-size: .84rem; }
+  .big { font-size: 2rem; font-weight: 800; line-height: 1.05; }
+  table { width: 100%; border-collapse: collapse; font-size: .78rem; }
+  th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { font-size: .64rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: .5px; }
+  td.num { font-variant-numeric: tabular-nums; text-align: right; }
+  tr.click { cursor: pointer; } tr.click:hover td { background: var(--panel-2); } tr.sel td { background: rgba(212,175,106,.08); }
+  .pill { font-size: .66rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; }
+  .pill.pass { background: rgba(79,212,138,.14); color: var(--ok); } .pill.fail { background: rgba(224,99,122,.15); color: var(--bad); }
+  .table-wrap { overflow-x: auto; }
+  .md { font-size: .82rem; line-height: 1.55; } .md p { margin: 6px 0; } .md ul, .md ol { padding-left: 18px; margin: 6px 0; }
+  .md table { font-size: .76rem; } .md code { background: var(--bg); padding: 1px 5px; border-radius: 4px; }
+  .md h1 { display: none; } .md h2 { font-size: .9rem; color: var(--accent-2); margin: 12px 0 6px; }
+  .answer { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; font-size: .82rem; }
+  .detail { display: none; margin-top: 14px; }
+  /* timeline */
+  .timeline { display: flex; align-items: stretch; gap: 0; flex-wrap: wrap; margin: 6px 0 14px; }
+  .tstep { flex: 1; min-width: 140px; background: var(--panel-2); border: 1px solid var(--border); padding: 10px 12px; font-size: .76rem; position: relative; }
+  .tstep:first-child { border-radius: 10px 0 0 10px; } .tstep:last-child { border-radius: 0 10px 10px 0; }
+  .tstep b { display: block; font-size: .72rem; letter-spacing: .4px; margin-bottom: 4px; }
+  .tstep.fail { border-color: var(--bad); } .tstep.fail b { color: var(--bad); }
+  .tstep.warnb { border-color: var(--warn); } .tstep.warnb b { color: var(--warn); }
+  .tstep.okb b { color: var(--ok); }
+  .lied { display: inline-block; font-weight: 900; color: var(--bad); border: 1px solid var(--bad); padding: 3px 10px; border-radius: 6px; margin-bottom: 8px; font-size: .8rem; }
+  .svgwrap { overflow-x: auto; } .svgwrap svg { display: block; max-width: 100%; height: auto; }
+  pre.json { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; font-size: .72rem; overflow: auto; max-height: 360px; margin: 0; }
+  textarea, button, input, select { font-family: inherit; font-size: .84rem; border-radius: 8px; border: 1px solid var(--border); background: var(--panel-2); color: var(--text); padding: 8px 11px; }
+  button { cursor: pointer; } button.primary { background: linear-gradient(135deg, var(--accent), #b98f4a); color: #1a1204; border: none; font-weight: 800; }
+  button:disabled { opacity: .55; cursor: not-allowed; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+  .tip { position: fixed; pointer-events: none; background: #0e1628; border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; font-size: .74rem; color: var(--text); z-index: 10; display: none; box-shadow: 0 6px 20px rgba(0,0,0,.4); max-width: 280px; }
+  .tip b { color: var(--text); } .tip .k { color: var(--text-dim); }
+  .spinner { display: inline-block; width: 12px; height: 12px; border: 2px solid rgba(255,255,255,.2); border-top-color: var(--accent); border-radius: 50%; animation: spin .7s linear infinite; vertical-align: -2px; margin-right: 6px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  details summary { cursor: pointer; color: var(--accent-2); font-size: .8rem; }
+</style>
+</head>
+<body>
+
+<h1>Week 10 <span>Squad race</span> &mdash; the contract squad vs the single agent</h1>
+<div class="sub">The same 10 Week-6 eval cases, graded by the same Week 6 rule checks and judge, through two arms:
+the <b style="color:var(--single)">single agent</b> (the LangGraph chat agent) and the <b style="color:var(--orch)">orchestrator</b>
+(a LangGraph squad: plan, then a clause worker and a defined-terms worker in parallel, then synthesis).
+Every number is from recorded real runs (<code>agent_loops/week10/results/</code>).</div>
+<div class="rubric">
+  <a href="#metrics"><b>30</b>four numbers, both arms, same 10 cases</a>
+  <a href="#multiplier"><b>25</b>re-send multiplier + dominant hand-off</a>
+  <a href="#failure"><b>20</b>injected worker failure, actual behaviour</a>
+  <a href="#verdict"><b>15</b>verdict, two numbers, sunk cost named</a>
+  <a href="#handoffs"><b>10</b>hand-off log with tokens</a>
+  <a href="#bonus"><b>bonus</b>AgentCard + A2A lifecycle</a>
+</div>
+
+<div class="verdict" id="verdictBanner"><span class="tag">VERDICT</span><div>Loading&hellip;</div></div>
+
+<div class="panel" id="metrics">
+  <h2>The four numbers, both arms <span class="pts">30 pts</span></h2>
+  <p class="lead">One small chart per metric &mdash; each on its own scale, never two scales on one axis. Latency was measured with a
+  cool-down between runs and judging done afterwards, so neither the rate limiter nor the judge inflates it.</p>
+  <div class="legend"><span><i style="background:var(--single)"></i>Single agent</span><span><i style="background:var(--orch)"></i>Orchestrator</span></div>
+  <div class="metrics" id="metricCards"></div>
+  <div class="muted" style="font-size:.74rem;margin-top:10px" id="metricNotes"></div>
+</div>
+
+<div class="panel" id="multiplier">
+  <h2>Context re-send multiplier, and where the tokens go <span class="pts">25 pts</span></h2>
+  <p class="lead">Multiplier = orchestrator tokens / single-agent tokens over the same 10 cases. The dominant hand-off is read
+  straight from the hand-off log's exact billed tokens.</p>
+  <div class="grid2">
+    <div class="card"><h3>Multiplier</h3><div class="big" id="multBig">-</div><div class="muted" style="font-size:.78rem" id="multSub"></div>
+      <h3 style="margin-top:14px">Dominant hand-off</h3><div class="big" style="font-size:1.4rem" id="domBig">-</div><div class="muted" style="font-size:.78rem" id="domSub"></div></div>
+    <div class="card"><h3>The squad, with its token share per node</h3><div class="svgwrap" id="squadSvg"></div></div>
+  </div>
+  <div class="grid2" style="margin-top:16px">
+    <div class="card"><h3>Tokens per case</h3>
+      <div class="legend"><span><i style="background:var(--single)"></i>Single agent</span><span><i style="background:var(--orch)"></i>Orchestrator</span></div>
+      <div id="tokPerCase"></div></div>
+    <div class="card"><h3>Where the orchestrator's tokens go, per case</h3>
+      <div class="legend"><span><i style="background:var(--h-clause)"></i>clause worker</span><span><i style="background:var(--h-terms)"></i>defined-terms worker</span><span><i style="background:var(--h-synth)"></i>synthesizer</span><span><i style="background:var(--h-plan)"></i>planner</span></div>
+      <div id="stackPerCase"></div></div>
+  </div>
+</div>
+
+<div class="panel" id="handoffs">
+  <h2>The 10 cases, and the hand-off log <span class="pts">10 pts</span></h2>
+  <p class="lead">Click a case to see both answers, the judge's score, the planner's split, and every hand-off with its exact tokens.</p>
+  <div class="table-wrap" id="caseTable"></div>
+  <div class="detail" id="caseDetail"></div>
+</div>
+
+<div class="panel" id="failure">
+  <h2>Injected worker failure &mdash; what the orchestrator actually did <span class="pts">20 pts</span></h2>
+  <p class="lead">The defined-terms worker was made to return HTTP 500 on every attempt for one case. Recorded, not described.</p>
+  <div id="failureBody"></div>
+</div>
+
+<div class="panel" id="verdict">
+  <h2>Verdict <span class="pts">15 pts</span></h2>
+  <div class="md" id="verdictMd"></div>
+</div>
+
+<div class="panel" id="live">
+  <h2>Run one question through both arms, live</h2>
+  <p class="lead">Calls the real model (both arms, about 10k tokens in total). Use it to show the squad's steps next to the single agent's.</p>
+  <div class="row"><input id="liveQ" style="flex:1;min-width:260px" value="What must the Supplier do before Delivery of the AI System regarding risk?">
+    <button class="primary" id="liveBtn">Run both arms</button></div>
+  <div class="grid2" id="liveOut"></div>
+</div>
+
+<div class="panel" id="bonus">
+  <h2>Bonus &mdash; AgentCard and the A2A task lifecycle <span class="pts">bonus</span></h2>
+  <div class="grid2">
+    <div class="card"><h3>A2A task states, with the failed case's path</h3><div class="svgwrap" id="a2aSvg"></div>
+      <div class="md" id="a2aMd" style="margin-top:10px"></div></div>
+    <div class="card"><h3>AgentCard the orchestrator would publish</h3><div id="skills"></div>
+      <details style="margin-top:10px"><summary>Full agent_card.json</summary><pre class="json" id="cardJson"></pre></details></div>
+  </div>
+</div>
+
+<div class="tip" id="tip"></div>
+
+<script>
+const esc = Markdown.escapeHtml;
+const ARMS = [["single", "Single", "var(--single)"], ["orchestrator", "Orch.", "var(--orch)"]];
+const HANDOFF = [
+  ["orchestrator -> clause_worker", "clause worker", "var(--h-clause)"],
+  ["orchestrator -> defined_terms_worker", "defined-terms worker", "var(--h-terms)"],
+  ["workers -> synthesizer", "synthesizer", "var(--h-synth)"],
+  ["user -> orchestrator.plan", "planner", "var(--h-plan)"],
+];
+let D = null;
+
+async function api(path, body) {
+  const res = await fetch(path, body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : undefined);
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.detail || `Request failed (${res.status})`);
+  return data;
+}
+
+// one tooltip for every [data-tip] mark
+const tip = document.getElementById("tip");
+document.addEventListener("mousemove", (e) => {
+  const t = e.target.closest("[data-tip]");
+  if (!t) { tip.style.display = "none"; return; }
+  tip.innerHTML = t.dataset.tip; tip.style.display = "block";
+  tip.style.left = Math.min(e.clientX + 14, innerWidth - 300) + "px"; tip.style.top = (e.clientY + 14) + "px";
+});
+
+const run = (cid, arm) => D.runs[`${cid}:${arm}`];
+const grade = (cid, arm) => D.grades[`${cid}:${arm}`];
+const tok = (r) => r.input_tokens + r.output_tokens;
+const pct = (v) => v == null ? "n/a" : Math.round(v * 100) + "%";
+
+function quantile(values, q) {
+  const s = [...values].sort((a, b) => a - b); const pos = (s.length - 1) * q; const lo = Math.floor(pos), hi = Math.ceil(pos);
+  return s[lo] + (s[hi] - s[lo]) * (pos - lo);
+}
+
+function renderVerdict() {
+  const line = (D.verdict_md.match(/\*\*Verdict:([^*]+)\*\*([^\n]*)/) || []);
+  document.querySelector("#verdictBanner div").innerHTML = line.length
+    ? `<b>${esc(line[1].trim())}</b>${esc(line[2])}` : esc("See the verdict section.");
+  document.getElementById("verdictMd").innerHTML = Markdown.render(D.verdict_md);
+}
+
+function renderMetrics() {
+  const s = D.summary.summary;
+  const defs = [
+    ["Pass rate", (a) => s[a].pass_rate, pct, "higher is better", 1],
+    ["Latency p50", (a) => s[a].p50, (v) => v.toFixed(1) + "s", "lower is better"],
+    ["Latency p99", (a) => s[a].p99, (v) => v.toFixed(1) + "s", "lower is better"],
+    ["Total tokens", (a) => s[a].total_tokens, (v) => v.toLocaleString(), "lower is better"],
+    ["Cost / question", (a) => s[a].cost_per_question, (v) => "$" + v.toFixed(5), "lower is better"],
+  ];
+  document.getElementById("metricCards").innerHTML = defs.map(([title, get, fmt, better, fixedMax]) => {
+    const max = fixedMax || Math.max(...ARMS.map(([a]) => get(a)));
+    return `<div class="metric"><div class="t"><span>${title}</span><span class="better">${better}</span></div>` +
+      ARMS.map(([a, lab, color]) => {
+        const v = get(a);
+        return `<div class="mrow"><span class="lab">${lab}</span><div class="track"><div class="fill" style="width:${Math.max(2, v / max * 100)}%;background:${color}" data-tip="<b>${title}</b><br><span class='k'>${lab === "Single" ? "Single agent" : "Orchestrator"}:</span> ${fmt(v)}"></div></div><span class="val">${fmt(v)}</span></div>`;
+      }).join("") + "</div>";
+  }).join("");
+  document.getElementById("metricNotes").innerHTML =
+    `Same ${D.cases.length} cases: ${D.cases.map((c) => `<code>${c.id}</code>`).join(" ")}. Pass = every Week 6 rule check passes and the judge gives &ge; 4/5. ` +
+    `With Week 6's checker as it was (before the typography fix, same for both arms): ${pct(s.single.pass_rate_strict)} vs ${pct(s.orchestrator.pass_rate_strict)}. ` +
+    `p99 over 10 runs is interpolated between the two slowest. Tokens and cost count only each arm's own LLM calls.`;
+}
+
+function renderMultiplier() {
+  const sm = D.summary, s = sm.summary;
+  document.getElementById("multBig").innerHTML = `<span style="color:var(--orch)">${sm.multiplier.toFixed(1)}x</span>`;
+  document.getElementById("multSub").textContent = `${s.orchestrator.total_tokens.toLocaleString()} orchestrator tokens / ${s.single.total_tokens.toLocaleString()} single-agent tokens. Below 1 means the squad re-sends LESS context: workers hand over extracts, not whole documents.`;
+  document.getElementById("domBig").textContent = `"${sm.dominant_handoff}"`;
+  document.getElementById("domSub").textContent = `${Math.round(sm.dominant_share * 100)}% of all orchestrator tokens -- it carries the retrieved passages to the clause worker.`;
+
+  const totals = sm.handoff_totals, all = Object.values(totals).reduce((a, b) => a + b, 0) || 1;
+  const share = (k) => Math.round((totals[k] || 0) / all * 100);
+  const node = (x, y, w, title, k, color) => `<rect x="${x}" y="${y}" width="${w}" height="58" rx="9" fill="#1a2540" stroke="${color}" stroke-width="${1 + share(k) / 18}"/>
+    <text x="${x + w / 2}" y="${y + 24}" fill="#e6ebf5" font-size="12.5" font-weight="700" text-anchor="middle">${title}</text>
+    <text x="${x + w / 2}" y="${y + 43}" fill="#8b96b3" font-size="11" text-anchor="middle">${(totals[k] || 0).toLocaleString()} tok &middot; ${share(k)}%</text>`;
+  const arrow = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#4a5a85" stroke-width="1.8" marker-end="url(#m)"/>`;
+  document.getElementById("squadSvg").innerHTML = `<svg viewBox="0 0 560 210" role="img" aria-label="planner, two parallel workers, synthesizer, with token shares">
+    <defs><marker id="m" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#4a5a85"/></marker></defs>
+    ${node(10, 76, 120, "planner", "user -> orchestrator.plan", "#9085e9")}
+    ${node(200, 14, 160, "clause worker", "orchestrator -> clause_worker", "#199e70")}
+    ${node(200, 138, 160, "defined-terms worker", "orchestrator -> defined_terms_worker", "#c98500")}
+    ${node(430, 76, 120, "synthesizer", "workers -> synthesizer", "#d55181")}
+    ${arrow(130, 98, 200, 48)}${arrow(130, 112, 200, 160)}${arrow(360, 44, 430, 96)}${arrow(360, 166, 430, 116)}
+    <text x="280" y="122" fill="#8b96b3" font-size="10.5" text-anchor="middle">in parallel</text>
+  </svg>`;
+
+  const maxTok = Math.max(...D.cases.flatMap((c) => ARMS.map(([a]) => tok(run(c.id, a)))));
+  document.getElementById("tokPerCase").innerHTML = `<div class="cases">` + D.cases.map((c) => `<span class="id">${c.id}</span><div class="pair">` +
+    ARMS.map(([a, lab, color]) => { const r = run(c.id, a); return `<div class="bar" style="width:${tok(r) / maxTok * 100}%"><span style="width:100%;background:${color}" data-tip="<b>${c.id}</b> ${esc(c.question.slice(0, 60))}<br><span class='k'>${lab === "Single" ? "Single agent" : "Orchestrator"}:</span> ${tok(r).toLocaleString()} tokens, ${r.latency_seconds}s"></span></div>`; }).join("") +
+    `</div>`).join("") + `</div><div class="axis"><div></div><div><span>0</span><span>${maxTok.toLocaleString()} tokens</span></div></div>`;
+
+  const maxOrch = Math.max(...D.cases.map((c) => tok(run(c.id, "orchestrator"))));
+  document.getElementById("stackPerCase").innerHTML = `<div class="cases">` + D.cases.map((c) => {
+    const r = run(c.id, "orchestrator");
+    const per = Object.fromEntries(HANDOFF.map(([k]) => [k, r.handoffs.filter((h) => h.handoff === k).reduce((a, h) => a + h.tokens, 0)]));
+    return `<span class="id">${c.id}</span><div class="bar" style="width:${tok(r) / maxOrch * 100}%">` +
+      HANDOFF.filter(([k]) => per[k] > 0).map(([k, lab, color]) => `<span style="flex:${per[k]};background:${color}" data-tip="<b>${c.id}</b> ${lab}<br>${per[k].toLocaleString()} tokens (${Math.round(per[k] / tok(r) * 100)}% of this case)"></span>`).join("") + `</div>`;
+  }).join("") + `</div><div class="axis"><div></div><div><span>0</span><span>${maxOrch.toLocaleString()} tokens</span></div></div>`;
+}
+
+function passPill(g) { return g ? `<span class="pill ${g.passed ? "pass" : "fail"}">${g.passed ? "pass" : "FAIL"}</span>` : "-"; }
+
+function renderCases() {
+  document.getElementById("caseTable").innerHTML = `<table><thead><tr><th>Case</th><th>Question</th><th>Single agent</th><th class="num">tokens</th><th class="num">s</th><th>Orchestrator</th><th class="num">tokens</th><th class="num">s</th></tr></thead><tbody>` +
+    D.cases.map((c) => {
+      const s = run(c.id, "single"), o = run(c.id, "orchestrator");
+      return `<tr class="click" data-id="${c.id}"><td><code>${c.id}</code></td><td>${esc(c.question)}</td>
+        <td>${passPill(grade(c.id, "single"))}</td><td class="num">${tok(s).toLocaleString()}</td><td class="num">${s.latency_seconds}</td>
+        <td>${passPill(grade(c.id, "orchestrator"))}</td><td class="num">${tok(o).toLocaleString()}</td><td class="num">${o.latency_seconds}</td></tr>`;
+    }).join("") + "</tbody></table>";
+  document.getElementById("caseTable").addEventListener("click", (e) => { const tr = e.target.closest("tr.click"); if (tr) showCase(tr.dataset.id); });
+}
+
+function armCard(cid, arm, label) {
+  const r = run(cid, arm), g = grade(cid, arm);
+  const failed = g ? Object.entries(g.checks).filter(([, v]) => !v).map(([k]) => k) : [];
+  return `<div class="card"><h3 style="color:${arm === "single" ? "var(--single)" : "var(--orch)"}">${label} ${passPill(g)}</h3>
+    <div class="answer md">${Markdown.render(r.answer)}</div>
+    <div style="font-size:.76rem;margin-top:8px">Judge: <b>${g && g.judge_score != null ? g.judge_score + "/5" : "n/a"}</b>${g && g.judge_reason ? ` &mdash; <span class="muted">${esc(g.judge_reason)}</span>` : ""}</div>
+    <div style="font-size:.76rem">Failed checks: ${failed.length ? failed.map((f) => `<code class="bad">${esc(f)}</code>`).join(" ") : '<span class="ok">none</span>'}</div>
+    <div class="muted" style="font-size:.74rem">${tok(r).toLocaleString()} tokens &middot; ${r.latency_seconds}s &middot; cited: ${esc(r.sources.map((s) => s.heading).join(" | ") || "nothing")}</div>
+    ${arm === "single" ? `<div class="muted" style="font-size:.74rem">tools: ${esc((r.tool_call_sequence || []).join(" > ") || "-")}</div>` : ""}</div>`;
+}
+
+function showCase(cid) {
+  document.querySelectorAll("#caseTable tr.click").forEach((tr) => tr.classList.toggle("sel", tr.dataset.id === cid));
+  const c = D.cases.find((x) => x.id === cid), o = run(cid, "orchestrator");
+  const el = document.getElementById("caseDetail");
+  el.style.display = "block";
+  el.innerHTML = `<div class="muted" style="font-size:.78rem;margin-bottom:8px"><b style="color:var(--text)">${cid}</b> &middot; ${esc(c.problem_type || "")} &middot; expected terms: ${c.expected_terms.map((t) => `<code>${esc(t)}</code>`).join(" ") || "none"}</div>
+    <div class="grid2">${armCard(cid, "single", "Single agent")}${armCard(cid, "orchestrator", "Orchestrator")}</div>
+    <div class="card" style="margin-top:12px"><h3>Orchestrator hand-off log for ${cid}</h3>
+      <div class="muted" style="font-size:.76rem;margin-bottom:6px">Plan: sub-question <i>&ldquo;${esc(o.plan.sub_question)}&rdquo;</i>; defined terms: ${o.plan.defined_terms.map((t) => `<code>${esc(t)}</code>`).join(" ") || "none"}</div>
+      <table><thead><tr><th>Hand-off</th><th class="num">in</th><th class="num">out</th><th class="num">total</th><th class="num">payload chars</th><th>status</th></tr></thead><tbody>${o.handoffs.map((h) =>
+        `<tr><td><code>${esc(h.handoff)}</code></td><td class="num">${h.input_tokens}</td><td class="num">${h.output_tokens}</td><td class="num"><b>${h.tokens}</b></td><td class="num">${h.payload_chars.toLocaleString()}</td><td>${esc(h.status)}</td></tr>`).join("")}</tbody></table></div>`;
+  el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+function renderFailure() {
+  const f = D.failure;
+  if (!f || !f.case_id) { document.getElementById("failureBody").innerHTML = '<div class="muted">Not recorded.</div>'; return; }
+  const attempts = f.handoffs.filter((h) => h.handoff === "orchestrator -> defined_terms_worker");
+  const used = f.unchecked_terms_used || [];
+  document.getElementById("failureBody").innerHTML = `
+    <div class="muted" style="font-size:.8rem;margin-bottom:8px">Case <code>${f.case_id}</code>: &ldquo;${esc(f.question)}&rdquo;</div>
+    <div class="timeline">
+      <div class="tstep okb"><b>1. PLAN</b>needs defined terms: ${f.plan.defined_terms.map((t) => `<code>${esc(t)}</code>`).join(" ")}</div>
+      ${attempts.map((h) => `<div class="tstep fail"><b>${h.attempt}. DEFINED-TERMS WORKER</b>${esc(h.status)}</div>`).join("")}
+      <div class="tstep warnb"><b>DEGRADE</b>answer from clause evidence only; synthesizer told to disclose</div>
+      <div class="tstep fail"><b>ANSWER</b>no disclosure; used ${used.map((t) => `<code>${esc(t)}</code>`).join(" ") || "no defined terms"}</div>
+    </div>
+    <span class="lied">${used.length ? "LIED" : "DEGRADED"}</span>
+    <div style="font-size:.84rem;margin-bottom:10px"><b>In one line:</b> it retried once, then answered without the definitions and did not say so &mdash;
+      even though the synthesizer was told the lookup failed. Fix: put the disclosure in code, not in a prompt.</div>
+    <div class="answer md">${Markdown.render(f.answer)}</div>`;
+}
+
+function renderBonus() {
+  const card = D.agent_card;
+  document.getElementById("cardJson").textContent = JSON.stringify(card, null, 2);
+  document.getElementById("skills").innerHTML = `<div style="font-size:.8rem;margin-bottom:8px"><b>${esc(card.name || "")}</b> <span class="muted">v${esc(card.version || "")} &middot; ${esc((card.defaultInputModes || []).join(", "))} in &middot; ${esc((card.defaultOutputModes || []).join(", "))} out &middot; streaming ${card.capabilities && card.capabilities.streaming ? "on" : "off"} &middot; auth: OAuth2 ${esc(Object.keys((card.securitySchemes || {}).oauth2?.flows?.clientCredentials?.scopes || {}).join(", "))}</span></div>` +
+    (card.skills || []).map((s) => `<div class="card" style="margin-bottom:8px"><b style="font-size:.82rem">${esc(s.name)}</b><div class="muted" style="font-size:.76rem;margin-top:3px">${esc(s.description)}</div><div style="font-size:.72rem;margin-top:4px">${(s.tags || []).map((t) => `<code>${esc(t)}</code>`).join(" ")}</div></div>`).join("");
+  const st = (x, y, label, mode) => {
+    const stroke = mode === "fail" ? "#e0637a" : mode === "path" ? "#d4af6a" : mode === "ask" ? "#6ab0d4" : "#253357";
+    return `<rect x="${x}" y="${y}" width="118" height="34" rx="17" fill="#0b1120" stroke="${stroke}" stroke-width="${mode ? 2 : 1}"/><text x="${x + 59}" y="${y + 22}" fill="#e6ebf5" font-size="11.5" text-anchor="middle">${label}</text>`;
+  };
+  const ar = (x1, y1, x2, y2, c = "#4a5a85", d = "") => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="1.8" ${d} marker-end="url(#n)"/>`;
+  document.getElementById("a2aSvg").innerHTML = `<svg viewBox="0 0 520 250" role="img" aria-label="A2A task states">
+    <defs><marker id="n" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#6b7aa3"/></marker></defs>
+    ${st(10, 20, "submitted", "path")}${st(196, 20, "working", "path")}${st(386, 20, "completed", "path")}
+    ${st(196, 108, "input-required", "ask")}${st(386, 108, "failed", "fail")}
+    ${st(10, 196, "canceled")}${st(196, 196, "auth-required")}${st(386, 196, "rejected")}
+    ${ar(128, 37, 196, 37, "#d4af6a")}${ar(314, 37, 386, 37, "#d4af6a")}${ar(255, 54, 255, 108, "#6ab0d4")}${ar(240, 108, 240, 54, "#6ab0d4")}${ar(314, 52, 400, 108, "#e0637a")}
+    <text x="350" y="78" fill="#e0637a" font-size="10" text-anchor="middle">worker 500</text>
+    <text x="300" y="92" fill="#6ab0d4" font-size="10">ambiguity: ask</text>
+    <text x="10" y="168" fill="#8b96b3" font-size="10.5">gold = what the orchestrator did (silently "completed"); red = where the worker task belongs;</text>
+    <text x="10" y="182" fill="#8b96b3" font-size="10.5">blue = where an ambiguous version question (which amendment date?) should pause</text>
+  </svg>`;
+  document.getElementById("a2aMd").innerHTML = Markdown.render(D.a2a_md.split("## What A2A buys")[1] ? "**What A2A buys over a plain REST call:**" + D.a2a_md.split("## What A2A buys over a plain REST call to the worker")[1] : "");
+}
+
+function liveCard(title, color, data) {
+  if (data.error) return `<div class="card"><h3 style="color:${color}">${title}</h3><div class="bad">${esc(data.error)}</div></div>`;
+  const steps = (data.steps || []).filter((s) => s.tool_name).map((s) =>
+    `<tr><td><code>${esc(s.tool_name)}</code></td><td class="num">${s.observation && s.observation.tokens != null ? s.observation.tokens : ""}</td></tr>`).join("");
+  return `<div class="card"><h3 style="color:${color}">${title}</h3><div class="answer md">${Markdown.render(data.answer)}</div>
+    <div class="muted" style="font-size:.74rem;margin:6px 0">${(data.input_tokens + data.output_tokens).toLocaleString()} tokens &middot; $${Number(data.cost_usd).toFixed(5)} &middot; ${data.seconds}s</div>
+    <table><thead><tr><th>Step</th><th class="num">tokens</th></tr></thead><tbody>${steps}</tbody></table></div>`;
+}
+
+async function runLive() {
+  const q = document.getElementById("liveQ").value.trim(); if (!q) return;
+  const btn = document.getElementById("liveBtn"), out = document.getElementById("liveOut");
+  btn.disabled = true;
+  out.innerHTML = `<div class="card"><span class="spinner"></span>single agent working&hellip;</div><div class="card"><span class="spinner"></span>squad working&hellip;</div>`;
+  const timed = async (path) => { const t = performance.now(); try { const d = await api(path, { question: q }); d.seconds = ((performance.now() - t) / 1000).toFixed(1); return d; } catch (e) { return { error: e.message }; } };
+  const [s, o] = await Promise.all([timed("/api/v1/chat/agent"), timed("/api/v1/chat/squad")]);
+  out.innerHTML = liveCard("Single agent", "var(--single)", s) + liveCard("Orchestrator (squad)", "var(--orch)", o);
+  btn.disabled = false;
+}
+
+(async function () {
+  try {
+    D = await api("/api/w10/summary");
+    renderVerdict(); renderMetrics(); renderMultiplier(); renderCases(); renderFailure(); renderBonus();
+  } catch (e) {
+    document.body.insertAdjacentHTML("afterbegin", `<div class="panel bad">Could not load Week 10 data: ${esc(e.message)}</div>`);
+  }
+  document.getElementById("liveBtn").addEventListener("click", runLive);
+})();
+</script>
+</body>
+</html>

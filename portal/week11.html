@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 11 Observability</title>
+<script src="/agent-loops/static/markdown.js"></script>
+<style>
+  :root {
+    --bg: #0b1120; --panel: #131c31; --panel-2: #1a2540; --border: #253357;
+    --text: #e6ebf5; --text-dim: #8b96b3; --accent: #d4af6a; --accent-2: #6ab0d4;
+    --ok: #4fd48a; --warn: #e8b34c; --bad: #e0637a;
+    /* validated with dataviz validate_palette.js, dark, surface #131c31: all checks pass; bars also carry text labels */
+    --k-llm: #d95926; --k-tool: #3987e5; --k-mcp: #199e70; --k-other: #5b6787;
+    --s-gen: #199e70; --s-ret: #c98500; --s-tool: #d55181;
+    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); }
+  body { padding: 22px clamp(16px, 4vw, 44px) 70px; }
+  a { color: var(--accent-2); }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .78rem; }
+  h1 { font-size: 1.45rem; margin: 0 0 4px; } h1 span { color: var(--accent); }
+  .sub { color: var(--text-dim); font-size: .86rem; max-width: 1000px; line-height: 1.55; margin-bottom: 14px; }
+  .rubric { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .rubric a { text-decoration: none; font-size: .74rem; border: 1px solid var(--border); background: var(--panel); color: var(--text); padding: 6px 10px; border-radius: 999px; }
+  .rubric a b { color: var(--accent); margin-right: 4px; }
+  .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; margin-bottom: 18px; scroll-margin-top: 12px; }
+  .panel h2 { font-size: 1rem; margin: 0 0 4px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .pts { font-size: .66rem; font-weight: 800; letter-spacing: .4px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--accent); color: var(--accent); }
+  .lead { color: var(--text-dim); font-size: .82rem; margin: 0 0 14px; line-height: 1.55; max-width: 1000px; }
+  .muted { color: var(--text-dim); } .ok { color: var(--ok); } .bad { color: var(--bad); } .warn { color: var(--warn); }
+  .grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  @media (max-width: 980px) { .grid2, .grid3 { grid-template-columns: minmax(0, 1fr); } }
+  .card { background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; min-width: 0; }
+  .card h3 { margin: 0 0 8px; font-size: .84rem; }
+  .big { font-size: 1.9rem; font-weight: 800; line-height: 1.05; font-variant-numeric: tabular-nums; }
+  .k { font-size: .7rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: .5px; }
+  table { width: 100%; border-collapse: collapse; font-size: .77rem; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { font-size: .64rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: .5px; }
+  td.num { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+  tr.click { cursor: pointer; } tr.click:hover td { background: var(--panel-2); } tr.sel td { background: rgba(212,175,106,.08); }
+  .table-wrap { overflow-x: auto; }
+  .md { font-size: .82rem; line-height: 1.55; overflow-x: auto; } .md p { margin: 6px 0; } .md ul, .md ol { padding-left: 18px; margin: 6px 0; }
+  .md table { font-size: .74rem; } .md code { background: var(--bg); padding: 1px 5px; border-radius: 4px; }
+  .md h1 { display: none; } .md h2 { font-size: .9rem; color: var(--accent-2); margin: 12px 0 6px; }
+  details { background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; margin-bottom: 10px; }
+  details summary { cursor: pointer; font-size: .84rem; font-weight: 650; }
+  .controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 6px 0 12px; font-size: .78rem; }
+  input, select, button { font: inherit; font-size: .8rem; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 7px 10px; }
+  input[type=checkbox] { padding: 0; }
+  button.primary { background: var(--accent); color: #1a1405; border-color: var(--accent); font-weight: 750; cursor: pointer; }
+  label.chk { display: inline-flex; align-items: center; gap: 6px; }
+  pre.out { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; font-size: .72rem; white-space: pre-wrap; max-height: 420px; overflow: auto; }
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: .76rem; color: var(--text-dim); margin: 2px 0 10px; }
+  .legend i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; margin-right: 6px; vertical-align: -1px; }
+  .wf { display: grid; grid-template-columns: 250px minmax(0, 1fr) 70px 110px; gap: 4px 10px; align-items: center; font-size: .74rem; }
+  .wf .name { color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .wf .name.mcp { padding-left: 18px; color: var(--text-dim); }
+  .wf .lane { height: 14px; position: relative; background: var(--bg); border-radius: 3px; }
+  .wf .seg { position: absolute; top: 0; height: 100%; border-radius: 0 4px 4px 0; min-width: 3px; }
+  .wf .num { text-align: right; font-variant-numeric: tabular-nums; color: var(--text-dim); }
+  @media (max-width: 640px) {
+    .wf { grid-template-columns: minmax(0, 1fr) 62px; }
+    .wf .name { grid-column: 1 / -1; white-space: normal; }
+    .wf .tok { display: none; }
+  }
+  .tip { position: fixed; pointer-events: none; background: #0f172a; border: 1px solid var(--border); color: var(--text); font-size: .72rem; padding: 6px 8px; border-radius: 6px; display: none; z-index: 9; max-width: 340px; }
+  .answer { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; font-size: .84rem; line-height: 1.5; white-space: pre-wrap; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+  .chip { font-size: .72rem; border: 1px solid var(--border); background: var(--bg); padding: 4px 8px; border-radius: 999px; }
+  .stack { display: flex; height: 14px; gap: 2px; } .stack span { height: 100%; display: block; } .stack span:last-child { border-radius: 0 4px 4px 0; }
+  .err { color: var(--bad); font-size: .8rem; }
+  .bang { color: var(--bad); font-weight: 900; }
+</style>
+</head>
+<body>
+<h1>Week 11 &middot; <span>Observability, cost &amp; the failure-to-test loop</span></h1>
+<div class="sub">
+  The complaint: <i>"a lawyer said it cited the wrong clause on termination, maybe Thursday."</i> There is no trace id, no contract id and no timestamp. Everything here reads the real request log (<code>logs/requests.jsonl</code> + <code>index.db</code>) and the MCP server's own spans. The background traffic in the log is synthetic and labelled in <code>logs/haystack_manifest.json</code>; it is never marked inside the records, so a finder cannot filter it out.
+</div>
+<div class="rubric">
+  <a href="#loop"><b>30</b>Loop closed: RED then GREEN</a>
+  <a href="#drill"><b>25</b>Time-to-find + slice</a>
+  <a href="#trace"><b>20</b>The trace</a>
+  <a href="#cost"><b>15</b>Cost by stage + 10x</a>
+  <a href="#version"><b>10</b>Version bump + canary</a>
+  <a href="#finder">Live finder</a>
+</div>
+
+<div class="panel" id="drill">
+  <h2>The support drill <span class="pts">25</span></h2>
+  <p class="lead">A real bad answer, planted at a random time by a random lawyer. Only a sealed receipt was kept, so nobody knew the trace id until the finder submitted it. Drill 2 ran after one log field was added: the bonus, wiring the drill shut.</p>
+  <div class="grid3" id="drillKpis"></div>
+  <details style="margin-top:12px"><summary>drill.md: step by step, who planted, who found, the missing field named</summary><div class="md" id="drillMd"></div></details>
+</div>
+
+<div class="panel" id="finder">
+  <h2>Live finder <span class="muted" style="font-weight:400;font-size:.78rem">(the same search the drill used: slices + full text over question AND answer)</span></h2>
+  <div class="controls">
+    <input id="fText" placeholder="text, e.g. terminat*" value="terminat*" aria-label="Full text query" style="width:180px">
+    <select id="fDay" aria-label="Day"><option value="">any day</option><option>Mon</option><option>Tue</option><option>Wed</option><option selected>Thu</option><option>Fri</option></select>
+    <input id="fUser" placeholder="user" aria-label="User" style="width:130px">
+    <input id="fPrompt" placeholder="prompt, e.g. f1" aria-label="Prompt version" style="width:120px">
+    <select id="fType" aria-label="Input type"><option value="">any input type</option><option>clause_lookup</option><option>defined_term</option><option>advice_request</option><option>chain_lookup</option><option>comparison</option><option>other</option></select>
+    <label class="chk"><input type="checkbox" id="fSup"> superseded only (v2)</label>
+    <label class="chk"><input type="checkbox" id="fCost"> cost outlier</label>
+    <label class="chk"><input type="checkbox" id="fEval"> include eval runs</label>
+    <button class="primary" id="fGo">Search</button>
+  </div>
+  <div class="muted" id="fInfo" style="font-size:.76rem;margin-bottom:6px"></div>
+  <div class="table-wrap"><table id="fTable"></table></div>
+</div>
+
+<div class="panel" id="trace">
+  <h2>The trace <span class="pts">20</span></h2>
+  <p class="lead">Per-span latency, tokens and cost, the prompt version and the retrieved context ids. The MCP server's spans sit under the client's tool span: one trace id across the hop. Click any search result above, or enter an id.</p>
+  <div class="controls"><input id="tId" placeholder="trace id or prefix" aria-label="Trace id" style="width:300px"><button class="primary" id="tGo">Show trace</button></div>
+  <div class="legend"><span><i style="background:var(--k-llm)"></i>model call (costs tokens)</span><span><i style="background:var(--k-tool)"></i>tool call, assistant side</span><span><i style="background:var(--k-mcp)"></i>MCP server span (its own process)</span><span><i style="background:var(--k-other)"></i>root / guard</span></div>
+  <div id="traceView"><span class="muted">loading the drill's trace ...</span></div>
+</div>
+
+<div class="panel" id="loop">
+  <h2>Loop closed: the failure became a test <span class="pts">30</span></h2>
+  <p class="lead">The found answer became two eval cases, added to the suite and watched fail <b>before</b> any fix. The whole suite is re-run after every fix, because each fix attempt broke something else first.</p>
+  <div class="grid2">
+    <div class="card"><h3 class="bad">RED: before the fix (f1/r1)</h3><pre class="out" id="red"></pre></div>
+    <div class="card"><h3 class="ok">GREEN: after the fix (f3/r3)</h3><pre class="out" id="green"></pre></div>
+  </div>
+  <details style="margin-top:12px"><summary>The new eval case file (week11/eval_case_termination_get_out.json)</summary><pre class="out" id="caseFile"></pre></details>
+</div>
+
+<div class="panel" id="version">
+  <h2>Prompt version bump, canary and rollback <span class="pts">10</span></h2>
+  <div class="md" id="fixMd"></div>
+</div>
+
+<div class="panel" id="cost">
+  <h2>Cost per query by stage, and what breaks first at 10x <span class="pts">15</span></h2>
+  <div class="grid2">
+    <div class="card"><h3>Cost by stage</h3><div class="md" id="costMd"></div></div>
+    <div class="card"><h3>10x</h3><div class="md" id="tenxMd"></div></div>
+  </div>
+</div>
+
+<div class="tip" id="tip"></div>
+
+<script>
+function esc(s) { return window.Markdown ? Markdown.escapeHtml(String(s == null ? "" : s)) : String(s == null ? "" : s); }
+function md(id, text) { document.getElementById(id).innerHTML = text ? Markdown.render(text) : '<span class="muted">not written yet</span>'; }
+function money(x) { return x == null ? "-" : "$" + Number(x).toFixed(7); }
+var tip = document.getElementById("tip");
+function bindTip(el, html) {
+  el.addEventListener("mousemove", function (e) { tip.innerHTML = html; tip.style.display = "block"; tip.style.left = (e.clientX + 12) + "px"; tip.style.top = (e.clientY + 12) + "px"; });
+  el.addEventListener("mouseleave", function () { tip.style.display = "none"; });
+}
+
+function kindColor(s) {
+  if (s.process === "mcp-server") return "var(--k-mcp)";
+  if (s.kind === "llm") return "var(--k-llm)";
+  if (s.kind === "tool") return "var(--k-tool)";
+  return "var(--k-other)";
+}
+
+function showTrace(id) {
+  var view = document.getElementById("traceView");
+  view.innerHTML = '<span class="muted">loading ...</span>';
+  fetch("/api/week11/trace/" + encodeURIComponent(id)).then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.detail || r.statusText); return j; }); }).then(function (t) {
+    document.getElementById("tId").value = t.trace_id;
+    var spans = t.spans || [];
+    var html = "";
+    if (t.question) {
+      html += '<div class="grid2"><div><div class="k">question</div><div class="answer">' + esc(t.question) + '</div></div><div><div class="k">answer</div><div class="answer">' + esc(t.answer) + "</div></div></div>";
+    }
+    var chips = ["trace " + t.trace_id, "user " + (t.user || "-"), "path " + (t.path || "-"), "prompt " + (t.prompt_version || "-"), "retrieval " + (t.retrieval_version || "-"), "model " + (t.model || "-")];
+    html += '<div class="chips">' + chips.map(function (c) { return '<span class="chip">' + esc(c) + "</span>"; }).join("") + "</div>";
+    (t.citation_status || []).forEach(function (c) {
+      if (c.status === "superseded") html += '<div class="chips"><span class="chip bad">relied on clause ' + esc(c.clause) + " already superseded by " + esc(c.superseded_by) + "</span></div>";
+    });
+    if (spans.length) html += '<h3 style="font-size:.84rem;margin:14px 0 6px">Spans (waterfall, real start offsets)</h3><div class="wf" id="wf"></div>';
+    var tot = t.totals || {};
+    html += '<div class="grid3" style="margin-top:14px"><div class="card"><div class="k">tokens</div><div class="big">' + (tot.input_tokens || 0) + '<span class="muted" style="font-size:.9rem"> in</span> ' + (tot.output_tokens || 0) + '<span class="muted" style="font-size:.9rem"> out</span></div><div class="muted" style="font-size:.74rem">' + (tot.cached_tokens || 0) + " from the prompt cache</div></div>" +
+            '<div class="card"><div class="k">cost</div><div class="big">' + money(tot.cost_usd) + '</div></div><div class="card"><div class="k">latency</div><div class="big">' + (tot.latency_ms == null ? "-" : Math.round(tot.latency_ms)) + ' <span class="muted" style="font-size:.9rem">ms</span></div></div></div>';
+    var cbs = t.cost_by_stage;
+    if (cbs) {
+      var g = cbs.generation.cost_usd, rt = cbs.retrieval.cost_usd, tl = cbs.tools.cost_usd, sum = g + rt + tl || 1;
+      html += '<div style="margin-top:12px"><div class="legend"><span><i style="background:var(--s-gen)"></i>generation ' + money(g) + " (" + cbs.generation.input_tokens + " in / " + cbs.generation.output_tokens + ' out)</span><span><i style="background:var(--s-ret)"></i>retrieval ' + money(rt) + " (" + cbs.retrieval.input_tokens + ' in)</span><span><i style="background:var(--s-tool)"></i>tools ' + money(tl) + " (" + cbs.tools.input_tokens + " in)</span></div>" +
+              '<div class="stack" role="img" aria-label="cost by stage"><span style="width:' + (100 * g / sum) + '%;background:var(--s-gen)"></span><span style="width:' + (100 * rt / sum) + '%;background:var(--s-ret)"></span><span style="width:' + (100 * tl / sum) + '%;background:var(--s-tool)"></span></div></div>';
+    }
+    html += '<details style="margin-top:12px" open><summary>Retrieved context ids (' + (t.retrieved_context_ids || []).length + ") and cited documents</summary><pre class=\"out\">" +
+            esc((t.retrieved_context_ids || []).join("\n")) + "\n\ncited:\n" + esc(JSON.stringify(t.cited, null, 1)) + "</pre></details>";
+    view.innerHTML = html;
+    if (spans.length) drawWaterfall(spans);
+  }).catch(function (e) { view.innerHTML = '<span class="err">' + esc(e.message) + "</span>"; });
+}
+
+function drawWaterfall(spans) {
+  var wf = document.getElementById("wf");
+  var total = 1;
+  spans.forEach(function (s) { total = Math.max(total, (s.offset_ms || 0) + (s.latency_ms || 0)); });
+  spans.forEach(function (s) {
+    var name = document.createElement("div"); name.className = "name" + (s.process === "mcp-server" ? " mcp" : "");
+    name.textContent = (s.process === "mcp-server" ? "mcp-server: " : "") + s.name;
+    var lane = document.createElement("div"); lane.className = "lane";
+    var seg = document.createElement("div"); seg.className = "seg";
+    seg.style.left = (100 * (s.offset_ms || 0) / total) + "%";
+    seg.style.width = Math.max(0.6, 100 * (s.latency_ms || 0) / total) + "%";
+    seg.style.background = kindColor(s);
+    lane.appendChild(seg);
+    var ms = document.createElement("div"); ms.className = "num"; ms.textContent = (s.latency_ms == null ? "-" : s.latency_ms) + " ms";
+    var tok = document.createElement("div"); tok.className = "num tok";
+    tok.textContent = s.input_tokens != null ? s.input_tokens + "/" + s.output_tokens + " tok" : (s.tool || "");
+    bindTip(lane, "<b>" + esc(s.name) + "</b><br>process: " + esc(s.process) + "<br>starts at +" + s.offset_ms + " ms, takes " + s.latency_ms + " ms" +
+      (s.input_tokens != null ? "<br>tokens: " + s.input_tokens + " in / " + s.output_tokens + " out, " + s.cached_tokens + " cached<br>cost: " + money(s.cost_usd) : "") +
+      "<br>span " + esc(s.span_id) + (s.parent_id ? "<br>parent " + esc(s.parent_id) : ""));
+    wf.appendChild(name); wf.appendChild(lane); wf.appendChild(ms); wf.appendChild(tok);
+  });
+}
+
+function search() {
+  var q = new URLSearchParams();
+  var text = document.getElementById("fText").value.trim(); if (text) q.set("text", text);
+  var day = document.getElementById("fDay").value; if (day) q.set("day", day);
+  var user = document.getElementById("fUser").value.trim(); if (user) q.set("user", user);
+  var prompt = document.getElementById("fPrompt").value.trim(); if (prompt) q.set("prompt", prompt);
+  var type = document.getElementById("fType").value; if (type) q.set("input_type", type);
+  if (document.getElementById("fSup").checked) q.set("superseded", "true");
+  if (document.getElementById("fCost").checked) q.set("cost_outlier", "true");
+  if (document.getElementById("fEval").checked) q.set("include_eval", "true");
+  var t0 = performance.now();
+  fetch("/api/week11/search?" + q.toString()).then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.detail || r.statusText); return j; }); }).then(function (d) {
+    document.getElementById("fInfo").innerHTML = "<b>" + d.total + "</b> matching requests in " + Math.round(performance.now() - t0) + ' ms. <span class="bang">!</span> = relied on a clause already superseded for that account (log schema v2).';
+    document.getElementById("fTable").innerHTML = "<tr><th></th><th>Trace</th><th>When</th><th>User</th><th>Input type</th><th>Prompt</th><th class='num'>Cost</th><th>Cited</th><th>Question</th></tr>" +
+      d.rows.map(function (r) {
+        var when = new Date(r.ts * 1000).toLocaleString([], { weekday: "short", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" });
+        return '<tr class="click" data-id="' + esc(r.trace_id) + '"><td class="bang">' + (r.superseded_citation === 1 ? "!" : "") + "</td><td><code>" + esc(r.trace_id.slice(0, 12)) + "</code></td><td>" + esc(when) + "</td><td>" + esc(r.user) + "</td><td>" + esc(r.input_type) + "</td><td><code>" + esc(r.prompt_version) + "</code></td><td class='num'>" + money(r.cost_usd) + "</td><td class='muted'>" + esc((r.cited_refs || "").slice(0, 48)) + "</td><td>" + esc(r.question) + "</td></tr>";
+      }).join("");
+    Array.prototype.forEach.call(document.querySelectorAll("#fTable tr.click"), function (tr) {
+      tr.addEventListener("click", function () {
+        Array.prototype.forEach.call(document.querySelectorAll("#fTable tr"), function (x) { x.classList.remove("sel"); });
+        tr.classList.add("sel"); showTrace(tr.dataset.id); document.getElementById("trace").scrollIntoView({ behavior: "smooth" });
+      });
+    });
+  }).catch(function (e) { document.getElementById("fInfo").innerHTML = '<span class="err">' + esc(e.message) + "</span>"; });
+}
+document.getElementById("fGo").addEventListener("click", search);
+document.getElementById("tGo").addEventListener("click", function () { var v = document.getElementById("tId").value.trim(); if (v) showTrace(v); });
+
+fetch("/api/week11/summary").then(function (r) { return r.json(); }).then(function (s) {
+  var d = s.drills || [];
+  var cards = d.map(function (x, i) {
+    return '<div class="card"><div class="k">drill ' + (i + 1) + " -- " + esc(x.finder) + '</div><div class="big ' + (x.correct ? "ok" : "bad") + '">' + esc(x.time_to_find) + '</div><div style="font-size:.76rem;margin-top:6px">slice: ' + esc(x.slice) + '</div><div class="muted" style="font-size:.72rem;margin-top:4px">' + (x.correct ? "correct (sealed receipt)" : "wrong answer") + " &middot; planted by " + esc(x.planter) + "</div></div>";
+  });
+  cards.push('<div class="card"><div class="k">the field that closed the gap</div><div class="big" style="font-size:1.25rem">superseded_citation</div><div class="muted" style="font-size:.74rem;margin-top:6px">computed at write time from the amendment chain, from [S#] citations AND clause numbers named in the answer text. One query left 1 candidate instead of 34. Request log: ' + s.log.n + ' requests (' + s.log.synthetic + " synthetic background).</div></div>");
+  document.getElementById("drillKpis").innerHTML = cards.join("");
+  md("drillMd", s.docs.drill); md("fixMd", s.docs.fix); md("costMd", s.docs.cost_by_stage); md("tenxMd", s.docs.tenx);
+  document.getElementById("red").textContent = (s.texts || {}).suite_RED_before_fix || "not recorded";
+  document.getElementById("green").textContent = (s.texts || {}).suite_GREEN_after_fix || "not recorded";
+  document.getElementById("caseFile").textContent = JSON.stringify(s.eval_case, null, 1);
+  var hash = (location.hash.match(/trace=([0-9a-f]+)/) || [])[1];
+  showTrace(hash || (d[0] && d[0].trace_id) || "");
+  search();
+});
+</script>
+</body>
+</html>

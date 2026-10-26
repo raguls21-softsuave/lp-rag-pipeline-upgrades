@@ -1,13 +1,29 @@
+# Web app (Weeks 1-12, one process)
 fastapi>=0.115,<1
 uvicorn[standard]>=0.30,<1
 pydantic>=2.9,<3
 pydantic-settings>=2.5,<3
-python-dotenv>=1.2,<2
+python-dotenv>=1.0,<2
+python-multipart>=0.0.20,<1
 
+# RAG pipeline (Weeks 1-6)
 qdrant-client>=1.15,<2
 fastembed>=0.8,<1
-groq>=1.6,<2
 pypdf>=6,<7
-python-multipart>=0.0.20,<1
 langfuse>=2,<3
+
+# LLM provider (every week): Groq only
+groq>=0.11,<2
 tenacity>=8.2,<10
+
+# Agent loops (Weeks 7-8) + MCP (Week 9)
+langgraph>=1.0
+langchain-core>=1.0
+langchain-groq>=1.0
+mcp>=2.2,<3            # Week 9 stdio servers + the Week 12 Streamable-HTTP server (MCPServer, httpx2)
+
+# Capstone (Week 12): scanned-PDF rendering. OCR itself is Tesseract, a system install (see README_CAPSTONE.md)
+pillow>=10
+
+# Tests
+pytest>=8.0

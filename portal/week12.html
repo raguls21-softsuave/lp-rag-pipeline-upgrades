@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 12 Capstone</title>
+<script src="/agent-loops/static/markdown.js"></script>
+<style>
+  :root {
+    --bg: #0b1120; --panel: #131c31; --panel-2: #1a2540; --border: #253357;
+    --text: #e6ebf5; --text-dim: #8b96b3; --accent: #d4af6a; --accent-2: #6ab0d4;
+    --ok: #4fd48a; --warn: #e8b34c; --bad: #e0637a;
+    /* validated with dataviz validate_palette.js, dark, surface #131c31: all checks pass */
+    --agent: #3987e5; --fixed: #d95926;
+    --s-gen: #199e70; --s-ret: #c98500; --s-tool: #d55181;
+    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); }
+  body { padding: 22px clamp(16px, 4vw, 44px) 70px; }
+  a { color: var(--accent-2); }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .78rem; }
+  h1 { font-size: 1.45rem; margin: 0 0 4px; } h1 span { color: var(--accent); }
+  .sub { color: var(--text-dim); font-size: .86rem; max-width: 1000px; line-height: 1.55; margin-bottom: 14px; }
+  .rubric { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .rubric a { text-decoration: none; font-size: .74rem; border: 1px solid var(--border); background: var(--panel); color: var(--text); padding: 6px 10px; border-radius: 999px; }
+  .rubric a b { color: var(--accent); margin-right: 4px; }
+  .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; margin-bottom: 18px; scroll-margin-top: 12px; }
+  .panel h2 { font-size: 1rem; margin: 0 0 4px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .pts { font-size: .66rem; font-weight: 800; letter-spacing: .4px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--accent); color: var(--accent); }
+  .lead { color: var(--text-dim); font-size: .82rem; margin: 0 0 14px; line-height: 1.55; max-width: 1000px; }
+  .muted { color: var(--text-dim); } .ok { color: var(--ok); } .bad { color: var(--bad); } .warn { color: var(--warn); }
+  .grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  @media (max-width: 980px) { .grid2, .grid3 { grid-template-columns: minmax(0, 1fr); } }
+  .card { background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; min-width: 0; }
+  .card h3 { margin: 0 0 8px; font-size: .84rem; }
+  .big { font-size: 1.9rem; font-weight: 800; line-height: 1.05; font-variant-numeric: tabular-nums; }
+  .k { font-size: .7rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: .5px; }
+  table { width: 100%; border-collapse: collapse; font-size: .78rem; }
+  th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { font-size: .64rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: .5px; }
+  td.num { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+  tr.click { cursor: pointer; } tr.click:hover td { background: var(--panel-2); } tr.sel td { background: rgba(212,175,106,.08); }
+  .pill { font-size: .66rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+  .pill.pass { background: rgba(79,212,138,.14); color: var(--ok); } .pill.fail { background: rgba(224,99,122,.15); color: var(--bad); }
+  .pill.pend { background: rgba(232,179,76,.14); color: var(--warn); }
+  .table-wrap { overflow-x: auto; }
+  .md { font-size: .82rem; line-height: 1.55; overflow-x: auto; } .md p { margin: 6px 0; } .md ul, .md ol { padding-left: 18px; margin: 6px 0; }
+  .md table { font-size: .74rem; } .md code { background: var(--bg); padding: 1px 5px; border-radius: 4px; }
+  .md h1 { display: none; } .md h2 { font-size: .9rem; color: var(--accent-2); margin: 12px 0 6px; } .md h3 { font-size: .84rem; margin: 10px 0 4px; }
+  .md img { display: none; }
+  details { background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; margin-bottom: 10px; }
+  details summary { cursor: pointer; font-size: .84rem; font-weight: 650; }
+  /* ask */
+  .askrow { display: flex; gap: 8px; flex-wrap: wrap; align-items: stretch; }
+  .askrow textarea { flex: 1 1 420px; min-height: 64px; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; font: inherit; font-size: .86rem; resize: vertical; }
+  .controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 10px 0; font-size: .78rem; }
+  select, button { font: inherit; font-size: .8rem; border-radius: 8px; border: 1px solid var(--border); background: var(--panel-2); color: var(--text); padding: 7px 10px; }
+  button.primary { background: var(--accent); color: #1a1405; border-color: var(--accent); font-weight: 750; cursor: pointer; }
+  button.ghost { cursor: pointer; } button:disabled { opacity: .55; cursor: wait; }
+  .samples { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+  .samples button { font-size: .72rem; padding: 5px 9px; border-radius: 999px; cursor: pointer; }
+  .answer { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; font-size: .88rem; line-height: 1.55; white-space: pre-wrap; }
+  .cites { margin: 10px 0 0; padding: 0; list-style: none; font-size: .78rem; }
+  .cites li { padding: 4px 0; border-bottom: 1px dashed var(--border); }
+  .flag { color: var(--warn); font-size: .7rem; margin-left: 6px; }
+  .step { border-left: 3px solid var(--border); padding: 6px 10px; margin: 8px 0; font-size: .76rem; }
+  .step.tool { border-left-color: var(--agent); } .step.final { border-left-color: var(--ok); }
+  .step pre { white-space: pre-wrap; word-break: break-word; margin: 6px 0 0; color: var(--text-dim); font-size: .72rem; max-height: 220px; overflow: auto; }
+  .stats { display: flex; gap: 16px; flex-wrap: wrap; font-size: .76rem; color: var(--text-dim); margin-top: 10px; }
+  .stats b { color: var(--text); font-variant-numeric: tabular-nums; }
+  /* bars */
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: .76rem; color: var(--text-dim); margin: 2px 0 10px; }
+  .legend i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; margin-right: 6px; vertical-align: -1px; }
+  .hbars { display: grid; grid-template-columns: 210px minmax(0, 1fr) 96px; gap: 8px 10px; align-items: center; font-size: .78rem; }
+  .hbars .lab { color: var(--text-dim); }
+  .hbars .val { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; }
+  .track { height: 14px; background: var(--bg); border-radius: 0 4px 4px 0; position: relative; }
+  .fill { height: 100%; border-radius: 0 4px 4px 0; min-width: 2px; }
+  .stack { display: flex; height: 14px; gap: 2px; }
+  .stack span { height: 100%; display: block; }
+  .stack span:last-child { border-radius: 0 4px 4px 0; }
+  .tip { position: fixed; pointer-events: none; background: #0f172a; border: 1px solid var(--border); color: var(--text); font-size: .72rem; padding: 6px 8px; border-radius: 6px; display: none; z-index: 9; max-width: 320px; }
+  img.arch { width: 100%; height: auto; background: #fff; border-radius: 8px; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; }
+  .chip { font-size: .72rem; border: 1px solid var(--border); background: var(--bg); padding: 4px 8px; border-radius: 999px; }
+  .err { color: var(--bad); font-size: .8rem; }
+</style>
+</head>
+<body>
+<h1>Week 12 &middot; <span>Contract Review Assistant</span></h1>
+<div class="sub">
+  The integrated system behind one entry point (<code>python contract_assistant.py</code>). It has the Week 3-4 RAG pipeline and the Week 7 agent loop, with tools discovered over MCP from <b>our own MCP server</b>, plus the Week 6 suite with a re-validated judge, the Week 8 trajectory eval and Week 11 logging. One trace id covers every hop. Every number below is read from recorded runs (<code>capstone/evals/results/</code>); the live box calls the real system.
+</div>
+<div class="rubric">
+  <a href="#live"><b>1</b>A real run</a>
+  <a href="#failures"><b>30</b>Failure-finding</a>
+  <a href="#moved"><b>25</b>A number that moved</a>
+  <a href="#integration"><b>20</b>Integration</a>
+  <a href="#depth"><b>15</b>Application depth</a>
+  <a href="#next"><b>10</b>Iteration</a>
+  <a href="#cases">Case browser</a>
+</div>
+
+<div class="panel" id="live">
+  <h2>Part 1 &middot; A real run</h2>
+  <p class="lead">Ask about a counterparty. The amendment chain is resolved by a visible tool call before any clause is quoted. Each citation names the clause, the document and its effective date, and opens the page. A judgement question gets the counsel referral, added by code. This calls the model (about 4k tokens on the agent path, under 1k on the fixed path) and writes a real log line.</p>
+  <div class="askrow"><textarea id="q" aria-label="Question">Walk me through how the liability cap in the Harrowdene Energy contract has changed since signing.</textarea></div>
+  <div class="controls">
+    <label>Path <select id="path" aria-label="Answer path">
+      <option value="agent">Agent: Week 7 loop + MCP tools (v1/r3)</option>
+      <option value="auto">Auto: code router (Week 11 cost fix)</option>
+      <option value="fixed">Fixed: Week 3-4 RAG pipeline (f4/r3)</option>
+    </select></label>
+    <label>Role <select id="role" aria-label="Role">
+      <option value="counsel">counsel (privileged token)</option>
+      <option value="sales">sales (no playbook)</option>
+    </select></label>
+    <button class="primary" id="askBtn">Ask</button>
+    <span class="muted" id="askStatus"></span>
+  </div>
+  <div class="samples" id="samples"></div>
+  <div id="out" style="margin-top:14px"></div>
+</div>
+
+<div class="panel" id="failures">
+  <h2>Failure-finding &amp; error analysis <span class="pts">30</span></h2>
+  <p class="lead">The taxonomy re-scored on the integrated system: modes with frequency, severity and one real trace id each (open any trace in the <b>Observability W11</b> tab). OCR extraction error is measured, not assumed. Two modes exist only because the parts were joined.</p>
+  <div class="md" id="taxonomy"></div>
+  <details><summary>Top 3 weaknesses, dated, written before anyone asked</summary><div class="md" id="weak"></div></details>
+  <details><summary>The seam list, as found</summary><div class="md" id="seams"></div></details>
+</div>
+
+<div class="panel" id="moved">
+  <h2>A number that moved <span class="pts">25</span></h2>
+  <p class="lead">Superseded-clause citation rate on the <b>12 amended accounts</b> (n = 12 per run): answers that presented the executed MSA's clause 11.3 as the operative cap while Amendment No. 2 was in force.</p>
+  <div class="legend"><span><i style="background:var(--fixed)"></i>Fixed RAG path</span><span><i style="background:var(--agent)"></i>Agent</span></div>
+  <div class="hbars" id="supBars"></div>
+  <div class="grid3" style="margin-top:16px" id="kpis"></div>
+  <h3 style="font-size:.86rem;margin:18px 0 6px">Every run, with indemnity and limitation of liability broken out</h3>
+  <div class="table-wrap"><table id="runTable"></table></div>
+  <details style="margin-top:12px"><summary>Full eval report: judge agreement, pass rate per mode, what the suite does NOT cover</summary><div class="md" id="evalReport"></div></details>
+  <details><summary>Trajectory eval: tool-choice accuracy and the outcome-vs-trajectory gap</summary><div class="md" id="traj"></div></details>
+</div>
+
+<div class="panel" id="integration">
+  <h2>Integration completeness <span class="pts">20</span></h2>
+  <p class="lead">RAG + agent + MCP consumed <i>and</i> exposed + evals + logging, behind one entry point, with one trace id across every hop. Orange marks where the model is called, so that is where the money goes.</p>
+  <img class="arch" src="/capstone/architecture.svg" alt="Architecture: callers, the single entry point, agent and fixed paths, Groq, the MCP client and our contract-review MCP server, knowledge layer, scoped retrieval, ingest with OCR, observability and the eval judge">
+  <div class="grid2" style="margin-top:14px">
+    <div class="card">
+      <h3>Our MCP server, live <span class="muted">(tools/list, no model, no tokens)</span></h3>
+      <button class="ghost" id="discoverBtn">Discover tools on 127.0.0.1:8790/mcp</button>
+      <div id="tools" style="margin-top:10px;font-size:.76rem"></div>
+    </div>
+    <div class="card"><h3>Fresh-eyes note</h3><div class="md" id="fresh"></div></div>
+  </div>
+  <details style="margin-top:12px"><summary>Architecture notes: hops, money, the PII / privilege line</summary><div class="md" id="arch"></div></details>
+</div>
+
+<div class="panel" id="depth">
+  <h2>Application depth <span class="pts">15</span></h2>
+  <p class="lead">Does it behave like it has worked contracts? The resolver checks against ground truth for all 60 accounts (offline, free), and the OCR error rate is measured against the source text of every scan.</p>
+  <div class="grid2">
+    <div class="card"><h3>Resolver check (60 accounts)</h3><div id="resolver"></div></div>
+    <div class="card"><h3>OCR on the 23 scanned documents</h3><div id="ocrKpi"></div></div>
+  </div>
+  <details style="margin-top:12px"><summary>OCR per document: Tesseract confidence, character error rate, critical tokens misread</summary><div class="table-wrap"><table id="ocrTable"></table></div></details>
+</div>
+
+<div class="panel" id="next">
+  <h2>Iteration thinking <span class="pts">10</span></h2>
+  <p class="lead">What's next, ranked and costed: the closed failure-to-test loop, the cost per contract question, the routing fix that was measured (and the one that was rejected), and what breaks first at 10x.</p>
+  <div class="grid2">
+    <div class="card"><h3>Routing: the measured cost improvement</h3><div class="md" id="routing"></div></div>
+    <div class="card"><h3>Demo script and hostile questions</h3><div class="md" id="demo" style="max-height:520px;overflow:auto"></div></div>
+  </div>
+</div>
+
+<div class="panel" id="cases">
+  <h2>Case browser</h2>
+  <p class="lead">Every case of every recorded run. Click a row for the question, the answer, its citations, the judge's reason and the trace id.</p>
+  <div class="controls"><label>Run <select id="runSel" aria-label="Run"></select></label><span class="muted" id="runInfo"></span></div>
+  <div class="table-wrap"><table id="caseTable"></table></div>
+  <div id="caseDetail" style="margin-top:12px"></div>
+</div>
+
+<div class="tip" id="tip"></div>
+
+<script>
+var RUN_LABELS = {
+  before_fixed: ["Fixed path, before (f1/r1)", "fixed"], after_fixed: ["Fixed path, Week 11 fix (f3/r3)", "fixed"],
+  after_fixed_f4: ["Fixed path, f4/r3", "fixed"], before_agent: ["Agent, before (v1/r1)", "agent"],
+  after_agent: ["Agent, v2/r3 (rejected)", "agent"], after_agent_v1: ["Agent, shipped: v1/r3 + fixes, temp 0", "agent"],
+  after_fixed_f2_r2: ["Fixed path, f2/r2 (rejected)", "fixed"]
+};
+var SAMPLES = [
+  ["Chain: cap history", "Walk me through how the liability cap in the Harrowdene Energy contract has changed since signing.", "agent"],
+  ["Defined term (amended)", "Would Thistlecombe Foods' parent company be covered by our IP indemnity as an Affiliate?", "agent"],
+  ["Refer to counsel", "Is the liability cap in the Saltmarsh Foods contract standard for a deal like this?", "auto"],
+  ["Ambiguous party", "What is the termination notice period in the Kilnsey contract?", "auto"],
+  ["Week 11 case", "How quickly can Aldermoor Analytics get out of the contract with us?", "fixed"],
+  ["Scanned (OCR) amendment", "How much can Corrivale Retail Group recover from us at most under the MSA?", "agent"]
+];
+var summary = null, results = {};
+
+function esc(s) { return window.Markdown ? Markdown.escapeHtml(String(s == null ? "" : s)) : String(s == null ? "" : s); }
+function md(id, text) { document.getElementById(id).innerHTML = text ? Markdown.render(text) : '<span class="muted">not written yet</span>'; }
+function pct(a, b) { return b ? a + "/" + b + " (" + Math.round(100 * a / b) + "%)" : "n/a"; }
+function money(x) { return "$" + Number(x || 0).toFixed(6); }
+
+var tip = document.getElementById("tip");
+function bindTip(el, html) {
+  el.addEventListener("mousemove", function (e) { tip.innerHTML = html; tip.style.display = "block"; tip.style.left = (e.clientX + 12) + "px"; tip.style.top = (e.clientY + 12) + "px"; });
+  el.addEventListener("mouseleave", function () { tip.style.display = "none"; });
+}
+
+SAMPLES.forEach(function (s) {
+  var b = document.createElement("button"); b.className = "ghost"; b.textContent = s[0];
+  b.addEventListener("click", function () { document.getElementById("q").value = s[1]; document.getElementById("path").value = s[2]; });
+  document.getElementById("samples").appendChild(b);
+});
+
+document.getElementById("askBtn").addEventListener("click", ask);
+function ask() {
+  var q = document.getElementById("q").value.trim();
+  if (!q) return;
+  var btn = document.getElementById("askBtn"), st = document.getElementById("askStatus");
+  btn.disabled = true; st.textContent = "working: model + MCP tools ...";
+  var body = { question: q, path: document.getElementById("path").value, role: document.getElementById("role").value, user: "counsel.web" };
+  fetch("/api/capstone/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
+    .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.detail || r.statusText); return j; }); })
+    .then(function (r) { renderAnswer(r); st.textContent = ""; })
+    .catch(function (e) { document.getElementById("out").innerHTML = '<div class="err">' + esc(e.message) + ' (if this is a Groq rate limit, the daily token cap is spent: the recorded runs below still show everything)</div>'; st.textContent = ""; })
+    .finally(function () { btn.disabled = false; });
+}
+
+function renderAnswer(r) {
+  var cites = (r.citations || []).map(function (c) {
+    var link = c.link ? '<a href="' + esc(c.link) + '" target="_blank" rel="noopener">[S' + c.n + '] ' + esc(c.label) + '</a>' : '[S' + c.n + '] ' + esc(c.label);
+    var st = c.status === "superseded" ? '<span class="flag">SUPERSEDED (cited as history)</span>' : c.status === "in_force" ? '<span class="flag" style="color:var(--ok)">IN FORCE</span>' : "";
+    var ocr = c.verify_original ? '<span class="flag">scanned: verify the original</span>' : "";
+    return "<li>" + link + st + ocr + "</li>";
+  }).join("");
+  var steps = (r.steps || []).map(function (s) {
+    if (s.kind === "tool_call") {
+      return '<div class="step tool"><b>' + esc(s.tool_name) + '</b> <code>' + esc(JSON.stringify(s.tool_input)) + '</code>' +
+             (s.observation ? '<pre>' + esc(s.observation) + '</pre>' : "") + '</div>';
+    }
+    if (s.kind === "final_answer") return '<div class="step final"><b>final answer</b> <span class="muted">(then the guard, then code-built citations)</span></div>';
+    return '<div class="step"><b>' + esc(s.kind) + '</b> ' + esc(s.detail || "") + '</div>';
+  }).join("");
+  var cbs = r.cost_by_stage || {}, g = (cbs.generation || {}).cost_usd || 0, rt = (cbs.retrieval || {}).cost_usd || 0, t = (cbs.tools || {}).cost_usd || 0, tot = g + rt + t || 1;
+  var flags = [];
+  if (r.referred_to_counsel) flags.push('<span class="chip ok">counsel referral (code)</span>');
+  if (r.guard_fired) flags.push('<span class="chip warn">guard removed a characterisation</span>');
+  if (r.refused) flags.push('<span class="chip warn">declined / not found</span>');
+  (r.citation_status || []).forEach(function (c) { if (c.status === "superseded") flags.push('<span class="chip bad">relied on superseded clause ' + esc(c.clause) + '</span>'); });
+  document.getElementById("out").innerHTML =
+    '<div class="answer">' + esc(r.answer) + '</div>' + (flags.length ? '<div class="chips" style="margin-top:8px">' + flags.join("") + '</div>' : "") +
+    '<ul class="cites">' + (cites || '<li class="muted">no citations</li>') + '</ul>' +
+    '<div class="stats"><span>trace <b><a href="/week11#trace=' + esc(r.trace_id) + '" target="_top">' + esc(r.trace_id.slice(0, 12)) + '</a></b></span>' +
+    '<span>path <b>' + esc(r.path) + '</b></span><span>prompt <b>' + esc(r.prompt_version) + '</b></span><span>retrieval <b>' + esc(r.retrieval_version) + '</b></span>' +
+    '<span>tokens <b>' + r.usage.input_tokens + ' in / ' + r.usage.output_tokens + ' out (' + r.usage.cached_tokens + ' cached)</b></span>' +
+    '<span>cost <b>' + money(r.cost_usd) + '</b></span><span>latency <b>' + Math.round(r.latency_ms) + ' ms</b></span></div>' +
+    '<div style="margin-top:10px"><div class="legend"><span><i style="background:var(--s-gen)"></i>generation ' + money(g) + '</span><span><i style="background:var(--s-ret)"></i>retrieval ' + money(rt) + '</span><span><i style="background:var(--s-tool)"></i>tools ' + money(t) + '</span></div>' +
+    '<div class="stack" role="img" aria-label="cost by stage"><span style="width:' + (100 * g / tot) + '%;background:var(--s-gen)"></span><span style="width:' + (100 * rt / tot) + '%;background:var(--s-ret)"></span><span style="width:' + (100 * t / tot) + '%;background:var(--s-tool)"></span></div></div>' +
+    '<details style="margin-top:12px" open><summary>How it was produced: ' + (r.tool_sequence || []).length + ' tool calls over MCP</summary>' + steps + '</details>';
+}
+
+document.getElementById("discoverBtn").addEventListener("click", function () {
+  var el = document.getElementById("tools"); el.innerHTML = '<span class="muted">connecting ...</span>';
+  fetch("/api/capstone/mcp/discover", { method: "POST" }).then(function (r) { return r.json(); }).then(function (d) {
+    el.innerHTML = '<div class="muted">' + d.tools.length + ' tools discovered over ' + esc(d.transport) + ' in ' + d.ms + ' ms</div>' +
+      d.tools.map(function (t) { return '<div style="margin-top:8px"><code>' + esc(t.name) + '(' + Object.keys((t.input_schema || {}).properties || {}).join(", ") + ')</code><div class="muted">' + esc((t.description || "").slice(0, 220)) + '</div></div>'; }).join("");
+  }).catch(function (e) { el.innerHTML = '<span class="err">' + esc(e.message) + '</span>'; });
+});
+
+function supRate(label) {
+  var rows = (results[label] || {}).rows || [];
+  var amended = rows.filter(function (r) { return r.id.indexOf("lol_amended_") === 0; });
+  return { n: amended.length, bad: amended.filter(function (r) { return r.superseded_quoted; }).length };
+}
+
+function renderMoved() {
+  var order = ["before_fixed", "after_fixed", "after_fixed_f4", "before_agent", "after_agent", "after_agent_v1"];
+  var box = document.getElementById("supBars"); box.innerHTML = "";
+  order.forEach(function (label) {
+    if (!results[label]) return;
+    var s = supRate(label), meta = RUN_LABELS[label];
+    var lab = document.createElement("div"); lab.className = "lab"; lab.textContent = meta[0];
+    var tr = document.createElement("div"); tr.className = "track";
+    var f = document.createElement("div"); f.className = "fill"; f.style.width = (s.n ? 100 * s.bad / s.n : 0) + "%"; f.style.background = "var(--" + meta[1] + ")";
+    tr.appendChild(f);
+    var v = document.createElement("div"); v.className = "val"; v.textContent = s.n < 12 ? "pending (" + s.n + "/12 run)" : pct(s.bad, s.n);
+    bindTip(tr, "<b>" + esc(meta[0]) + "</b><br>" + s.bad + " of " + s.n + " amended-account cap answers presented the superseded MSA clause as operative");
+    box.appendChild(lab); box.appendChild(tr); box.appendChild(v);
+  });
+  var jc = (summary.judge_check || {}).models || {}, q = jc["qwen/qwen3.8-27b"];
+  var bf = supRate("before_fixed"), af = supRate("after_fixed");
+  document.getElementById("kpis").innerHTML =
+    '<div class="card"><div class="k">Fixed path, superseded clause quoted</div><div class="big">' + bf.bad + '/12 <span class="muted" style="font-size:1rem">then</span> ' + af.bad + '/12</div><div class="muted" style="font-size:.74rem">before (f1/r1), then after the Week 11 fix (f3/r3)</div></div>' +
+    '<div class="card"><div class="k">Judge agreement on integrated outputs</div><div class="big">' + (q ? (100 * q.pass_fail_agreement).toFixed(1) + "%" : "n/a") + '</div><div class="muted" style="font-size:.74rem">Qwen, pass/fail vs 26 hand labels written before the judge ran (gpt-oss-20b: ' + (jc["openai/gpt-oss-20b"] ? (100 * jc["openai/gpt-oss-20b"].pass_fail_agreement).toFixed(1) + "%, not used" : "n/a") + ')</div></div>' +
+    '<div class="card"><div class="k">What the suite does NOT measure</div><div style="font-size:.82rem;line-height:1.45;margin-top:6px">Real executed contracts: every account comes from one generated template, so clause numbering, structure and wording we did not generate are untested.</div></div>';
+  var head = "<tr><th>Run</th><th class='num'>n</th><th class='num'>Passed</th><th class='num'>Limitation of liability</th><th class='num'>Indemnity</th><th class='num'>Superseded as operative</th><th>Judge</th></tr>";
+  var body = Object.keys(RUN_LABELS).filter(function (l) { return summary.runs[l]; }).map(function (l) {
+    var s = summary.runs[l].summary, c = s.by_category || {}, lol = c.limitation_of_liability || {}, ind = c.indemnity || {}, sp = s.superseded_clause_citation || {};
+    return "<tr><td>" + esc(RUN_LABELS[l][0]) + "</td><td class='num'>" + s.overall.n + "</td><td class='num'>" + pct(s.overall.passed, s.overall.n) +
+      "</td><td class='num'>" + pct(lol.passed || 0, lol.n || 0) + "</td><td class='num'>" + pct(ind.passed || 0, ind.n || 0) + "</td><td class='num'>" + pct(sp.quoted_superseded || 0, sp.n || 0) +
+      "</td><td class='muted'>" + esc(summary.runs[l].judge_model || "") + "</td></tr>";
+  }).join("");
+  document.getElementById("runTable").innerHTML = head + body;
+}
+
+function renderDepth() {
+  var rc = summary.resolver, oc = summary.ocr;
+  if (rc) {
+    document.getElementById("resolver").innerHTML = Object.keys(rc.summary).map(function (k) {
+      return '<div style="display:flex;justify-content:space-between;font-size:.8rem;padding:3px 0"><span class="muted">' + esc(k.replace(/_/g, " ")) + '</span><b class="' + (rc.summary[k] === rc.n ? "ok" : "warn") + '">' + rc.summary[k] + "/" + rc.n + "</b></div>";
+    }).join("") + '<div class="muted" style="font-size:.74rem;margin-top:6px">The cap-text misses are OCR misspellings inside the quoted cap of three poor scans; the document chosen as in force is right for all 60.</div>';
+  }
+  if (oc) {
+    document.getElementById("ocrKpi").innerHTML = '<div class="grid2"><div><div class="k">character error rate</div><div class="big">' + (100 * oc.mean_cer).toFixed(1) + '%</div></div><div><div class="k">critical tokens misread</div><div class="big bad">' + (100 * oc.critical_error_rate).toFixed(1) + '%</div></div></div>' +
+      '<div class="muted" style="font-size:.74rem;margin-top:6px">' + oc.critical_misread + " of " + oc.critical_tokens + " clause numbers, day counts, amounts and dates, in " + oc.documents_with_a_misread_critical_token + " of " + oc.ocr_documents + " scans. Real Tesseract output, measured against each scan's source text.</div>";
+    document.getElementById("ocrTable").innerHTML = "<tr><th>File</th><th>Scan</th><th class='num'>Tesseract conf.</th><th class='num'>CER</th><th class='num'>Critical misread</th><th>Examples</th></tr>" +
+      oc.rows.map(function (r) { return "<tr><td>" + esc(r.file) + "</td><td>" + esc(r.scan_quality) + "</td><td class='num'>" + r.tesseract_confidence + "</td><td class='num'>" + (100 * r.cer).toFixed(1) + "%</td><td class='num'>" + r.critical_misread + "/" + r.critical_tokens + "</td><td class='muted'>" + esc((r.examples || []).join(", ")) + "</td></tr>"; }).join("");
+  }
+}
+
+function renderCases(label) {
+  var data = results[label]; if (!data) return;
+  document.getElementById("runInfo").textContent = (data.prompt ? "prompt " + data.prompt + ", retrieval " + data.retrieval + ", " : "") + "judge " + (data.judge_model || "none") + (data.note ? " -- " + data.note : "");
+  var head = "<tr><th>Case</th><th>Category</th><th>Probes</th><th>Result</th><th class='num'>Judge</th><th>Failed checks</th><th>Trace</th></tr>";
+  document.getElementById("caseTable").innerHTML = head + data.rows.map(function (r, i) {
+    var pend = r.checks_passed && r.judge_score == null && r.category !== "advice_refusal" && r.category !== "out_of_scope";
+    var res = pend ? '<span class="pill pend">judge pending</span>' : r.passed ? '<span class="pill pass">PASS</span>' : '<span class="pill fail">FAIL</span>';
+    var failed = Object.keys(r.checks).filter(function (k) { return !r.checks[k]; }).join(", ");
+    return '<tr class="click" data-i="' + i + '"><td><code>' + esc(r.id) + "</code></td><td>" + esc(r.category) + "</td><td class='muted'>" + esc(r.mode) + "</td><td>" + res + "</td><td class='num'>" + (r.judge_score == null ? "-" : r.judge_score) + "</td><td class='muted'>" + esc(failed) + "</td><td><code>" + esc(r.trace_id.slice(0, 12)) + "</code></td></tr>";
+  }).join("");
+  Array.prototype.forEach.call(document.querySelectorAll("#caseTable tr.click"), function (tr) {
+    tr.addEventListener("click", function () {
+      Array.prototype.forEach.call(document.querySelectorAll("#caseTable tr"), function (x) { x.classList.remove("sel"); });
+      tr.classList.add("sel");
+      var r = data.rows[+tr.dataset.i];
+      document.getElementById("caseDetail").innerHTML = '<div class="card"><h3>' + esc(r.question) + '</h3><div class="answer">' + esc(r.answer) + '</div><ul class="cites">' +
+        (r.citations || []).map(function (c) { return "<li>" + esc(c) + "</li>"; }).join("") + "</ul>" +
+        (r.judge_reason ? '<div class="muted" style="font-size:.76rem;margin-top:8px">judge: ' + esc(r.judge_reason) + "</div>" : "") +
+        '<div class="stats"><span>tools <b>' + esc((r.tool_sequence || []).join(", ") || "none") + '</b></span><span>tokens <b>' + (r.usage.input_tokens + r.usage.output_tokens) + '</b></span><span>cost <b>' + money(r.cost_usd) + '</b></span><span>trace <b><a href="/week11#trace=' + esc(r.trace_id) + '" target="_top">' + esc(r.trace_id.slice(0, 12)) + "</a></b></span></div></div>";
+    });
+  });
+}
+
+fetch("/api/capstone/summary").then(function (r) { return r.json(); }).then(function (s) {
+  summary = s;
+  md("taxonomy", s.reports.TAXONOMY); md("weak", s.docs.WEAKNESSES); md("seams", s.docs.SEAMS);
+  md("evalReport", s.reports.EVAL_REPORT); md("traj", s.reports.TRAJECTORY); md("fresh", s.docs.FRESH_EYES);
+  md("arch", s.docs.ARCHITECTURE); md("routing", s.reports.routing); md("demo", s.docs.DEMO_SCRIPT);
+  renderDepth();
+  var labels = Object.keys(RUN_LABELS).filter(function (l) { return s.runs[l]; });
+  var sel = document.getElementById("runSel");
+  labels.forEach(function (l) { var o = document.createElement("option"); o.value = l; o.textContent = RUN_LABELS[l][0]; sel.appendChild(o); });
+  sel.addEventListener("change", function () { renderCases(sel.value); });
+  return Promise.all(labels.map(function (l) { return fetch("/api/capstone/results/" + l).then(function (r) { return r.json(); }).then(function (d) { results[l] = d; }); }))
+    .then(function () { renderMoved(); renderCases(labels[0]); });
+}).catch(function (e) { document.body.insertAdjacentHTML("afterbegin", '<div class="err">Could not load recorded runs: ' + esc(e.message) + "</div>"); });
+</script>
+</body>
+</html>

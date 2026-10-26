@@ -25,8 +25,8 @@ HEADING_PATTERN = re.compile(
 # Fixed-size chunking parameters - only meaningful for the "fixed_size"
 # strategy below. Overlap exists so an idea sitting right at a window
 # boundary still appears whole in at least one chunk.
-FIXED_CHUNK_WORDS = 300
-FIXED_CHUNK_OVERLAP_WORDS = 50
+FIXED_CHUNK_WORDS = 500
+FIXED_CHUNK_OVERLAP_WORDS = 120
 
 
 def _build_page_offsets(pages: list[dict]) -> list[tuple[int, int]]:

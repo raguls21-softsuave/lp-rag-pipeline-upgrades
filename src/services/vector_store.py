@@ -13,6 +13,7 @@ from qdrant_client.models import (
 
 from src.core.config import settings
 from src.services.embedding_service import EmbeddingService
+from src.services.lexical_service import BM25
 
 # Qdrant point ids must be an integer or a UUID. Chunk ids are strings
 # like "policy-base.md::7", so uuid5 hashes them deterministically -
@@ -146,3 +147,32 @@ class VectorStore:
             {**(point.payload or {}), "score": float(point.score)}
             for point in response.points
         ]
+
+    def all_chunks(self) -> list[dict]:
+        """Return indexed payloads for local lexical retrieval and inspection."""
+        if not self.client.collection_exists(self.collection_name):
+            return []
+        chunks: list[dict] = []
+        offset = None
+        while True:
+            points, next_offset = self.client.scroll(
+                collection_name=self.collection_name,
+                limit=256,
+                offset=offset,
+                with_payload=True,
+                with_vectors=False,
+            )
+            chunks.extend(point.payload or {} for point in points)
+            if next_offset is None or not points:
+                break
+            offset = next_offset
+        return chunks
+
+    def keyword_search(
+        self,
+        query: str,
+        top_k: int,
+        source: str | None = None,
+    ) -> list[dict]:
+        """Search the current index with BM25 without adding a dependency."""
+        return BM25(self.all_chunks()).search(query, top_k, source=source)

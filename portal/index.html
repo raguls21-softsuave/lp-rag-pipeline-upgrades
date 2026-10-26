@@ -60,14 +60,19 @@
 
 <header>
   <h1>Legal Contracts <span>Platform</span></h1>
-  <div class="subtitle">One project, all weeks &mdash; Module 2, 3 &amp; 4</div>
+  <div class="subtitle">One project, Weeks 1&ndash;12 &mdash; RAG chat, evals, agents graded on outcome <em>and</em> path, MCP, a multi-agent race, observability, and the integrated capstone</div>
 </header>
 
 <div class="tabs" id="tabs">
   <button class="tab active" data-tab="overview">Overview</button>
   <button class="tab" data-tab="chat">RAG Chat <span class="weeks">W1-4</span> <span class="dot" id="dotRagTab"></span></button>
   <button class="tab" data-tab="evals">Evals <span class="weeks">W5-6</span> <span class="dot" id="dotEvalsTab"></span></button>
-  <button class="tab" data-tab="agents">Agent Loop <span class="weeks">W7-8</span> <span class="dot" id="dotAgentsTab"></span></button>
+  <button class="tab" data-tab="agents">Contract Agent <span class="weeks">W7-8</span> <span class="dot" id="dotAgentsTab"></span></button>
+  <button class="tab" data-tab="evidence">Evidence <span class="weeks">W8</span></button>
+  <button class="tab" data-tab="mcp">MCP <span class="weeks">W9</span></button>
+  <button class="tab" data-tab="squad">Squad race <span class="weeks">W10</span></button>
+  <button class="tab" data-tab="obs">Observability <span class="weeks">W11</span></button>
+  <button class="tab" data-tab="capstone">Capstone <span class="weeks">W12</span></button>
 </div>
 
 <div class="panes">
@@ -77,7 +82,7 @@
         <div class="card" data-goto="chat">
           <div class="weeks">Weeks 1&ndash;4</div>
           <h2>RAG Chat Assistant</h2>
-          <p>Ask questions about the legal contract library. Cited, page-referenced answers; retrieval inspection endpoint included.</p>
+          <p>Ask about the contract library. Pick the answer path: fixed (1 search, 1 answer) or the agent (plans, reads the sections it needs, verifies) &mdash; every step shown.</p>
           <div class="status-row"><span class="dot" id="dotRag"></span><span class="status-label" id="statusRag">checking...</span></div>
         </div>
         <div class="card" data-goto="evals">
@@ -88,20 +93,56 @@
         </div>
         <div class="card" data-goto="agents">
           <div class="weeks">Weeks 7&ndash;8</div>
-          <h2>Agent Loop Showcase</h2>
-          <p>Hand-rolled agent vs. fixed sequence vs. LangGraph, raced live. Trajectory evals and prompt-injection defense included.</p>
+          <h2>Contract Review Agent</h2>
+          <p>One contract, four reviewers: agent loop v2 &amp; v1, fixed sequence, LangGraph. Watch think &rarr; act &rarr; observe; every run graded on outcome and path.</p>
           <div class="status-row"><span class="dot" id="dotAgents"></span><span class="status-label" id="statusAgents">checking...</span></div>
+        </div>
+        <div class="card" data-goto="evidence">
+          <div class="weeks">Week 8 method, both agents</div>
+          <h2>Agent Evidence</h2>
+          <p>Right answer vs. right path. Recorded before/after runs for the contract agent and the chat agent &mdash; which answers were earned, which were lucky.</p>
+          <div class="status-row"><span class="dot ok"></span><span class="status-label">recorded real runs</span></div>
+        </div>
+        <div class="card" data-goto="mcp">
+          <div class="weeks">Week 9</div>
+          <h2>MCP: tools by discovery</h2>
+          <p>The contract-repository server added with config only (zero agent lines), the raw JSON-RPC handshake, and a gateway with an audit line and a scoped token. Run tools/list and tool calls live.</p>
+          <div class="status-row"><span class="dot ok"></span><span class="status-label">live MCP, no model needed</span></div>
+        </div>
+        <div class="card" data-goto="squad">
+          <div class="weeks">Week 10</div>
+          <h2>Squad race</h2>
+          <p>Orchestrator (planner + two parallel workers + synthesizer) vs the single agent on the same 10 Week-6 cases: pass rate, p50/p99, tokens, cost, the hand-off bill, and an injected worker failure.</p>
+          <div class="status-row"><span class="dot ok"></span><span class="status-label">recorded real runs</span></div>
+        </div>
+        <div class="card" data-goto="obs">
+          <div class="weeks">Week 11</div>
+          <h2>Observability &amp; the support drill</h2>
+          <p>Find any past answer from a vague complaint: search by time, user, prompt version, input type, cost outlier &mdash; and the answer text. Per-span latency, tokens and cost, one trace id across the MCP hop, the failure turned into a test.</p>
+          <div class="status-row"><span class="dot ok"></span><span class="status-label">real request log + drill results</span></div>
+        </div>
+        <div class="card" data-goto="capstone">
+          <div class="weeks">Week 12</div>
+          <h2>Contract Review Assistant</h2>
+          <p>The integrated system: amendment chain resolved before any clause is quoted, defined terms through the tool, citations with clause, document and effective date, counsel referral enforced in code. Eval report, taxonomy, the number that moved.</p>
+          <div class="status-row"><span class="dot ok"></span><span class="status-label">live (MCP + Groq) and recorded runs</span></div>
         </div>
       </div>
     </div>
   </div>
   <div class="pane" id="pane-chat"><div class="loading-msg">Loading RAG Chat...</div></div>
   <div class="pane" id="pane-evals"><div class="loading-msg">Loading Evals dashboard...</div></div>
-  <div class="pane" id="pane-agents"><div class="loading-msg">Loading Agent Loop Showcase...</div></div>
+  <div class="pane" id="pane-agents"><div class="loading-msg">Loading Contract Review Agent...</div></div>
+  <div class="pane" id="pane-evidence"><div class="loading-msg">Loading Evidence...</div></div>
+  <div class="pane" id="pane-mcp"><div class="loading-msg">Loading MCP...</div></div>
+  <div class="pane" id="pane-squad"><div class="loading-msg">Loading Squad race...</div></div>
+  <div class="pane" id="pane-obs"><div class="loading-msg">Loading Observability...</div></div>
+  <div class="pane" id="pane-capstone"><div class="loading-msg">Loading Capstone...</div></div>
 </div>
 
 <script>
-const IFRAME_SRC = { chat: "/chat", evals: "/evals", agents: "/agent-loops/" };
+const IFRAME_SRC = { chat: "/chat", evals: "/evals", agents: "/agent-loops/", evidence: "/evidence", mcp: "/week9", squad: "/week10",
+                     obs: "/week11", capstone: "/week12" };
 const loaded = new Set();
 
 function showTab(name) {
@@ -132,7 +173,7 @@ document.querySelectorAll(".card").forEach(card => {
     const data = await res.json();
     setStatus("Rag", data.rag_ingested, "ingested", "not yet ingested");
     setStatus("Evals", data.evals_available, "reports available", "reports missing");
-    setStatus("Agents", data.agent_loops_live, "live mode", "demo mode");
+    setStatus("Agents", data.agent_loops_live, "live model (Groq)", "no API key - replay only");
   } catch (e) {
     document.querySelectorAll(".status-label").forEach(el => el.textContent = "status unavailable");
   }

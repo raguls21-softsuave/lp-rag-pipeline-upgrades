@@ -34,6 +34,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from src.api.chat import router as chat_router
 from src.api.ingest import router as ingest_router
 from src.api.diagnostics import router as diagnostics_router
+from src.api.weeks9_10 import router as weeks9_10_router
+from src.api.weeks11_12 import router as weeks11_12_router
 from agent_loops.web.app import app as agent_loops_app
 
 PROJECT_ROOT = Path(__file__).resolve().parent
@@ -41,7 +43,7 @@ PORTAL_DIR = PROJECT_ROOT / "portal"
 SRC_STATIC_DIR = PROJECT_ROOT / "src" / "static"
 EVALS_DIR = PROJECT_ROOT / "evals"
 
-app = FastAPI(title="Legal Contracts Platform -- Weeks 1-8")
+app = FastAPI(title="Legal Contracts Platform -- Weeks 1-12")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -56,6 +58,8 @@ app.add_middleware(
 app.include_router(chat_router)
 app.include_router(ingest_router)
 app.include_router(diagnostics_router)
+app.include_router(weeks9_10_router)
+app.include_router(weeks11_12_router)
 
 
 @app.get("/chat")
@@ -111,6 +115,55 @@ def get_eval_results():
     return out
 
 
+@app.get("/week9")
+def week9_page():
+    return FileResponse(str(PORTAL_DIR / "week9.html"))
+
+
+@app.get("/week10")
+def week10_page():
+    return FileResponse(str(PORTAL_DIR / "week10.html"))
+
+
+@app.get("/week11")
+def week11_page():
+    return FileResponse(str(PORTAL_DIR / "week11.html"))
+
+
+@app.get("/week12")
+def week12_page():
+    return FileResponse(str(PORTAL_DIR / "week12.html"))
+
+
+@app.get("/evidence")
+def evidence_page():
+    return FileResponse(str(PORTAL_DIR / "evidence.html"))
+
+
+@app.get("/api/evals/agent-scenarios")
+def get_agent_scenarios():
+    """The chat scenario eval (evals/run_agent_scenarios.py): every arm's
+    graded rows, read fresh from disk."""
+    import json
+
+    from evals.agent_scenarios import SCENARIOS
+
+    results_dir = EVALS_DIR / "agent_results"
+    arms = {}
+    for arm in ("fixed", "v1", "agent"):
+        path = results_dir / f"{arm}.json"
+        if path.exists():
+            arms[arm] = json.loads(path.read_text(encoding="utf-8"))
+    return {
+        "scenarios": [
+            {"id": s.id, "category": s.category, "question": s.question, "needed_steps": s.needed_steps,
+             "expects": s.expects, "required_evidence": s.required_evidence}
+            for s in SCENARIOS
+        ],
+        "arms": arms,
+    }
+
+
 # --- Weeks 7-8: agent-loop showcase -------------------------------------
 # Mounted as a real sub-application -- its own routes, static mount, and
 # demo/live logic run completely unmodified underneath this prefix.
@@ -130,7 +183,7 @@ def platform_status():
     return {
         "rag_ingested": (PROJECT_ROOT / ".qdrant").exists(),
         "evals_available": all(p.exists() for _, p in _EVAL_REPORTS.values()),
-        "agent_loops_live": bool(os.environ.get("ANTHROPIC_API_KEY") or os.environ.get("GROQ_API_KEY")),
+        "agent_loops_live": bool(os.environ.get("GROQ_API_KEY")),
     }
 
 

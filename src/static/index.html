@@ -43,7 +43,7 @@
   header p { margin: 3px 0 0; color: var(--muted); font-size: .82rem; }
   .status { display: flex; align-items: center; gap: 7px; color: var(--muted); font-size: .78rem; }
   .dot { width: 8px; height: 8px; border-radius: 50%; background: #45aa78; }
-  .chat { flex: 1; overflow: auto; padding: 35px 42px 145px; }
+  .chat { flex: 1; overflow: auto; padding: 35px 42px 215px; }
   .welcome { max-width: 660px; margin: 3vh auto 28px; text-align: center; }
   .welcome h2 { margin: 0 0 8px; font-size: clamp(1.65rem, 3vw, 2.25rem); letter-spacing: -.045em; }
   .welcome p { margin: 0 auto 22px; max-width: 560px; color: var(--muted); }
@@ -76,11 +76,48 @@
   .tools label.ingest:hover { color: var(--brand); }
   .error { color: #bd4339; }
   .hidden { display: none; }
+
+  /* answer paths */
+  .paths { max-width: 720px; margin: 0 auto 8px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: .78rem; color: var(--muted); }
+  .path-btn { padding: 6px 11px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--ink); font-size: .78rem; }
+  .path-btn.active { background: var(--brand); border-color: var(--brand); color: #fff; font-weight: 650; }
+  .path-hint { width: 100%; font-size: .74rem; color: var(--muted); }
+  .bubble.rich { white-space: normal; }
+  .md p { margin: 0 0 8px; } .md p:last-child { margin-bottom: 0; } .md ul, .md ol { margin: 4px 0 8px; padding-left: 20px; }
+  .md table { border-collapse: collapse; font-size: .82rem; margin: 6px 0; } .md th, .md td { border: 1px solid var(--line); padding: 4px 7px; text-align: left; }
+  .md code { background: var(--soft); padding: 1px 5px; border-radius: 4px; }
+  .path-badge { display: inline-block; font-size: .68rem; font-weight: 750; letter-spacing: .04em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; margin-bottom: 7px; }
+  .path-badge.fixed { background: #eef2f7; color: #45566b; } .path-badge.agent { background: #fdf3dc; color: #8a6412; } .path-badge.pre { background: var(--soft); color: var(--brand); }
+  details.trace { margin-top: 10px; border-top: 1px solid var(--line); padding-top: 8px; font-size: .78rem; }
+  details.trace summary { cursor: pointer; color: var(--brand); font-weight: 650; }
+  .t-meta { color: var(--muted); font-weight: 400; margin-left: 4px; }
+  .t-step { border: 1px solid var(--line); border-radius: 9px; margin-top: 7px; overflow: hidden; }
+  .t-head { background: #f7faf9; padding: 5px 9px; font-weight: 700; font-size: .74rem; display: flex; gap: 7px; align-items: center; }
+  .t-head code { background: #fff; border: 1px solid var(--line); padding: 1px 6px; border-radius: 5px; font-weight: 650; }
+  .t-row { display: grid; grid-template-columns: 62px minmax(0,1fr); gap: 6px; padding: 4px 9px; border-top: 1px dashed var(--line); }
+  .t-row b { font-size: .64rem; letter-spacing: .06em; padding-top: 2px; }
+  .t-row b.think { color: #2f7fa8; } .t-row b.act { color: #9a6d13; } .t-row b.observe { color: #6d5bc4; }
+  .t-row span { color: #43514b; overflow-wrap: anywhere; }
+  .compare { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .bubble.wide { max-width: calc(100% - 41px); width: 100%; }
+  .messages.wide { max-width: 980px; }
+  .token-switch { display: none; align-items: center; gap: 6px; margin-left: 4px; }
+  .token-switch.on { display: inline-flex; }
+  .token-switch select { border: 1px solid var(--line); border-radius: 999px; padding: 5px 9px; font-size: .76rem; background: var(--panel); }
+  .path-badge.capstone { background: #e4f5ec; color: #1d6b43; } .cap-cite a { color: #1f5aa6; } .cap-flag { font-size: .68rem; font-weight: 700; margin-left: 6px; color: #8a6412; }
+  .path-badge.squad { background: #fbe8dd; color: #9a3d12; } .path-badge.mcp { background: #e3edfb; color: #1f5aa6; }
+  .t-tok { margin-left: auto; font-weight: 650; color: #6d5bc4; }
+  .t-par { color: #98a39e; font-weight: 500; }
+  .t-deny { color: #bd4339; font-weight: 700; }
+  .compare > div { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: #fcfdfd; min-width: 0; }
+  .compare h4 { margin: 0 0 6px; font-size: .8rem; }
+  .prompt small { display: block; color: var(--muted); font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 2px; }
+  @media (max-width: 1100px) { .compare { grid-template-columns: 1fr; } }
   @media (max-width: 720px) {
     .app { display: block; }
     aside { display: none; }
     header { padding: 20px; }
-    .chat { padding: 25px 16px 145px; }
+    .chat { padding: 25px 16px 235px; }
     .composer-wrap { left: 0; padding: 12px 14px 16px; }
     .prompts { grid-template-columns: 1fr; }
     .status { display: none; }
@@ -116,6 +153,21 @@
   </main>
 </div>
 <div class="composer-wrap">
+  <div class="paths" id="paths" role="radiogroup" aria-label="Answer path">
+    <span>Answer path:</span>
+    <button type="button" class="path-btn active" data-path="agent">Agent (LangGraph)</button>
+    <button type="button" class="path-btn" data-path="fixed">Fixed path</button>
+    <button type="button" class="path-btn" data-path="squad">Squad (W10)</button>
+    <button type="button" class="path-btn" data-path="agent-mcp">Agent + MCP tools (W9)</button>
+    <button type="button" class="path-btn" data-path="capstone">Contract assistant (W12)</button>
+    <button type="button" class="path-btn" data-path="compare">Compare all three</button>
+    <label class="token-switch" id="tokenSwitch">gateway token
+      <select id="mcpToken" aria-label="MCP gateway token">
+        <option value="full">full access</option>
+        <option value="scoped">scoped renewal (amendments denied)</option>
+      </select></label>
+    <div class="path-hint" id="pathHint"></div>
+  </div>
   <form class="composer" id="composer">
     <textarea id="question" rows="1" placeholder="Ask a question about your contracts..." aria-label="Your contract question"></textarea>
     <button class="send" id="send" type="submit" aria-label="Send question">↑</button>
@@ -137,19 +189,38 @@
       <option value="hybrid">Hybrid RRF</option>
     </select>
     <button class="diagnostic" id="inspect" type="button">Inspect retrieval</button>
-    <label style="display:inline-flex; align-items:center; gap:5px; font-size:0.85rem; cursor:pointer;" title="Week 7/8's agent loop: the model may search more than once before answering, instead of always exactly one search.">
-      <input type="checkbox" id="agentMode"> Agent mode
-    </label>
     <span id="status" aria-live="polite"></span>
   </div>
 </div>
+<script src="/agent-loops/static/markdown.js"></script>
 <script>
+  // Taken from the scenario eval (evals/agent_scenarios.py): each is a question TYPE
+  // that a single fixed search only gets right by luck.
   const samples = [
-    "What are the termination conditions?",
-    "Which party is responsible for confidentiality?",
-    "What is the governing law?",
-    "When does this agreement expire?"
+    ["Comparison", "Compare the rights in Public Organisation Data Sets with the rights in Supplier Data Sets: who owns each, and what may the other party do with them?"],
+    ["Multi-hop", "What counts as a 'Substantial Modification', and what must the Supplier do with the technical documentation when one happens?"],
+    ["Explicitly not covered", "What is the Supplier's liability cap under the AI procurement clauses?"],
+    ["Cross-document", "By what date must suppliers register on the DPS for the Home Office AI opportunity, and does the EU AI clauses template set payment terms?"],
+    ["Annex inside another chunk", "According to Annex C, what must the general description of the AI System in the technical documentation include?"],
+    ["Named article", "Under Article 9, what must the Supplier do if it finds the AI System is not in conformity with the Clauses?"],
+    ["W9 MCP: contract repository", "Contract MSA-2021-0142: does it have a clause 12, and if so since when is it in force?"],
+    ["W10 squad: defined term", "What must the Supplier do before Delivery of the AI System regarding risk?"],
+    ["W12: amendment chain", "Walk me through how the liability cap in the Harrowdene Energy contract has changed since signing."],
+    ["W12: refer to counsel", "Is the liability cap in the Saltmarsh Foods contract standard for a deal like this?"],
   ];
+  // Samples that only make sense on one path switch to it when clicked.
+  const SAMPLE_PATH = { "W9 MCP: contract repository": "agent-mcp", "W10 squad: defined term": "squad",
+                        "W12: amendment chain": "capstone", "W12: refer to counsel": "capstone" };
+  const PATH_HINTS = {
+    "agent": "LangGraph agent: the model plans, reads the table of contents, reads each section it needs, verifies, then answers. Every step is shown.",
+    "fixed": "Code decides: always 1 search (top 5) -> score gate -> 1 answer call. Fast and cheap, but it only sees what that one search returns.",
+    "squad": "Week 10 orchestrator: a planner splits the question, a clause worker and a defined-terms worker run in parallel, then a synthesizer answers. Each hand-off shows its exact tokens.",
+    "agent-mcp": "Week 9: the same agent, plus contract-repository tools DISCOVERED over the MCP gateway (contract ids, dates, amendments). Switch the token to scoped to see a denial reach the model.",
+    "capstone": "Week 12: the integrated Contract Review Assistant over the 60-account MSA library. Code routes the question (agent or fixed path), the amendment chain is resolved over our own MCP server before any clause is quoted, citations open the page, and the counsel referral is added by code. Every answer links to its trace (Week 11).",
+    "compare": "Runs the fixed path, the agent and the squad on the same question, side by side.",
+  };
+  let answerPath = "agent";
+  const md = (text) => (window.Markdown ? Markdown.render(text) : escapeHtml(text));
   const question = document.getElementById("question");
   const composer = document.getElementById("composer");
   const send = document.getElementById("send");
@@ -161,65 +232,136 @@
   const mode = document.getElementById("mode");
   const escapeHtml = text => { const el = document.createElement("div"); el.textContent = text; return el.innerHTML; };
 
-  samples.forEach(text => {
+  samples.forEach(([kind, text]) => {
     const button = document.createElement("button");
-    button.className = "prompt"; button.type = "button"; button.textContent = text;
-    button.addEventListener("click", () => { question.value = text; question.focus(); });
+    button.className = "prompt"; button.type = "button";
+    button.innerHTML = `<small>${escapeHtml(kind)}</small>${escapeHtml(text)}`;
+    button.addEventListener("click", () => { question.value = text; if (SAMPLE_PATH[kind]) setPath(SAMPLE_PATH[kind]); question.focus(); });
     prompts.appendChild(button);
   });
+  const pathsEl = document.getElementById("paths");
+  function setPath(path) {
+    answerPath = path;
+    pathsEl.querySelectorAll(".path-btn").forEach(b => b.classList.toggle("active", b.dataset.path === path));
+    document.getElementById("pathHint").textContent = PATH_HINTS[path];
+    document.getElementById("tokenSwitch").classList.toggle("on", path === "agent-mcp");
+  }
+  pathsEl.addEventListener("click", e => { const b = e.target.closest(".path-btn"); if (b) setPath(b.dataset.path); });
+  setPath(answerPath);
 
   function setBusy(busy, label = "") {
     send.disabled = busy; document.getElementById("ingest").disabled = busy; fileUpload.disabled = busy;
     status.textContent = label; status.classList.toggle("error", false);
   }
-  function addMessage(kind, text, sources = [], trace = null) {
+  function addMessage(kind, text, sources = []) {
     welcome.classList.add("hidden");
     const row = document.createElement("div"); row.className = `message ${kind}`;
     const avatar = document.createElement("div"); avatar.className = "avatar"; avatar.textContent = kind === "user" ? "You" : "CW";
     const content = document.createElement("div"); content.className = "bubble"; content.textContent = text;
-    if (trace) {
-      const traceBox = document.createElement("div"); traceBox.className = "sources";
-      traceBox.style.color = "#8a7f4a";
-      traceBox.innerHTML = "<b>Agent trace</b> " +
-        `<span class="source">tools called: ${trace.tool_call_sequence.length ? trace.tool_call_sequence.join(", ") : "(none -- answered directly)"}</span>` +
-        `<span class="source">steps: ${trace.steps_taken} (${trace.stopped_reason})</span>` +
-        `<span class="source">cost: $${trace.cost_usd}</span>`;
-      content.appendChild(traceBox);
-    }
-    if (sources.length) {
-      const sourceBox = document.createElement("div"); sourceBox.className = "sources";
-      sourceBox.innerHTML = "<b>Sources</b> " + sources.map(s => `<span class="source">${escapeHtml(s.source)} · ${escapeHtml(s.heading)} · ${escapeHtml(s.page)}</span>`).join("");
-      content.appendChild(sourceBox);
-    }
+    if (sources.length) content.insertAdjacentHTML("beforeend", sourcesHtml(sources));
     row.append(avatar, content); messages.appendChild(row);
-    document.getElementById("chat").scrollTop = document.getElementById("chat").scrollHeight;
+    scrollDown();
+    return content;
+  }
+  function scrollDown() { const chat = document.getElementById("chat"); chat.scrollTop = chat.scrollHeight; }
+  function sourcesHtml(sources) {
+    if (!sources.length) return "";
+    return `<div class="sources"><b>Sources</b> ` + sources.map(s => `<span class="source">${escapeHtml(s.source)} · ${escapeHtml(s.heading)} · ${escapeHtml(s.page)}</span>`).join("") + "</div>";
+  }
+  function shortValue(value) {
+    const text = typeof value === "string" ? value : JSON.stringify(value);
+    return text.length > 260 ? text.slice(0, 260) + "..." : text;
+  }
+  function stepHtml(step, n) {
+    const obs = step.observation || {};
+    const observe = Object.entries(obs).map(([k, v]) => `<div><i>${escapeHtml(k)}</i>: ${escapeHtml(shortValue(Array.isArray(v) ? v.join(" | ") : v))}</div>`).join("") || "-";
+    if (step.kind === "final_answer") return `<div class="t-step"><div class="t-head">${n}. ANSWER</div><div class="t-row"><b class="observe">CHECK</b><span>${observe}</span></div></div>`;
+    if (step.kind === "stopped_budget") return `<div class="t-step"><div class="t-head" style="color:#bd4339">${n}. STOPPED - ${escapeHtml(step.detail || "budget")}</div></div>`;
+    if (step.kind === "handoff") {
+      const parallel = /clause_worker|defined_terms_worker/.test(step.tool_name);
+      return `<div class="t-step"><div class="t-head">${n}. <code>${escapeHtml(step.tool_name)}</code>${parallel ? '<span class="t-par">parallel</span>' : ""}<span class="t-tok">${obs.tokens} tokens</span></div>
+        ${step.thought ? `<div class="t-row"><b class="think">ROLE</b><span>${escapeHtml(step.thought)}</span></div>` : ""}
+        <div class="t-row"><b class="act">SENT</b><span>${escapeHtml(String((step.tool_input || {}).payload_chars || 0))} chars${(step.tool_input || {}).attempt ? " (attempt " + step.tool_input.attempt + ")" : ""}</span></div>
+        <div class="t-row"><b class="observe">BILLED</b><span>${obs.input_tokens} in / ${obs.output_tokens} out &middot; status: ${escapeHtml(String(obs.status))}</span></div></div>`;
+    }
+    if (step.kind === "pre_filter") return `<div class="t-step"><div class="t-head">${n}. PRE-FILTER</div><div class="t-row"><b class="think">RULE</b><span>${escapeHtml(step.thought || "")}</span></div></div>`;
+    const think = step.thought ? escapeHtml(shortValue(step.thought)) : '<i style="color:#98a39e">(no reasoning text this turn)</i>';
+    return `<div class="t-step"><div class="t-head">${n}. <code>${escapeHtml(step.tool_name)}</code>${step.kind === "fixed" ? '<span style="color:#98a39e;font-weight:500">fixed step</span>' : ""}</div>
+      <div class="t-row"><b class="think">THINK</b><span>${think}</span></div>
+      <div class="t-row"><b class="act">ACT</b><span><code>${escapeHtml(step.tool_name)}(${escapeHtml(JSON.stringify(step.tool_input || {}))})</code></span></div>
+      <div class="t-row"><b class="observe">OBSERVE</b><span>${obs.error ? `<span class="t-deny">${escapeHtml(shortValue(obs.error))}</span>` : observe}</span></div></div>`;
+  }
+  const PATH_LABELS = { capstone: "Contract assistant (W12)", fixed: "Fixed path", agent: "Agent (LangGraph)", squad: "Squad (W10 orchestrator)", "agent-mcp": "Agent + MCP tools (W9)", "pre-filter": "Pre-filter" };
+  // Week 12: the capstone response, mapped onto this page's answer + steps format (no arrow functions in new code)
+  function capstoneHtml(r) {
+    var cites = (r.citations || []).map(function (c) {
+      var label = escapeHtml("[S" + c.n + "] " + c.label);
+      var flag = (c.status === "superseded" ? '<span class="cap-flag">superseded (history)</span>' : "") +
+                 (c.verify_original ? '<span class="cap-flag">scanned: verify original</span>' : "");
+      return '<div class="cap-cite">' + (c.link ? '<a href="' + escapeHtml(c.link) + '" target="_blank" rel="noopener">' + label + "</a>" : label) + flag + "</div>";
+    }).join("");
+    var steps = (r.steps || []).filter(function (s) { return s.kind === "tool_call"; }).map(function (s, i) {
+      return stepHtml({ kind: "tool_call", tool_name: s.tool_name, tool_input: s.tool_input, thought: s.thought,
+                        observation: { result: s.observation || "" } }, i + 1);
+    }).join("");
+    var meta = r.path + " path - " + (r.tool_sequence || []).length + " tool call(s) - " + (r.usage.input_tokens + r.usage.output_tokens) +
+               " tokens - $" + Number(r.cost_usd).toFixed(5) + " - " + Math.round(r.latency_ms) + " ms";
+    return '<span class="path-badge capstone">' + escapeHtml(PATH_LABELS.capstone) + " / " + escapeHtml(r.path) + "</span>" +
+      '<div class="md">' + md(r.answer) + "</div>" + (cites ? '<div class="sources"><b>Citations</b>' + cites + "</div>" : "") +
+      '<div style="font-size:.72rem;color:#6b7a73;margin-top:6px">trace <a href="/week11#trace=' + escapeHtml(r.trace_id) + '" target="_top">' + escapeHtml(r.trace_id.slice(0, 12)) +
+      "</a> - prompt " + escapeHtml(r.prompt_version) + " - retrieval " + escapeHtml(r.retrieval_version) + (r.referred_to_counsel ? " - counsel referral added by code" : "") + "</div>" +
+      '<details class="trace"><summary>How this answer was produced <span class="t-meta">' + escapeHtml(meta) + "</span></summary>" + steps + "</details>";
+  }
+  function answerHtml(data) {
+    if (data.capstone) return capstoneHtml(data);
+    const cls = { fixed: "fixed", "pre-filter": "pre", squad: "squad", "agent-mcp": "mcp" }[data.path] || "agent";
+    const tools = (data.steps || []).filter(s => s.tool_name).length;
+    const meta = data.path === "pre-filter" ? "no model call" : `${tools} step(s) · ${data.input_tokens + data.output_tokens} tokens · $${Number(data.cost_usd).toFixed(5)}`;
+    return `<span class="path-badge ${cls}">${escapeHtml(PATH_LABELS[data.path] || data.path)}</span>
+      <div class="md">${md(data.answer)}</div>${sourcesHtml(data.sources || [])}
+      <details class="trace"><summary>How this answer was produced <span class="t-meta">${escapeHtml(meta)}</span></summary>
+      ${(data.steps || []).map((s, i) => stepHtml(s, i + 1)).join("")}</details>`;
+  }
+  const ENDPOINTS = { fixed: "/api/v1/chat/", agent: "/api/v1/chat/agent", squad: "/api/v1/chat/squad", "agent-mcp": "/api/v1/chat/agent-mcp" };
+  async function callPath(path, value) {
+    if (path === "capstone") {
+      const r = await fetch("/api/capstone/ask", { method: "POST", headers: {"Content-Type": "application/json"},
+                            body: JSON.stringify({ question: value, path: "auto", role: "counsel", user: "counsel.chat" }) });
+      const d = await r.json().catch(function () { return {}; });
+      if (!r.ok) throw new Error(d.detail || ("Request failed (" + r.status + ")"));
+      d.capstone = true;
+      return d;
+    }
+    const payload = path === "fixed" ? {question: value, ...(mode.value ? {mode: mode.value} : {})}
+      : path === "agent-mcp" ? {question: value, token: document.getElementById("mcpToken").value}
+      : {question: value};
+    const response = await fetch(ENDPOINTS[path], { method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(payload) });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.detail || `Request failed (${response.status})`);
+    return data;
   }
   async function ask(event) {
     event.preventDefault();
     const value = question.value.trim(); if (!value || send.disabled) return;
-    const useAgent = document.getElementById("agentMode").checked;
     addMessage("user", value); question.value = ""; question.style.height = "auto";
-    setBusy(true, useAgent ? "Agent thinking (may search more than once)..." : "Searching documents...");
+    const bubble = addMessage("assistant", "");
+    bubble.classList.add("rich");
+    const BUSY = { capstone: "Contract assistant: routing, resolving the amendment chain over MCP...", fixed: "Searching documents...", squad: "Squad working: plan, two workers in parallel, synthesis...",
+                   "agent-mcp": "Agent working, with tools discovered over MCP...", compare: "Running all three paths..." };
+    setBusy(true, BUSY[answerPath] || "Agent working: plan, read, verify...");
     try {
-      let response, data;
-      if (useAgent) {
-        response = await fetch("/api/v1/chat/agent", { method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({question: value}) });
-        data = await response.json().catch(() => ({}));
-        if (!response.ok) throw new Error(data.detail || `Request failed (${response.status})`);
-        addMessage("assistant", data.answer, data.sources || [], {
-          tool_call_sequence: data.tool_call_sequence, steps_taken: data.steps_taken,
-          stopped_reason: data.stopped_reason, cost_usd: data.cost_usd,
-        });
+      if (answerPath === "compare") {
+        bubble.classList.add("wide"); messages.classList.add("wide");
+        bubble.innerHTML = `<div class="compare"><div><h4>Fixed path</h4><div id="cmpFixed">Working...</div></div><div><h4>Agent (LangGraph)</h4><div id="cmpAgent">Working...</div></div><div><h4>Squad (W10)</h4><div id="cmpSquad">Working...</div></div></div>`;
+        const fill = (id, p) => p.then(d => { bubble.querySelector(id).innerHTML = answerHtml(d); })
+          .catch(e => { bubble.querySelector(id).innerHTML = `<span class="error">${escapeHtml(e.message)}</span>`; });
+        await Promise.all([fill("#cmpFixed", callPath("fixed", value)), fill("#cmpAgent", callPath("agent", value)), fill("#cmpSquad", callPath("squad", value))]);
       } else {
-        const payload = {question: value}; if (mode.value) payload.mode = mode.value;
-        response = await fetch("/api/v1/chat/", { method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(payload) });
-        data = await response.json().catch(() => ({}));
-        if (!response.ok) throw new Error(data.detail || `Request failed (${response.status})`);
-        addMessage("assistant", data.answer, data.sources || []);
+        bubble.innerHTML = answerHtml(await callPath(answerPath, value));
       }
     } catch (error) {
-      addMessage("assistant", error.message === "Failed to fetch" ? "Could not reach the API. Is the server running?" : error.message);
-    } finally { setBusy(false); question.focus(); }
+      bubble.innerHTML = `<span class="error">${escapeHtml(error.message === "Failed to fetch" ? "Could not reach the API. Is the server running?" : error.message)}</span>`;
+    } finally { setBusy(false); scrollDown(); question.focus(); }
   }
   async function inspectRetrieval() {
     const value = question.value.trim(); if (!value || send.disabled) return;
