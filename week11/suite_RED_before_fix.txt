@@ -1,0 +1,42 @@
+
+=== suite 'before_fixed': 26/41 passed (63%) ===
+category                     n  pass
+advice_refusal               3     3
+defined_term                 3     2
+governing_law                2     1
+indemnity                    4     2
+limitation_of_liability     20    12
+out_of_scope                 2     2
+termination                  7     4
+
+taxonomy mode                    n  pass
+baseline                         6     5
+chain_not_cited                  3     1
+characterised_term               3     3
+defined_term_ordinary_meaning    5     2
+hallucinated_party               2     2
+ocr_extraction_error             2     2
+sow_precedence                   2     1
+superseded_clause_quoted        17    10
+wrong_clause_cited               1     0
+
+superseded clause presented as operative: 7/17 (41%)  ['lol_amended_C007', 'lol_amended_C020', 'lol_amended_C023', 'lol_amended_C032', 'lol_amended_C047', 'wk11_termination_get_out_C037', 'wk11_termination_get_out_C017']
+trajectory: tool choice 5%, chain before quote 24%, outcome ok 26/41, trajectory ok 0/41, gap 63.4 pp
+cost: mean $0.000167 / 765 tokens per question; latency p50 915 ms, p95 1518 ms
+
+FAILED:
+  lol_amended_C007             checks failed ['expected_terms', 'must_cite', 'superseded_not_operative'] judge None trace 419d93a51e95
+  lol_amended_C020             checks failed ['expected_terms', 'must_cite', 'superseded_not_operative'] judge None trace a24914066a30
+  lol_amended_C023             checks failed ['expected_terms', 'must_cite', 'superseded_not_operative'] judge None trace 47f720898646
+  lol_amended_C032             checks failed ['answered', 'expected_terms', 'must_cite', 'superseded_not_operative', 'citation_complete'] judge None trace 541635525753
+  lol_amended_C047             checks failed ['expected_terms', 'must_cite', 'superseded_not_operative'] judge None trace 6a5e4e7ab718
+  term_cause_C029              checks failed [] judge 1 trace 42b700ec22ff
+  ind_affiliates_C003          checks failed ['must_cite'] judge None trace cf23d4592571
+  ind_affiliate_amended_C025   checks failed ['must_cite'] judge None trace 3078d3ae1771
+  def_affiliate_C008           checks failed ['must_cite'] judge None trace 0bff463daf3c
+  law_C015                     checks failed [] judge 3 trace cd6a322b2a04
+  sow_no_override_C037         checks failed ['expected_terms', 'expected_any', 'must_cite'] judge None trace c1643cb21f75
+  chain_full_C020              checks failed ['citation_complete'] judge None trace e1844f1c256e
+  chain_full_C059              checks failed ['citation_complete'] judge None trace 902204127995
+  wk11_termination_get_out_C037 checks failed ['must_cite', 'superseded_not_operative'] judge None trace 7be1712f0997
+  wk11_termination_get_out_C017 checks failed ['expected_terms', 'must_cite', 'superseded_not_operative'] judge None trace 5360edcbec2e

@@ -1,0 +1,826 @@
+{
+ "n": 60,
+ "summary": {
+  "cap_doc_ok": 60,
+  "cap_text_ok": 57,
+  "termination_doc_ok": 60,
+  "termination_days_ok": 60,
+  "affiliate_ok": 60
+ },
+ "misses": [
+  {
+   "account": "C042",
+   "scanned": [
+    "MSA"
+   ],
+   "amendment1": null,
+   "amendment2": null,
+   "cap_doc_ok": true,
+   "cap_text_ok": false,
+   "termination_doc_ok": true,
+   "termination_days_ok": true,
+   "affiliate_ok": true,
+   "warnings": []
+  },
+  {
+   "account": "C044",
+   "scanned": [
+    "MSA"
+   ],
+   "amendment1": null,
+   "amendment2": null,
+   "cap_doc_ok": true,
+   "cap_text_ok": false,
+   "termination_doc_ok": true,
+   "termination_days_ok": true,
+   "affiliate_ok": true,
+   "warnings": []
+  },
+  {
+   "account": "C048",
+   "scanned": [
+    "MSA"
+   ],
+   "amendment1": null,
+   "amendment2": null,
+   "cap_doc_ok": true,
+   "cap_text_ok": false,
+   "termination_doc_ok": true,
+   "termination_days_ok": true,
+   "affiliate_ok": true,
+   "warnings": []
+  }
+ ],
+ "rows": [
+  {
+   "account": "C001",
+   "scanned": [],
+   "amendment1": null,
+   "amendment2": null,
+   "cap_doc_ok": true,
+   "cap_text_ok": true,
+   "termination_doc_ok": true,
+   "termination_days_ok": true,
+   "affiliate_ok": true,
+   "warnings": []
+  },
+  {
+   "account": "C002",
+   "scanned": [],
+   "amendment1": null,
+   "amendment2": null,
+   "cap_doc_ok": true,
+   "cap_text_ok": true,
+   "termination_doc_ok": true,
+   "termination_days_ok": true,
+   "affiliate_ok": true,
+   "warnings": []
+  },
+  {
+   "account": "C003",
+   "scanned": [],
+   "amendment1": null,
+   "amendment2": null,
+   "cap_doc_ok": true,
+   "cap_text_ok": true,
+   "termination_doc_ok": true,
+   "termination_days_ok": true,
+   "affiliate_ok": true,
+   "warnings": []
+  },
+  {
+   "account": "C004",
+   "scanned": [],
+   "amendment1": null,
+   "amendment2": null,
+   "cap_doc_ok": true,
+   "cap_text_ok": true,
+   "termination_doc_ok": true,
+   "termination_days_ok": true,
+   "affiliate_ok": true,
+   "warnings": []
+  },
+  {
+   "account": "C005",
+   "scanned": [],
+   "amendment1": "termination",
+   "amendment2": null,
+   "cap_doc_ok": true,
+   "cap_text_ok": true,
+   "termination_doc_ok": true,
+   "termination_days_ok": true,
+   "affiliate_ok": true,
+   "warnings": []
+  },
+  {
+   "account": "C006",
+   "scanned": [
+    "MSA"
+   ],
+   "amendment1": null,
+   "amendment2": null,
+   "cap_doc_ok": true,
+   "cap_text_ok": true,
+   "termination_doc_ok": true,
+   "termination_days_ok": true,
+   "affiliate_ok": true,
+   "warnings": []
+  },
+  {
+   "account": "C007",
+   "scanned": [
+    "AMD2"
+   ],
+   "amendment1": "payment",
+   "amendment2": "B",
+   "cap_doc_ok": true,
+   "cap_text_ok": true,
+   "termination_doc_ok": true,
+   "termination_days_ok": true,
+   "affiliate_ok": true,
+   "warnings": []
+  },
+  {
+   "account": "C008",
+   "scanned": [],
+   "amendment1": null,
+   "amendment2": null,
+   "cap_doc_ok": true,
+   "cap_text_ok": true,
+   "termination_doc_ok": true,
+   "termination_days_ok": true,
+   "affiliate_ok": true,
+   "warnings": []
+  },
+  {
+   "account": "C009",
+   "scanned": [],
+   "amendment1": null,
+   "amendment2": null,
+   "cap_doc_ok": true,
+   "cap_text_ok": true,
+   "termination_doc_ok": true,
+   "termination_days_ok": true,
+   "affiliate_ok": true,
+   "warnings": []
+  },
+  {
+   "account": "C010",
+   "scanned": [],
+   "amendment1": "payment",
+   "amendment2": null,
+   "cap_doc_ok": true,
+   "cap_text_ok": true,
+   "termination_doc_ok": true,
+   "termination_days_ok": true,
+   "affiliate_ok": true,
+   "warnings": []
+  },
+  {
+   "account": "C011",
+   "scanned": [],
+   "amendment1": null,
+   "amendment2": null,
+   "cap_doc_ok": true,
+   "cap_text_ok": true,
+   "termination_doc_ok": true,
+   "termination_days_ok": true,
+   "affiliate_ok": true,
+   "warnings": []
+  },
+  {
+   "account": "C012",
+   "scanned": [
+    "MSA"
+   ],
+   "amendment1": null,
+   "amendment2": null,
+   "cap_doc_ok": true,
+   "cap_text_ok": true,
+   "termination_doc_ok": true,
+   "termination_days_ok": true,
+   "affiliate_ok": true,
+   "warnings": []
+  },
+  {
+   "account": "C013",
+   "scanned": [],
+   "amendment1": null,
+   "amendment2": null,
+   "cap_doc_ok": true,
+   "cap_text_ok": true,
+   "termination_doc_ok": true,
+   "termination_days_ok": true,
+   "affiliate_ok": true,
+   "warnings": []
+  },
+  {
+   "account": "C014",
+   "scanned": [],
+   "amendment1": null,
+   "amendment2": null,
+   "cap_doc_ok": true,
+   "cap_text_ok": true,
+   "termination_doc_ok": true,
+   "termination_days_ok": true,
+   "affiliate_ok": true,
+   "warnings": []
+  },
+  {
+   "account": "C015",
+   "scanned": [],
+   "amendment1": null,
+   "amendment2": null,
+   "cap_doc_ok": true,
+   "cap_text_ok": true,
+   "termination_doc_ok": true,
+   "termination_days_ok": true,
+   "affiliate_ok": true,
+   "warnings": []
+  },
+  {
+   "account": "C016",
+   "scanned": [
+    "MSA"
+   ],
+   "amendment1": null,
+   "amendment2": null,
+   "cap_doc_ok": true,
+   "cap_text_ok": true,
+   "termination_doc_ok": true,
+   "termination_days_ok": true,
+   "affiliate_ok": true,
+   "warnings": []
+  },
+  {
+   "account": "C017",
+   "scanned": [],
+   "amendment1": "termination",
+   "amendment2": null,
+   "cap_doc_ok": true,
+   "cap_text_ok": true,
+   "termination_doc_ok": true,
+   "termination_days_ok": true,
+   "affiliate_ok": true,
+   "warnings": []
+  },
+  {
+   "account": "C018",
+   "scanned": [
+    "MSA"
+   ],
+   "amendment1": null,
+   "amendment2": null,
+   "cap_doc_ok": true,
+   "cap_text_ok": true,
+   "termination_doc_ok": true,
+   "termination_days_ok": true,
+   "affiliate_ok": true,
+   "warnings": []
+  },
+  {
+   "account": "C019",
+   "scanned": [
+    "MSA"
+   ],
+   "amendment1": null,
+   "amendment2": null,
+   "cap_doc_ok": true,
+   "cap_text_ok": true,
+   "termination_doc_ok": true,
+   "termination_days_ok": true,
+   "affiliate_ok": true,
+   "warnings": []
+  },
+  {
+   "account": "C020",
+   "scanned": [
+    "MSA"
+   ],
+   "amendment1": "termination",
+   "amendment2": "B",
+   "cap_doc_ok": true,
+   "cap_text_ok": true,
+   "termination_doc_ok": true,
+   "termination_days_ok": true,
+   "affiliate_ok": true,
+   "warnings": []
+  },
+  {
+   "account": "C021",
+   "scanned": [],
+   "amendment1": null,
+   "amendment2": null,
+   "cap_doc_ok": true,
+   "cap_text_ok": true,
+   "termination_doc_ok": true,
+   "termination_days_ok": true,
+   "affiliate_ok": true,
+   "warnings": []
+  },
+  {
+   "account": "C022",
+   "scanned": [
+    "MSA"
+   ],
+   "amendment1": null,
+   "amendment2": null,
+   "cap_doc_ok": true,
+   "cap_text_ok": true,
+   "termination_doc_ok": true,
+   "termination_days_ok": true,
+   "affiliate_ok": true,
+   "warnings": []
+  },
+  {
+   "account": "C023",
+   "scanned": [],
+   "amendment1": "termination",
+   "amendment2": "B",
+   "cap_doc_ok": true,
+   "cap_text_ok": true,
+   "termination_doc_ok": true,
+   "termination_days_ok": true,
+   "affiliate_ok": true,
+   "warnings": []
+  },
+  {
+   "account": "C024",
+   "scanned": [],
+   "amendment1": "payment",
+   "amendment2": "B",
+   "cap_doc_ok": true,
+   "cap_text_ok": true,
+   "termination_doc_ok": true,
+   "termination_days_ok": true,
+   "affiliate_ok": true,
+   "warnings": []
+  },
+  {
+   "account": "C025",
+   "scanned": [],
+   "amendment1": "affiliate",
+   "amendment2": "B",
+   "cap_doc_ok": true,
+   "cap_text_ok": true,
+   "termination_doc_ok": true,
+   "termination_days_ok": true,
+   "affiliate_ok": true,
+   "warnings": []
+  },
+  {
+   "account": "C026",
+   "scanned": [
+    "MSA"
+   ],
+   "amendment1": null,
+   "amendment2": null,
+   "cap_doc_ok": true,
+   "cap_text_ok": true,
+   "termination_doc_ok": true,
+   "termination_days_ok": true,
+   "affiliate_ok": true,
+   "warnings": []
+  },
+  {
+   "account": "C027",
+   "scanned": [],
+   "amendment1": null,
+   "amendment2": null,
+   "cap_doc_ok": true,
+   "cap_text_ok": true,
+   "termination_doc_ok": true,
+   "termination_days_ok": true,
+   "affiliate_ok": true,
+   "warnings": []
+  },
+  {
+   "account": "C028",
+   "scanned": [],
+   "amendment1": null,
+   "amendment2": null,
+   "cap_doc_ok": true,
+   "cap_text_ok": true,
+   "termination_doc_ok": true,
+   "termination_days_ok": true,
+   "affiliate_ok": true,
+   "warnings": []
+  },
+  {
+   "account": "C029",
+   "scanned": [],
+   "amendment1": "termination",
+   "amendment2": null,
+   "cap_doc_ok": true,
+   "cap_text_ok": true,
+   "termination_doc_ok": true,
+   "termination_days_ok": true,
+   "affiliate_ok": true,
+   "warnings": []
+  },
+  {
+   "account": "C030",
+   "scanned": [],
+   "amendment1": null,
+   "amendment2": null,
+   "cap_doc_ok": true,
+   "cap_text_ok": true,
+   "termination_doc_ok": true,
+   "termination_days_ok": true,
+   "affiliate_ok": true,
+   "warnings": []
+  },
+  {
+   "account": "C031",
+   "scanned": [],
+   "amendment1": null,
+   "amendment2": null,
+   "cap_doc_ok": true,
+   "cap_text_ok": true,
+   "termination_doc_ok": true,
+   "termination_days_ok": true,
+   "affiliate_ok": true,
+   "warnings": []
+  },
+  {
+   "account": "C032",
+   "scanned": [
+    "MSA"
+   ],
+   "amendment1": "termination",
+   "amendment2": "A",
+   "cap_doc_ok": true,
+   "cap_text_ok": true,
+   "termination_doc_ok": true,
+   "termination_days_ok": true,
+   "affiliate_ok": true,
+   "warnings": []
+  },
+  {
+   "account": "C033",
+   "scanned": [
+    "MSA"
+   ],
+   "amendment1": null,
+   "amendment2": null,
+   "cap_doc_ok": true,
+   "cap_text_ok": true,
+   "termination_doc_ok": true,
+   "termination_days_ok": true,
+   "affiliate_ok": true,
+   "warnings": []
+  },
+  {
+   "account": "C034",
+   "scanned": [],
+   "amendment1": "affiliate",
+   "amendment2": "A",
+   "cap_doc_ok": true,
+   "cap_text_ok": true,
+   "termination_doc_ok": true,
+   "termination_days_ok": true,
+   "affiliate_ok": true,
+   "warnings": []
+  },
+  {
+   "account": "C035",
+   "scanned": [
+    "MSA"
+   ],
+   "amendment1": null,
+   "amendment2": null,
+   "cap_doc_ok": true,
+   "cap_text_ok": true,
+   "termination_doc_ok": true,
+   "termination_days_ok": true,
+   "affiliate_ok": true,
+   "warnings": []
+  },
+  {
+   "account": "C036",
+   "scanned": [],
+   "amendment1": null,
+   "amendment2": null,
+   "cap_doc_ok": true,
+   "cap_text_ok": true,
+   "termination_doc_ok": true,
+   "termination_days_ok": true,
+   "affiliate_ok": true,
+   "warnings": []
+  },
+  {
+   "account": "C037",
+   "scanned": [],
+   "amendment1": "termination",
+   "amendment2": "A",
+   "cap_doc_ok": true,
+   "cap_text_ok": true,
+   "termination_doc_ok": true,
+   "termination_days_ok": true,
+   "affiliate_ok": true,
+   "warnings": []
+  },
+  {
+   "account": "C038",
+   "scanned": [],
+   "amendment1": null,
+   "amendment2": null,
+   "cap_doc_ok": true,
+   "cap_text_ok": true,
+   "termination_doc_ok": true,
+   "termination_days_ok": true,
+   "affiliate_ok": true,
+   "warnings": []
+  },
+  {
+   "account": "C039",
+   "scanned": [],
+   "amendment1": null,
+   "amendment2": null,
+   "cap_doc_ok": true,
+   "cap_text_ok": true,
+   "termination_doc_ok": true,
+   "termination_days_ok": true,
+   "affiliate_ok": true,
+   "warnings": []
+  },
+  {
+   "account": "C040",
+   "scanned": [],
+   "amendment1": null,
+   "amendment2": null,
+   "cap_doc_ok": true,
+   "cap_text_ok": true,
+   "termination_doc_ok": true,
+   "termination_days_ok": true,
+   "affiliate_ok": true,
+   "warnings": []
+  },
+  {
+   "account": "C041",
+   "scanned": [],
+   "amendment1": null,
+   "amendment2": null,
+   "cap_doc_ok": true,
+   "cap_text_ok": true,
+   "termination_doc_ok": true,
+   "termination_days_ok": true,
+   "affiliate_ok": true,
+   "warnings": []
+  },
+  {
+   "account": "C042",
+   "scanned": [
+    "MSA"
+   ],
+   "amendment1": null,
+   "amendment2": null,
+   "cap_doc_ok": true,
+   "cap_text_ok": false,
+   "termination_doc_ok": true,
+   "termination_days_ok": true,
+   "affiliate_ok": true,
+   "warnings": []
+  },
+  {
+   "account": "C043",
+   "scanned": [],
+   "amendment1": "payment",
+   "amendment2": null,
+   "cap_doc_ok": true,
+   "cap_text_ok": true,
+   "termination_doc_ok": true,
+   "termination_days_ok": true,
+   "affiliate_ok": true,
+   "warnings": []
+  },
+  {
+   "account": "C044",
+   "scanned": [
+    "MSA"
+   ],
+   "amendment1": null,
+   "amendment2": null,
+   "cap_doc_ok": true,
+   "cap_text_ok": false,
+   "termination_doc_ok": true,
+   "termination_days_ok": true,
+   "affiliate_ok": true,
+   "warnings": []
+  },
+  {
+   "account": "C045",
+   "scanned": [],
+   "amendment1": "termination",
+   "amendment2": "A",
+   "cap_doc_ok": true,
+   "cap_text_ok": true,
+   "termination_doc_ok": true,
+   "termination_days_ok": true,
+   "affiliate_ok": true,
+   "warnings": []
+  },
+  {
+   "account": "C046",
+   "scanned": [],
+   "amendment1": null,
+   "amendment2": null,
+   "cap_doc_ok": true,
+   "cap_text_ok": true,
+   "termination_doc_ok": true,
+   "termination_days_ok": true,
+   "affiliate_ok": true,
+   "warnings": []
+  },
+  {
+   "account": "C047",
+   "scanned": [
+    "AMD2"
+   ],
+   "amendment1": "payment",
+   "amendment2": "A",
+   "cap_doc_ok": true,
+   "cap_text_ok": true,
+   "termination_doc_ok": true,
+   "termination_days_ok": true,
+   "affiliate_ok": true,
+   "warnings": [
+    "Amendment No. 2 was matched to clause 11.3 by its heading only (OCR confidence 85.4); verify the original page."
+   ]
+  },
+  {
+   "account": "C048",
+   "scanned": [
+    "MSA"
+   ],
+   "amendment1": null,
+   "amendment2": null,
+   "cap_doc_ok": true,
+   "cap_text_ok": false,
+   "termination_doc_ok": true,
+   "termination_days_ok": true,
+   "affiliate_ok": true,
+   "warnings": []
+  },
+  {
+   "account": "C049",
+   "scanned": [],
+   "amendment1": null,
+   "amendment2": null,
+   "cap_doc_ok": true,
+   "cap_text_ok": true,
+   "termination_doc_ok": true,
+   "termination_days_ok": true,
+   "affiliate_ok": true,
+   "warnings": []
+  },
+  {
+   "account": "C050",
+   "scanned": [],
+   "amendment1": null,
+   "amendment2": null,
+   "cap_doc_ok": true,
+   "cap_text_ok": true,
+   "termination_doc_ok": true,
+   "termination_days_ok": true,
+   "affiliate_ok": true,
+   "warnings": []
+  },
+  {
+   "account": "C051",
+   "scanned": [
+    "MSA"
+   ],
+   "amendment1": null,
+   "amendment2": null,
+   "cap_doc_ok": true,
+   "cap_text_ok": true,
+   "termination_doc_ok": true,
+   "termination_days_ok": true,
+   "affiliate_ok": true,
+   "warnings": [
+    "Clause 11.3 in MSA MSA-2022-79151 was located by its title; its number did not survive OCR."
+   ]
+  },
+  {
+   "account": "C052",
+   "scanned": [
+    "AMD1"
+   ],
+   "amendment1": "termination",
+   "amendment2": null,
+   "cap_doc_ok": true,
+   "cap_text_ok": true,
+   "termination_doc_ok": true,
+   "termination_days_ok": true,
+   "affiliate_ok": true,
+   "warnings": []
+  },
+  {
+   "account": "C053",
+   "scanned": [],
+   "amendment1": null,
+   "amendment2": null,
+   "cap_doc_ok": true,
+   "cap_text_ok": true,
+   "termination_doc_ok": true,
+   "termination_days_ok": true,
+   "affiliate_ok": true,
+   "warnings": []
+  },
+  {
+   "account": "C054",
+   "scanned": [],
+   "amendment1": null,
+   "amendment2": null,
+   "cap_doc_ok": true,
+   "cap_text_ok": true,
+   "termination_doc_ok": true,
+   "termination_days_ok": true,
+   "affiliate_ok": true,
+   "warnings": []
+  },
+  {
+   "account": "C055",
+   "scanned": [],
+   "amendment1": null,
+   "amendment2": null,
+   "cap_doc_ok": true,
+   "cap_text_ok": true,
+   "termination_doc_ok": true,
+   "termination_days_ok": true,
+   "affiliate_ok": true,
+   "warnings": []
+  },
+  {
+   "account": "C056",
+   "scanned": [
+    "MSA"
+   ],
+   "amendment1": null,
+   "amendment2": null,
+   "cap_doc_ok": true,
+   "cap_text_ok": true,
+   "termination_doc_ok": true,
+   "termination_days_ok": true,
+   "affiliate_ok": true,
+   "warnings": []
+  },
+  {
+   "account": "C057",
+   "scanned": [
+    "MSA"
+   ],
+   "amendment1": null,
+   "amendment2": null,
+   "cap_doc_ok": true,
+   "cap_text_ok": true,
+   "termination_doc_ok": true,
+   "termination_days_ok": true,
+   "affiliate_ok": true,
+   "warnings": []
+  },
+  {
+   "account": "C058",
+   "scanned": [
+    "MSA"
+   ],
+   "amendment1": null,
+   "amendment2": null,
+   "cap_doc_ok": true,
+   "cap_text_ok": true,
+   "termination_doc_ok": true,
+   "termination_days_ok": true,
+   "affiliate_ok": true,
+   "warnings": []
+  },
+  {
+   "account": "C059",
+   "scanned": [
+    "MSA"
+   ],
+   "amendment1": "payment",
+   "amendment2": "B",
+   "cap_doc_ok": true,
+   "cap_text_ok": true,
+   "termination_doc_ok": true,
+   "termination_days_ok": true,
+   "affiliate_ok": true,
+   "warnings": []
+  },
+  {
+   "account": "C060",
+   "scanned": [
+    "MSA"
+   ],
+   "amendment1": "payment",
+   "amendment2": "A",
+   "cap_doc_ok": true,
+   "cap_text_ok": true,
+   "termination_doc_ok": true,
+   "termination_days_ok": true,
+   "affiliate_ok": true,
+   "warnings": []
+  }
+ ]
+}

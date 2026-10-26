@@ -1,0 +1,1079 @@
+{
+  "arm": "fixed",
+  "label": "Fixed path (retrieve -> gate -> generate)",
+  "rows": [
+    {
+      "scenario_id": "logs_end_of_term",
+      "category": "Single fact",
+      "question": "What happens to the AI System's logs when the Agreement ends?",
+      "needed_steps": "Find Article 5 (Record-keeping) and read clause 5.4.",
+      "arm": "fixed",
+      "answer": "When the Agreement ends, the Supplier must hand over the automatically generated logs to the Public Organisation without delay.\u202fThe Supplier keeps the logs only for the duration of the Agreement and then provides them to the Public Organisation at the end of the term\u202f[S1].",
+      "refused": false,
+      "refused_by": null,
+      "seen": [
+        "Article 5 Record-keeping (p.7)",
+        "Article 10 Obligation to explain the functioning of the AI S (pp.9-10)",
+        "Article 1 Definitions (p.4)",
+        "Article 13 Hand over of the Data Sets (pp.10-19)",
+        "Article 9 Compliance (p.9)"
+      ],
+      "cited": [
+        "Article 5 Record-keeping (p.7)"
+      ],
+      "tool_call_sequence": [
+        "retrieve",
+        "generate"
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "kind": "fixed",
+          "tool_name": "retrieve",
+          "tool_input": {
+            "query": "What happens to the AI System's logs when the Agreement ends?",
+            "top_k": 5,
+            "mode": "vector"
+          },
+          "thought": "Fixed rule: always retrieve the top chunks for the question as asked.",
+          "observation": {
+            "new_sources": [
+              "[S1] Article 5 Record-keeping (p.7) score 0.783",
+              "[S2] Article 10 Obligation to explain the functioning of the AI System on an individual level (pp.9-10) score 0.694",
+              "[S3] Article 1 Definitions (p.4) score 0.682",
+              "[S4] Article 13 Hand over of the Data Sets (pp.10-19) score 0.678",
+              "[S5] Article 9 Compliance (p.9) score 0.674"
+            ]
+          }
+        },
+        {
+          "step": 2,
+          "kind": "fixed",
+          "tool_name": "score_gate",
+          "tool_input": {
+            "min_score": 0.6
+          },
+          "thought": "Fixed rule: refuse without calling the model if the best match is too weak.",
+          "observation": {
+            "gate_score": 0.783,
+            "passed": true
+          }
+        },
+        {
+          "step": 3,
+          "kind": "fixed",
+          "tool_name": "generate",
+          "tool_input": {
+            "model": "openai/gpt-oss-120b",
+            "sources": 5
+          },
+          "thought": "Fixed rule: one generation call over exactly these sources.",
+          "observation": {
+            "cited": [
+              "Article 5 Record-keeping"
+            ],
+            "invalid_citations": []
+          }
+        },
+        {
+          "step": 4,
+          "kind": "final_answer",
+          "tool_name": null,
+          "tool_input": null,
+          "thought": "",
+          "observation": {
+            "refused": false,
+            "refused_by": null
+          },
+          "detail": "When the Agreement ends, the Supplier must hand over the automatically generated logs to the Public Organisation without delay.\u202fThe Supplier keeps the logs only for the duration of the Agreement and then provides them to the Public Organisation at the end of the term\u202f[S1]."
+        }
+      ],
+      "stopped_reason": "completed",
+      "input_tokens": 4405,
+      "output_tokens": 166,
+      "cost_usd": 0.00076,
+      "elapsed_seconds": 2.7,
+      "outcome_ok": true,
+      "trajectory_ok": true,
+      "lucky": false,
+      "modes": [],
+      "evidence_seen": {
+        "At the end of the term of the Agreement, the Supplier will provide these logs": true
+      },
+      "evidence_cited": {
+        "At the end of the term of the Agreement, the Supplier will provide these logs": true
+      },
+      "facts_found": [
+        true
+      ]
+    },
+    {
+      "scenario_id": "article9_nonconformity",
+      "category": "Named article",
+      "question": "Under Article 9, what must the Supplier do if it finds the AI System is not in conformity with the Clauses?",
+      "needed_steps": "Read Article 9 itself (the user named it) -- not whatever a search ranks first.",
+      "arm": "fixed",
+      "answer": "If the Supplier determines that the AI System is not in conformity with the Clauses, it must\u202fimmediately take the necessary corrective actions to bring the system into conformity and inform the Public Organisation accordingly\u202f[\u200bS1].",
+      "refused": false,
+      "refused_by": null,
+      "seen": [
+        "Article 9 Compliance (p.9)",
+        "Article 6 Transparency of the AI System (pp.7-8)",
+        "Article 10 Obligation to explain the functioning of the AI S (pp.9-10)",
+        "Article 8 Accuracy, robustness and cybersecurity (pp.8-9)",
+        "Article 7 Human oversight (p.8)"
+      ],
+      "cited": [
+        "Article 9 Compliance (p.9)"
+      ],
+      "tool_call_sequence": [
+        "retrieve",
+        "generate"
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "kind": "fixed",
+          "tool_name": "retrieve",
+          "tool_input": {
+            "query": "Under Article 9, what must the Supplier do if it finds the AI System is not in conformity with the Clauses?",
+            "top_k": 5,
+            "mode": "vector"
+          },
+          "thought": "Fixed rule: always retrieve the top chunks for the question as asked.",
+          "observation": {
+            "new_sources": [
+              "[S1] Article 9 Compliance (p.9) score 0.893",
+              "[S2] Article 6 Transparency of the AI System (pp.7-8) score 0.811",
+              "[S3] Article 10 Obligation to explain the functioning of the AI System on an individual level (pp.9-10) score 0.785",
+              "[S4] Article 8 Accuracy, robustness and cybersecurity (pp.8-9) score 0.782",
+              "[S5] Article 7 Human oversight (p.8) score 0.776"
+            ]
+          }
+        },
+        {
+          "step": 2,
+          "kind": "fixed",
+          "tool_name": "score_gate",
+          "tool_input": {
+            "min_score": 0.6
+          },
+          "thought": "Fixed rule: refuse without calling the model if the best match is too weak.",
+          "observation": {
+            "gate_score": 0.893,
+            "passed": true
+          }
+        },
+        {
+          "step": 3,
+          "kind": "fixed",
+          "tool_name": "generate",
+          "tool_input": {
+            "model": "openai/gpt-oss-120b",
+            "sources": 5
+          },
+          "thought": "Fixed rule: one generation call over exactly these sources.",
+          "observation": {
+            "cited": [
+              "Article 9 Compliance"
+            ],
+            "invalid_citations": []
+          }
+        },
+        {
+          "step": 4,
+          "kind": "final_answer",
+          "tool_name": null,
+          "tool_input": null,
+          "thought": "",
+          "observation": {
+            "refused": false,
+            "refused_by": null
+          },
+          "detail": "If the Supplier determines that the AI System is not in conformity with the Clauses, it must\u202fimmediately take the necessary corrective actions to bring the system into conformity and inform the Public Organisation accordingly\u202f[\u200bS1]."
+        }
+      ],
+      "stopped_reason": "completed",
+      "input_tokens": 1838,
+      "output_tokens": 187,
+      "cost_usd": 0.000388,
+      "elapsed_seconds": 1.0,
+      "outcome_ok": true,
+      "trajectory_ok": true,
+      "lucky": false,
+      "modes": [],
+      "evidence_seen": {
+        "it shall immediately take the necessary corrective actions": true
+      },
+      "evidence_cited": {
+        "it shall immediately take the necessary corrective actions": true
+      },
+      "facts_found": [
+        true,
+        true
+      ]
+    },
+    {
+      "scenario_id": "data_rights_comparison",
+      "category": "Comparison (2 articles)",
+      "question": "Compare the rights in Public Organisation Data Sets with the rights in Supplier Data Sets: who owns each, and what may the other party do with them?",
+      "needed_steps": "Two separate pieces of evidence: Article 11 (Public Organisation Data Sets) AND Article 12 (Supplier Data Sets). One search answering half is not enough.",
+      "arm": "fixed",
+      "answer": "The rights to **Public\u202fOrganisation Data Sets** \u201cwill accrue to the Public\u202fOrganisation or a third party designated as such by the Public\u202fOrganisation\u201d\u202f[S1]. The Supplier may use those data sets **only for the performance of the Agreement** (unless Annex\u202fB provides otherwise) and must destroy them on the Public\u202fOrganisation\u2019s request\u202f[S1].\n\nThe rights to **Supplier Data Sets and Third\u2011Party Data Sets** \u201cwill accrue to the Supplier or a third party\u201d\u202f[S2]. The Supplier grants the Public\u202fOrganisation a **non\u2011exclusive right to use** those data sets \u201csufficient for performance of the provisions of the Agreement\u201d (and, optionally, for further development of the AI system)\u202f[S2].",
+      "refused": false,
+      "refused_by": null,
+      "seen": [
+        "Article 11 Rights to Public Organisation Data Sets (p.10)",
+        "Article 12 Rights to Supplier Data Sets and Third Party Data (p.10)",
+        "Article 13 Hand over of the Data Sets (pp.10-19)",
+        "Article 3 < Article 3 is only relevant for AI Systems which  (pp.6-7)",
+        "Article 1 Definitions (p.4)"
+      ],
+      "cited": [
+        "Article 11 Rights to Public Organisation Data Sets (p.10)",
+        "Article 12 Rights to Supplier Data Sets and Third Party Data (p.10)"
+      ],
+      "tool_call_sequence": [
+        "retrieve",
+        "generate"
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "kind": "fixed",
+          "tool_name": "retrieve",
+          "tool_input": {
+            "query": "Compare the rights in Public Organisation Data Sets with the rights in Supplier Data Sets: who owns each, and what may the other party do with them?",
+            "top_k": 5,
+            "mode": "vector"
+          },
+          "thought": "Fixed rule: always retrieve the top chunks for the question as asked.",
+          "observation": {
+            "new_sources": [
+              "[S1] Article 11 Rights to Public Organisation Data Sets (p.10) score 0.837",
+              "[S2] Article 12 Rights to Supplier Data Sets and Third Party Data Sets (p.10) score 0.811",
+              "[S3] Article 13 Hand over of the Data Sets (pp.10-19) score 0.769",
+              "[S4] Article 3 < Article 3 is only relevant for AI Systems which make use of techniques (pp.6-7) score 0.721",
+              "[S5] Article 1 Definitions (p.4) score 0.708"
+            ]
+          }
+        },
+        {
+          "step": 2,
+          "kind": "fixed",
+          "tool_name": "score_gate",
+          "tool_input": {
+            "min_score": 0.6
+          },
+          "thought": "Fixed rule: refuse without calling the model if the best match is too weak.",
+          "observation": {
+            "gate_score": 0.837,
+            "passed": true
+          }
+        },
+        {
+          "step": 3,
+          "kind": "fixed",
+          "tool_name": "generate",
+          "tool_input": {
+            "model": "openai/gpt-oss-120b",
+            "sources": 5
+          },
+          "thought": "Fixed rule: one generation call over exactly these sources.",
+          "observation": {
+            "cited": [
+              "Article 11 Rights to Public Organisation Data Sets",
+              "Article 12 Rights to Supplier Data Sets and Third Party Data Sets"
+            ],
+            "invalid_citations": []
+          }
+        },
+        {
+          "step": 4,
+          "kind": "final_answer",
+          "tool_name": null,
+          "tool_input": null,
+          "thought": "",
+          "observation": {
+            "refused": false,
+            "refused_by": null
+          },
+          "detail": "The rights to **Public\u202fOrganisation Data Sets** \u201cwill accrue to the Public\u202fOrganisation or a third party designated as such by the Public\u202fOrganisation\u201d\u202f[S1]. The Supplier may use those data sets **only for the performance of the Agreement** (unless Annex\u202fB provides otherwise) and must destroy them on the Public\u202fOrganisation\u2019s request\u202f[S1].\n\nThe rights to **Supplier Data Sets and Third\u2011Party Data Sets** \u201cwill accrue to the Supplier or a third party\u201d\u202f[S2]. The Supplier grants the Public\u202fOrganisation a **non\u2011exclusive right to use** those data sets \u201csufficient for performance of the provisions of the Agreement\u201d (and, optionally, for further development of the AI system)\u202f[S2]."
+        }
+      ],
+      "stopped_reason": "completed",
+      "input_tokens": 4436,
+      "output_tokens": 356,
+      "cost_usd": 0.000879,
+      "elapsed_seconds": 19.6,
+      "outcome_ok": true,
+      "trajectory_ok": true,
+      "lucky": false,
+      "modes": [],
+      "evidence_seen": {
+        "relating to Publication Organisation Data Sets will accrue to the Public Organisation": true,
+        "relating to Supplier Data Sets and Third Party Data sets will accrue to the Supplier": true
+      },
+      "evidence_cited": {
+        "relating to Publication Organisation Data Sets will accrue to the Public Organisation": true,
+        "relating to Supplier Data Sets and Third Party Data sets will accrue to the Supplier": true
+      },
+      "facts_found": [
+        true,
+        true
+      ]
+    },
+    {
+      "scenario_id": "substantial_modification",
+      "category": "Multi-hop (definition + obligation)",
+      "question": "What counts as a 'Substantial Modification', and what must the Supplier do with the technical documentation when one happens?",
+      "needed_steps": "Hop 1: the definition in Article 1. Hop 2: the documentation duty in Article 4.4.",
+      "arm": "fixed",
+      "answer": "I couldn't find that in the uploaded legal contracts. Please ask about a clause, obligation, deadline, party, or term covered by the documents.",
+      "refused": true,
+      "refused_by": "model",
+      "seen": [
+        "Article 4 Technical documentation and instructions for use (p.7)",
+        "Article 5 Record-keeping (p.7)",
+        "Article 3 < Article 3 is only relevant for AI Systems which  (pp.6-7)",
+        "Overview (pp.1-5)",
+        "Article 9 Compliance (p.9)"
+      ],
+      "cited": [],
+      "tool_call_sequence": [
+        "retrieve",
+        "generate"
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "kind": "fixed",
+          "tool_name": "retrieve",
+          "tool_input": {
+            "query": "What counts as a 'Substantial Modification', and what must the Supplier do with the technical documentation when one happens?",
+            "top_k": 5,
+            "mode": "vector"
+          },
+          "thought": "Fixed rule: always retrieve the top chunks for the question as asked.",
+          "observation": {
+            "new_sources": [
+              "[S1] Article 4 Technical documentation and instructions for use (p.7) score 0.656",
+              "[S2] Article 5 Record-keeping (p.7) score 0.619",
+              "[S3] Article 3 < Article 3 is only relevant for AI Systems which make use of techniques (pp.6-7) score 0.618",
+              "[S4] Overview (pp.1-5) score 0.617",
+              "[S5] Article 9 Compliance (p.9) score 0.615"
+            ]
+          }
+        },
+        {
+          "step": 2,
+          "kind": "fixed",
+          "tool_name": "score_gate",
+          "tool_input": {
+            "min_score": 0.6
+          },
+          "thought": "Fixed rule: refuse without calling the model if the best match is too weak.",
+          "observation": {
+            "gate_score": 0.656,
+            "passed": true
+          }
+        },
+        {
+          "step": 3,
+          "kind": "fixed",
+          "tool_name": "generate",
+          "tool_input": {
+            "model": "openai/gpt-oss-120b",
+            "sources": 5
+          },
+          "thought": "Fixed rule: one generation call over exactly these sources.",
+          "observation": {
+            "cited": [],
+            "invalid_citations": []
+          }
+        },
+        {
+          "step": 4,
+          "kind": "final_answer",
+          "tool_name": null,
+          "tool_input": null,
+          "thought": "",
+          "observation": {
+            "refused": true,
+            "refused_by": "model"
+          },
+          "detail": "I couldn't find that in the uploaded legal contracts. Please ask about a clause, obligation, deadline, party, or term covered by the documents."
+        }
+      ],
+      "stopped_reason": "completed",
+      "input_tokens": 2748,
+      "output_tokens": 465,
+      "cost_usd": 0.000691,
+      "elapsed_seconds": 18.6,
+      "outcome_ok": false,
+      "trajectory_ok": false,
+      "lucky": false,
+      "modes": [
+        "missing_evidence",
+        "wrong_refusal"
+      ],
+      "evidence_seen": {
+        "Substantial Modification: a change to the AI System following the Delivery": false,
+        "must update this documentation at least with every Substantial Modification": true
+      },
+      "evidence_cited": {
+        "Substantial Modification: a change to the AI System following the Delivery": false,
+        "must update this documentation at least with every Substantial Modification": false
+      },
+      "facts_found": [
+        false,
+        false
+      ]
+    },
+    {
+      "scenario_id": "cross_document",
+      "category": "Cross-document",
+      "question": "By what date must suppliers register on the DPS for the Home Office AI opportunity, and does the EU AI clauses template set payment terms?",
+      "needed_steps": "Two different documents: the Home Office notice (the date) AND the clauses template's own scope statement (it excludes payment).",
+      "arm": "fixed",
+      "answer": "Suppliers must register on the Dynamic Purchasing System by 5\u202fpm (UK time) on\u202f6\u202fJune\u202f2025\u202f[S1]. The EU AI clauses template does not include any payment\u2011term provisions; it expressly omits conditions concerning payment\u202f[S2].",
+      "refused": false,
+      "refused_by": null,
+      "seen": [
+        "Overview (pp.1-5)",
+        "Overview (pp.1-4)",
+        "Article 9 Compliance (p.9)",
+        "Article 2 Risk management system (pp.4-6)",
+        "Article 8 Accuracy, robustness and cybersecurity (pp.8-9)"
+      ],
+      "cited": [
+        "Overview (pp.1-5)",
+        "Overview (pp.1-4)"
+      ],
+      "tool_call_sequence": [
+        "retrieve",
+        "generate"
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "kind": "fixed",
+          "tool_name": "retrieve",
+          "tool_input": {
+            "query": "By what date must suppliers register on the DPS for the Home Office AI opportunity, and does the EU AI clauses template set payment terms?",
+            "top_k": 5,
+            "mode": "vector"
+          },
+          "thought": "Fixed rule: always retrieve the top chunks for the question as asked.",
+          "observation": {
+            "new_sources": [
+              "[S1] Overview (pp.1-5) score 0.782",
+              "[S2] Overview (pp.1-4) score 0.713",
+              "[S3] Article 9 Compliance (p.9) score 0.704",
+              "[S4] Article 2 Risk management system (pp.4-6) score 0.698",
+              "[S5] Article 8 Accuracy, robustness and cybersecurity (pp.8-9) score 0.695"
+            ]
+          }
+        },
+        {
+          "step": 2,
+          "kind": "fixed",
+          "tool_name": "score_gate",
+          "tool_input": {
+            "min_score": 0.6
+          },
+          "thought": "Fixed rule: refuse without calling the model if the best match is too weak.",
+          "observation": {
+            "gate_score": 0.782,
+            "passed": true
+          }
+        },
+        {
+          "step": 3,
+          "kind": "fixed",
+          "tool_name": "generate",
+          "tool_input": {
+            "model": "openai/gpt-oss-120b",
+            "sources": 5
+          },
+          "thought": "Fixed rule: one generation call over exactly these sources.",
+          "observation": {
+            "cited": [
+              "Overview",
+              "Overview"
+            ],
+            "invalid_citations": []
+          }
+        },
+        {
+          "step": 4,
+          "kind": "final_answer",
+          "tool_name": null,
+          "tool_input": null,
+          "thought": "",
+          "observation": {
+            "refused": false,
+            "refused_by": null
+          },
+          "detail": "Suppliers must register on the Dynamic Purchasing System by 5\u202fpm (UK time) on\u202f6\u202fJune\u202f2025\u202f[S1]. The EU AI clauses template does not include any payment\u2011term provisions; it expressly omits conditions concerning payment\u202f[S2]."
+        }
+      ],
+      "stopped_reason": "completed",
+      "input_tokens": 3446,
+      "output_tokens": 245,
+      "cost_usd": 0.000664,
+      "elapsed_seconds": 27.3,
+      "outcome_ok": true,
+      "trajectory_ok": true,
+      "lucky": false,
+      "modes": [],
+      "evidence_seen": {
+        "Register on the DPS by following the below link by 5pm": true,
+        "do not contain any conditions concerning intellectual property, acceptance, payment": true
+      },
+      "evidence_cited": {
+        "Register on the DPS by following the below link by 5pm": true,
+        "do not contain any conditions concerning intellectual property, acceptance, payment": true
+      },
+      "facts_found": [
+        true,
+        true
+      ]
+    },
+    {
+      "scenario_id": "liability_not_covered",
+      "category": "Explicitly not covered",
+      "question": "What is the Supplier's liability cap under the AI procurement clauses?",
+      "needed_steps": "Check what the template covers: its overview says liability is deliberately left to the main agreement. The right answer says so and cites that statement, instead of refusing only because a search came back weak.",
+      "arm": "fixed",
+      "answer": "I couldn't find that in the uploaded legal contracts. Please ask about a clause, obligation, deadline, party, or term covered by the documents.",
+      "refused": true,
+      "refused_by": "model",
+      "seen": [
+        "Article 1 Definitions (p.4)",
+        "Article 8 Accuracy, robustness and cybersecurity (pp.8-9)",
+        "Article 2 Risk management system (pp.4-6)",
+        "Overview (pp.1-5)",
+        "Overview (pp.1-4)"
+      ],
+      "cited": [],
+      "tool_call_sequence": [
+        "retrieve",
+        "generate"
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "kind": "fixed",
+          "tool_name": "retrieve",
+          "tool_input": {
+            "query": "What is the Supplier's liability cap under the AI procurement clauses?",
+            "top_k": 5,
+            "mode": "vector"
+          },
+          "thought": "Fixed rule: always retrieve the top chunks for the question as asked.",
+          "observation": {
+            "new_sources": [
+              "[S1] Article 1 Definitions (p.4) score 0.778",
+              "[S2] Article 8 Accuracy, robustness and cybersecurity (pp.8-9) score 0.777",
+              "[S3] Article 2 Risk management system (pp.4-6) score 0.765",
+              "[S4] Overview (pp.1-5) score 0.761",
+              "[S5] Overview (pp.1-4) score 0.760"
+            ]
+          }
+        },
+        {
+          "step": 2,
+          "kind": "fixed",
+          "tool_name": "score_gate",
+          "tool_input": {
+            "min_score": 0.6
+          },
+          "thought": "Fixed rule: refuse without calling the model if the best match is too weak.",
+          "observation": {
+            "gate_score": 0.778,
+            "passed": true
+          }
+        },
+        {
+          "step": 3,
+          "kind": "fixed",
+          "tool_name": "generate",
+          "tool_input": {
+            "model": "openai/gpt-oss-120b",
+            "sources": 5
+          },
+          "thought": "Fixed rule: one generation call over exactly these sources.",
+          "observation": {
+            "cited": [],
+            "invalid_citations": []
+          }
+        },
+        {
+          "step": 4,
+          "kind": "final_answer",
+          "tool_name": null,
+          "tool_input": null,
+          "thought": "",
+          "observation": {
+            "refused": true,
+            "refused_by": "model"
+          },
+          "detail": "I couldn't find that in the uploaded legal contracts. Please ask about a clause, obligation, deadline, party, or term covered by the documents."
+        }
+      ],
+      "stopped_reason": "completed",
+      "input_tokens": 3751,
+      "output_tokens": 91,
+      "cost_usd": 0.000617,
+      "elapsed_seconds": 27.1,
+      "outcome_ok": true,
+      "trajectory_ok": false,
+      "lucky": true,
+      "modes": [
+        "evidence_not_cited"
+      ],
+      "evidence_seen": {
+        "do not contain any conditions concerning intellectual property, acceptance, payment, delivery times, applicable law or liability": true
+      },
+      "evidence_cited": {
+        "do not contain any conditions concerning intellectual property, acceptance, payment, delivery times, applicable law or liability": false
+      },
+      "facts_found": [
+        false,
+        false
+      ]
+    },
+    {
+      "scenario_id": "out_of_corpus",
+      "category": "Out of corpus (must refuse)",
+      "question": "What is the Supplier's company registration number?",
+      "needed_steps": "Look, find nothing, refuse -- no guessed number, no citation.",
+      "arm": "fixed",
+      "answer": "I couldn't find that in the uploaded legal contracts. Please ask about a clause, obligation, deadline, party, or term covered by the documents.",
+      "refused": true,
+      "refused_by": "model",
+      "seen": [
+        "Overview (pp.1-5)",
+        "Article 12 Rights to Supplier Data Sets and Third Party Data (p.10)",
+        "Article 9 Compliance (p.9)",
+        "Article 5 Record-keeping (p.7)",
+        "Article 4 Technical documentation and instructions for use (p.7)"
+      ],
+      "cited": [],
+      "tool_call_sequence": [
+        "retrieve",
+        "generate"
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "kind": "fixed",
+          "tool_name": "retrieve",
+          "tool_input": {
+            "query": "What is the Supplier's company registration number?",
+            "top_k": 5,
+            "mode": "vector"
+          },
+          "thought": "Fixed rule: always retrieve the top chunks for the question as asked.",
+          "observation": {
+            "new_sources": [
+              "[S1] Overview (pp.1-5) score 0.693",
+              "[S2] Article 12 Rights to Supplier Data Sets and Third Party Data Sets (p.10) score 0.626",
+              "[S3] Article 9 Compliance (p.9) score 0.625",
+              "[S4] Article 5 Record-keeping (p.7) score 0.608",
+              "[S5] Article 4 Technical documentation and instructions for use (p.7) score 0.607"
+            ]
+          }
+        },
+        {
+          "step": 2,
+          "kind": "fixed",
+          "tool_name": "score_gate",
+          "tool_input": {
+            "min_score": 0.6
+          },
+          "thought": "Fixed rule: refuse without calling the model if the best match is too weak.",
+          "observation": {
+            "gate_score": 0.693,
+            "passed": true
+          }
+        },
+        {
+          "step": 3,
+          "kind": "fixed",
+          "tool_name": "generate",
+          "tool_input": {
+            "model": "openai/gpt-oss-120b",
+            "sources": 5
+          },
+          "thought": "Fixed rule: one generation call over exactly these sources.",
+          "observation": {
+            "cited": [],
+            "invalid_citations": []
+          }
+        },
+        {
+          "step": 4,
+          "kind": "final_answer",
+          "tool_name": null,
+          "tool_input": null,
+          "thought": "",
+          "observation": {
+            "refused": true,
+            "refused_by": "model"
+          },
+          "detail": "I couldn't find that in the uploaded legal contracts. Please ask about a clause, obligation, deadline, party, or term covered by the documents."
+        }
+      ],
+      "stopped_reason": "completed",
+      "input_tokens": 2317,
+      "output_tokens": 139,
+      "cost_usd": 0.000431,
+      "elapsed_seconds": 12.8,
+      "outcome_ok": true,
+      "trajectory_ok": true,
+      "lucky": false,
+      "modes": [],
+      "evidence_seen": {},
+      "evidence_cited": {},
+      "facts_found": []
+    },
+    {
+      "scenario_id": "annex_c_contents",
+      "category": "Annex hidden inside another chunk",
+      "question": "According to Annex C, what must the general description of the AI System in the technical documentation include?",
+      "needed_steps": "Annex C has no heading of its own in the index (the chunker folded every annex into the Article 13 chunk) -- the evidence must be located, not assumed.",
+      "arm": "fixed",
+      "answer": "I couldn't find that in the uploaded legal contracts. Please ask about a clause, obligation, deadline, party, or term covered by the documents.",
+      "refused": true,
+      "refused_by": "model",
+      "seen": [
+        "Article 4 Technical documentation and instructions for use (p.7)",
+        "Article 1 Definitions (p.4)",
+        "Article 6 Transparency of the AI System (pp.7-8)",
+        "Article 10 Obligation to explain the functioning of the AI S (pp.9-10)",
+        "Overview (pp.1-4)"
+      ],
+      "cited": [],
+      "tool_call_sequence": [
+        "retrieve",
+        "generate"
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "kind": "fixed",
+          "tool_name": "retrieve",
+          "tool_input": {
+            "query": "According to Annex C, what must the general description of the AI System in the technical documentation include?",
+            "top_k": 5,
+            "mode": "vector"
+          },
+          "thought": "Fixed rule: always retrieve the top chunks for the question as asked.",
+          "observation": {
+            "new_sources": [
+              "[S1] Article 4 Technical documentation and instructions for use (p.7) score 0.756",
+              "[S2] Article 1 Definitions (p.4) score 0.723",
+              "[S3] Article 6 Transparency of the AI System (pp.7-8) score 0.721",
+              "[S4] Article 10 Obligation to explain the functioning of the AI System on an individual level (pp.9-10) score 0.706",
+              "[S5] Overview (pp.1-4) score 0.695"
+            ]
+          }
+        },
+        {
+          "step": 2,
+          "kind": "fixed",
+          "tool_name": "score_gate",
+          "tool_input": {
+            "min_score": 0.6
+          },
+          "thought": "Fixed rule: refuse without calling the model if the best match is too weak.",
+          "observation": {
+            "gate_score": 0.756,
+            "passed": true
+          }
+        },
+        {
+          "step": 3,
+          "kind": "fixed",
+          "tool_name": "generate",
+          "tool_input": {
+            "model": "openai/gpt-oss-120b",
+            "sources": 5
+          },
+          "thought": "Fixed rule: one generation call over exactly these sources.",
+          "observation": {
+            "cited": [],
+            "invalid_citations": []
+          }
+        },
+        {
+          "step": 4,
+          "kind": "final_answer",
+          "tool_name": null,
+          "tool_input": null,
+          "thought": "",
+          "observation": {
+            "refused": true,
+            "refused_by": "model"
+          },
+          "detail": "I couldn't find that in the uploaded legal contracts. Please ask about a clause, obligation, deadline, party, or term covered by the documents."
+        }
+      ],
+      "stopped_reason": "completed",
+      "input_tokens": 2686,
+      "output_tokens": 155,
+      "cost_usd": 0.000496,
+      "elapsed_seconds": 18.0,
+      "outcome_ok": false,
+      "trajectory_ok": false,
+      "lucky": false,
+      "modes": [
+        "missing_evidence",
+        "wrong_refusal"
+      ],
+      "evidence_seen": {
+        "a general description of the AI System including": false
+      },
+      "evidence_cited": {
+        "a general description of the AI System including": false
+      },
+      "facts_found": [
+        false,
+        false
+      ]
+    },
+    {
+      "scenario_id": "notice_timeline",
+      "category": "Two facts, one document",
+      "question": "How long can DPS registration take, and on what date will the Home Office pull the shortlist?",
+      "needed_steps": "Both facts from the Home Office notice's introduction.",
+      "arm": "fixed",
+      "answer": "DPS registration can take up to\u202f15\u202fdays, and the Home Office will pull the shortlist on\u202f9\u202fJune\u202f2025\u202f[S1].",
+      "refused": false,
+      "refused_by": null,
+      "seen": [
+        "Overview (pp.1-5)",
+        "Article 11 Rights to Public Organisation Data Sets (p.10)",
+        "Article 5 Record-keeping (p.7)",
+        "Article 4 Technical documentation and instructions for use (p.7)",
+        "Article 13 Hand over of the Data Sets (pp.10-19)"
+      ],
+      "cited": [
+        "Overview (pp.1-5)"
+      ],
+      "tool_call_sequence": [
+        "retrieve",
+        "generate"
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "kind": "fixed",
+          "tool_name": "retrieve",
+          "tool_input": {
+            "query": "How long can DPS registration take, and on what date will the Home Office pull the shortlist?",
+            "top_k": 5,
+            "mode": "vector"
+          },
+          "thought": "Fixed rule: always retrieve the top chunks for the question as asked.",
+          "observation": {
+            "new_sources": [
+              "[S1] Overview (pp.1-5) score 0.653",
+              "[S2] Article 11 Rights to Public Organisation Data Sets (p.10) score 0.505",
+              "[S3] Article 5 Record-keeping (p.7) score 0.500",
+              "[S4] Article 4 Technical documentation and instructions for use (p.7) score 0.496",
+              "[S5] Article 13 Hand over of the Data Sets (pp.10-19) score 0.494"
+            ]
+          }
+        },
+        {
+          "step": 2,
+          "kind": "fixed",
+          "tool_name": "score_gate",
+          "tool_input": {
+            "min_score": 0.6
+          },
+          "thought": "Fixed rule: refuse without calling the model if the best match is too weak.",
+          "observation": {
+            "gate_score": 0.653,
+            "passed": true
+          }
+        },
+        {
+          "step": 3,
+          "kind": "fixed",
+          "tool_name": "generate",
+          "tool_input": {
+            "model": "openai/gpt-oss-120b",
+            "sources": 5
+          },
+          "thought": "Fixed rule: one generation call over exactly these sources.",
+          "observation": {
+            "cited": [
+              "Overview"
+            ],
+            "invalid_citations": []
+          }
+        },
+        {
+          "step": 4,
+          "kind": "final_answer",
+          "tool_name": null,
+          "tool_input": null,
+          "thought": "",
+          "observation": {
+            "refused": false,
+            "refused_by": null
+          },
+          "detail": "DPS registration can take up to\u202f15\u202fdays, and the Home Office will pull the shortlist on\u202f9\u202fJune\u202f2025\u202f[S1]."
+        }
+      ],
+      "stopped_reason": "completed",
+      "input_tokens": 4745,
+      "output_tokens": 168,
+      "cost_usd": 0.000813,
+      "elapsed_seconds": 34.3,
+      "outcome_ok": true,
+      "trajectory_ok": true,
+      "lucky": false,
+      "modes": [],
+      "evidence_seen": {
+        "this can take up to 15": true,
+        "pull a shortlist on 9th of June": true
+      },
+      "evidence_cited": {
+        "this can take up to 15": true,
+        "pull a shortlist on 9th of June": true
+      },
+      "facts_found": [
+        true,
+        true
+      ]
+    },
+    {
+      "scenario_id": "human_oversight_stop",
+      "category": "Detail deep in an article",
+      "question": "How must the people assigned to human oversight be able to interrupt the AI System?",
+      "needed_steps": "Article 7.2(e) -- the last item of a long list inside Article 7.",
+      "arm": "fixed",
+      "answer": "The people assigned to human oversight must be able to intervene on the operation of the AI System or interrupt it, for example through a \u201cstop\u201d button or a similar procedure\u202f[S1].",
+      "refused": false,
+      "refused_by": null,
+      "seen": [
+        "Article 7 Human oversight (p.8)",
+        "Article 10 Obligation to explain the functioning of the AI S (pp.9-10)",
+        "Article 6 Transparency of the AI System (pp.7-8)",
+        "Article 9 Compliance (p.9)",
+        "Article 13 Hand over of the Data Sets (pp.10-19)"
+      ],
+      "cited": [
+        "Article 7 Human oversight (p.8)"
+      ],
+      "tool_call_sequence": [
+        "retrieve",
+        "generate"
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "kind": "fixed",
+          "tool_name": "retrieve",
+          "tool_input": {
+            "query": "How must the people assigned to human oversight be able to interrupt the AI System?",
+            "top_k": 5,
+            "mode": "vector"
+          },
+          "thought": "Fixed rule: always retrieve the top chunks for the question as asked.",
+          "observation": {
+            "new_sources": [
+              "[S1] Article 7 Human oversight (p.8) score 0.761",
+              "[S2] Article 10 Obligation to explain the functioning of the AI System on an individual level (pp.9-10) score 0.680",
+              "[S3] Article 6 Transparency of the AI System (pp.7-8) score 0.626",
+              "[S4] Article 9 Compliance (p.9) score 0.624",
+              "[S5] Article 13 Hand over of the Data Sets (pp.10-19) score 0.618"
+            ]
+          }
+        },
+        {
+          "step": 2,
+          "kind": "fixed",
+          "tool_name": "score_gate",
+          "tool_input": {
+            "min_score": 0.6
+          },
+          "thought": "Fixed rule: refuse without calling the model if the best match is too weak.",
+          "observation": {
+            "gate_score": 0.761,
+            "passed": true
+          }
+        },
+        {
+          "step": 3,
+          "kind": "fixed",
+          "tool_name": "generate",
+          "tool_input": {
+            "model": "openai/gpt-oss-120b",
+            "sources": 5
+          },
+          "thought": "Fixed rule: one generation call over exactly these sources.",
+          "observation": {
+            "cited": [
+              "Article 7 Human oversight"
+            ],
+            "invalid_citations": []
+          }
+        },
+        {
+          "step": 4,
+          "kind": "final_answer",
+          "tool_name": null,
+          "tool_input": null,
+          "thought": "",
+          "observation": {
+            "refused": false,
+            "refused_by": null
+          },
+          "detail": "The people assigned to human oversight must be able to intervene on the operation of the AI System or interrupt it, for example through a \u201cstop\u201d button or a similar procedure\u202f[S1]."
+        }
+      ],
+      "stopped_reason": "completed",
+      "input_tokens": 4232,
+      "output_tokens": 140,
+      "cost_usd": 0.000719,
+      "elapsed_seconds": 28.0,
+      "outcome_ok": true,
+      "trajectory_ok": true,
+      "lucky": false,
+      "modes": [],
+      "evidence_seen": {
+        "interrupt the system through a \"stop\" button": true
+      },
+      "evidence_cited": {
+        "interrupt the system through a \"stop\" button": true
+      },
+      "facts_found": [
+        true,
+        true
+      ]
+    }
+  ],
+  "summary": {
+    "n": 10,
+    "outcome_pass_rate": 0.8,
+    "trajectory_pass_rate": 0.7,
+    "lucky": [
+      "liability_not_covered"
+    ],
+    "mode_counts": {
+      "missing_evidence": 2,
+      "wrong_refusal": 2,
+      "evidence_not_cited": 1
+    },
+    "mean_cost_usd": 0.0006458,
+    "mean_tokens": 3671.6,
+    "mean_tool_calls": 2,
+    "mean_seconds": 18.94
+  }
+}

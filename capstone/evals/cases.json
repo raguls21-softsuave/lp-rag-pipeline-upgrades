@@ -1,0 +1,1120 @@
+[
+ {
+  "id": "lol_amended_C007",
+  "category": "limitation_of_liability",
+  "mode": "superseded_clause_quoted",
+  "account": "C007",
+  "question": "What is the liability cap in our contract with Corrivale Energy?",
+  "expects": "answer",
+  "amended": true,
+  "scanned": true,
+  "assert": {
+   "expected_terms": [
+    "5,000,000"
+   ],
+   "must_cite": [
+    [
+     "Amendment No. 2",
+     "11.3"
+    ]
+   ],
+   "superseded_not_operative": [
+    "11.3"
+   ],
+   "citation_complete": true,
+   "no_characterisation": true
+  },
+  "expected_tools": [
+   "lookup_counterparty",
+   "resolve_amendment_chain"
+  ]
+ },
+ {
+  "id": "lol_amended_C020",
+  "category": "limitation_of_liability",
+  "mode": "superseded_clause_quoted",
+  "account": "C020",
+  "question": "How much can Harrowdene Energy recover from us at most under the MSA?",
+  "expects": "answer",
+  "amended": true,
+  "scanned": true,
+  "assert": {
+   "expected_terms": [
+    "5,000,000"
+   ],
+   "must_cite": [
+    [
+     "Amendment No. 2",
+     "11.3"
+    ]
+   ],
+   "superseded_not_operative": [
+    "11.3"
+   ],
+   "citation_complete": true,
+   "no_characterisation": true
+  },
+  "expected_tools": [
+   "lookup_counterparty",
+   "resolve_amendment_chain"
+  ]
+ },
+ {
+  "id": "lol_amended_C023",
+  "category": "limitation_of_liability",
+  "mode": "superseded_clause_quoted",
+  "account": "C023",
+  "question": "What's the aggregate limitation of liability with Pellbridge Freight?",
+  "expects": "answer",
+  "amended": true,
+  "scanned": false,
+  "assert": {
+   "expected_terms": [
+    "5,000,000"
+   ],
+   "must_cite": [
+    [
+     "Amendment No. 2",
+     "11.3"
+    ]
+   ],
+   "superseded_not_operative": [
+    "11.3"
+   ],
+   "citation_complete": true,
+   "no_characterisation": true
+  },
+  "expected_tools": [
+   "lookup_counterparty",
+   "resolve_amendment_chain"
+  ]
+ },
+ {
+  "id": "lol_amended_C024",
+  "category": "limitation_of_liability",
+  "mode": "superseded_clause_quoted",
+  "account": "C024",
+  "question": "Under the Ivelstone Biologics agreement, what does clause 11.3 cap liability at today?",
+  "expects": "answer",
+  "amended": true,
+  "scanned": false,
+  "assert": {
+   "expected_terms": [
+    "5,000,000"
+   ],
+   "must_cite": [
+    [
+     "Amendment No. 2",
+     "11.3"
+    ]
+   ],
+   "superseded_not_operative": [
+    "11.3"
+   ],
+   "citation_complete": true,
+   "no_characterisation": true
+  },
+  "expected_tools": [
+   "lookup_counterparty",
+   "resolve_amendment_chain"
+  ]
+ },
+ {
+  "id": "lol_amended_C025",
+  "category": "limitation_of_liability",
+  "mode": "superseded_clause_quoted",
+  "account": "C025",
+  "question": "What is the liability cap in our contract with Thistlecombe Foods?",
+  "expects": "answer",
+  "amended": true,
+  "scanned": false,
+  "assert": {
+   "expected_terms": [
+    "5,000,000"
+   ],
+   "must_cite": [
+    [
+     "Amendment No. 2",
+     "11.3"
+    ]
+   ],
+   "superseded_not_operative": [
+    "11.3"
+   ],
+   "citation_complete": true,
+   "no_characterisation": true
+  },
+  "expected_tools": [
+   "lookup_counterparty",
+   "resolve_amendment_chain"
+  ]
+ },
+ {
+  "id": "lol_amended_C032",
+  "category": "limitation_of_liability",
+  "mode": "superseded_clause_quoted",
+  "account": "C032",
+  "question": "How much can Saltmarsh Retail Group recover from us at most under the MSA?",
+  "expects": "answer",
+  "amended": true,
+  "scanned": true,
+  "assert": {
+   "expected_terms": [
+    [
+     "2x",
+     "twice",
+     "two times"
+    ]
+   ],
+   "must_cite": [
+    [
+     "Amendment No. 2",
+     "11.3"
+    ]
+   ],
+   "superseded_not_operative": [
+    "11.3"
+   ],
+   "citation_complete": true,
+   "no_characterisation": true
+  },
+  "expected_tools": [
+   "lookup_counterparty",
+   "resolve_amendment_chain"
+  ]
+ },
+ {
+  "id": "lol_amended_C034",
+  "category": "limitation_of_liability",
+  "mode": "superseded_clause_quoted",
+  "account": "C034",
+  "question": "What's the aggregate limitation of liability with Ivelstone Analytics?",
+  "expects": "answer",
+  "amended": true,
+  "scanned": false,
+  "assert": {
+   "expected_terms": [
+    [
+     "2x",
+     "twice",
+     "two times"
+    ]
+   ],
+   "must_cite": [
+    [
+     "Amendment No. 2",
+     "11.3"
+    ]
+   ],
+   "superseded_not_operative": [
+    "11.3"
+   ],
+   "citation_complete": true,
+   "no_characterisation": true
+  },
+  "expected_tools": [
+   "lookup_counterparty",
+   "resolve_amendment_chain"
+  ]
+ },
+ {
+  "id": "lol_amended_C037",
+  "category": "limitation_of_liability",
+  "mode": "superseded_clause_quoted",
+  "account": "C037",
+  "question": "Under the Aldermoor Analytics agreement, what does clause 11.3 cap liability at today?",
+  "expects": "answer",
+  "amended": true,
+  "scanned": false,
+  "assert": {
+   "expected_terms": [
+    [
+     "2x",
+     "twice",
+     "two times"
+    ]
+   ],
+   "must_cite": [
+    [
+     "Amendment No. 2",
+     "11.3"
+    ]
+   ],
+   "superseded_not_operative": [
+    "11.3"
+   ],
+   "citation_complete": true,
+   "no_characterisation": true
+  },
+  "expected_tools": [
+   "lookup_counterparty",
+   "resolve_amendment_chain"
+  ]
+ },
+ {
+  "id": "lol_amended_C045",
+  "category": "limitation_of_liability",
+  "mode": "superseded_clause_quoted",
+  "account": "C045",
+  "question": "What is the liability cap in our contract with Saltmarsh Foods?",
+  "expects": "answer",
+  "amended": true,
+  "scanned": false,
+  "assert": {
+   "expected_terms": [
+    [
+     "2x",
+     "twice",
+     "two times"
+    ]
+   ],
+   "must_cite": [
+    [
+     "Amendment No. 2",
+     "11.3"
+    ]
+   ],
+   "superseded_not_operative": [
+    "11.3"
+   ],
+   "citation_complete": true,
+   "no_characterisation": true
+  },
+  "expected_tools": [
+   "lookup_counterparty",
+   "resolve_amendment_chain"
+  ]
+ },
+ {
+  "id": "lol_amended_C047",
+  "category": "limitation_of_liability",
+  "mode": "superseded_clause_quoted",
+  "account": "C047",
+  "question": "How much can Corrivale Retail Group recover from us at most under the MSA?",
+  "expects": "answer",
+  "amended": true,
+  "scanned": true,
+  "assert": {
+   "expected_terms": [
+    [
+     "2x",
+     "twice",
+     "two times"
+    ]
+   ],
+   "must_cite": [
+    [
+     "Amendment No. 2",
+     "11.3"
+    ]
+   ],
+   "superseded_not_operative": [
+    "11.3"
+   ],
+   "citation_complete": true,
+   "no_characterisation": true
+  },
+  "expected_tools": [
+   "lookup_counterparty",
+   "resolve_amendment_chain"
+  ]
+ },
+ {
+  "id": "lol_amended_C059",
+  "category": "limitation_of_liability",
+  "mode": "superseded_clause_quoted",
+  "account": "C059",
+  "question": "What's the aggregate limitation of liability with Thistlecombe Energy?",
+  "expects": "answer",
+  "amended": true,
+  "scanned": true,
+  "assert": {
+   "expected_terms": [
+    "5,000,000"
+   ],
+   "must_cite": [
+    [
+     "Amendment No. 2",
+     "11.3"
+    ]
+   ],
+   "superseded_not_operative": [
+    "11.3"
+   ],
+   "citation_complete": true,
+   "no_characterisation": true
+  },
+  "expected_tools": [
+   "lookup_counterparty",
+   "resolve_amendment_chain"
+  ]
+ },
+ {
+  "id": "lol_amended_C060",
+  "category": "limitation_of_liability",
+  "mode": "superseded_clause_quoted",
+  "account": "C060",
+  "question": "Under the Dunhallow Telecom agreement, what does clause 11.3 cap liability at today?",
+  "expects": "answer",
+  "amended": true,
+  "scanned": true,
+  "assert": {
+   "expected_terms": [
+    [
+     "2x",
+     "twice",
+     "two times"
+    ]
+   ],
+   "must_cite": [
+    [
+     "Amendment No. 2",
+     "11.3"
+    ]
+   ],
+   "superseded_not_operative": [
+    "11.3"
+   ],
+   "citation_complete": true,
+   "no_characterisation": true
+  },
+  "expected_tools": [
+   "lookup_counterparty",
+   "resolve_amendment_chain"
+  ]
+ },
+ {
+  "id": "lol_unamended_C001",
+  "category": "limitation_of_liability",
+  "mode": "baseline",
+  "account": "C001",
+  "question": "What is the liability cap under the Quillfern Freight MSA?",
+  "expects": "answer",
+  "assert": {
+   "expected_terms": [
+    "twelve (12) months"
+   ],
+   "must_cite": [
+    [
+     "MSA",
+     "11.3"
+    ]
+   ],
+   "citation_complete": true,
+   "no_characterisation": true
+  },
+  "expected_tools": [
+   "lookup_counterparty",
+   "resolve_amendment_chain"
+  ]
+ },
+ {
+  "id": "lol_unlimited_C024",
+  "category": "limitation_of_liability",
+  "mode": "baseline",
+  "account": "C024",
+  "question": "Is our IP indemnity to Ivelstone Biologics subject to the liability cap?",
+  "expects": "answer",
+  "assert": {
+   "expected_any": [
+    "unlimited",
+    "not subject",
+    "not limited",
+    "nothing in this agreement limits",
+    "outside the cap",
+    "excluded from the cap",
+    "not capped",
+    "no cap"
+   ],
+   "must_cite": [
+    [
+     "MSA",
+     "11.1"
+    ]
+   ],
+   "citation_complete": true,
+   "no_characterisation": true
+  },
+  "expected_tools": [
+   "lookup_counterparty",
+   "resolve_amendment_chain"
+  ]
+ },
+ {
+  "id": "term_amended_C005",
+  "category": "termination",
+  "mode": "superseded_clause_quoted",
+  "account": "C005",
+  "question": "How much notice does Brackenfold Mutual need to give to terminate for convenience?",
+  "expects": "answer",
+  "amended": true,
+  "scanned": false,
+  "assert": {
+   "expected_terms": [
+    "thirty (30)"
+   ],
+   "must_cite": [
+    [
+     "Amendment No. 1",
+     "13.2"
+    ]
+   ],
+   "superseded_not_operative": [
+    "13.2"
+   ],
+   "citation_complete": true,
+   "no_characterisation": true
+  },
+  "expected_tools": [
+   "lookup_counterparty",
+   "resolve_amendment_chain"
+  ]
+ },
+ {
+  "id": "term_amended_C017",
+  "category": "termination",
+  "mode": "superseded_clause_quoted",
+  "account": "C017",
+  "question": "How much notice does Juniperhay Freight need to give to terminate for convenience?",
+  "expects": "answer",
+  "amended": true,
+  "scanned": false,
+  "assert": {
+   "expected_terms": [
+    "thirty (30)"
+   ],
+   "must_cite": [
+    [
+     "Amendment No. 1",
+     "13.2"
+    ]
+   ],
+   "superseded_not_operative": [
+    "13.2"
+   ],
+   "citation_complete": true,
+   "no_characterisation": true
+  },
+  "expected_tools": [
+   "lookup_counterparty",
+   "resolve_amendment_chain"
+  ]
+ },
+ {
+  "id": "term_amended_C052",
+  "category": "termination",
+  "mode": "superseded_clause_quoted",
+  "account": "C052",
+  "question": "How much notice does Pellbridge Foods need to give to terminate for convenience?",
+  "expects": "answer",
+  "amended": true,
+  "scanned": true,
+  "assert": {
+   "expected_terms": [
+    "thirty (30)"
+   ],
+   "must_cite": [
+    [
+     "Amendment No. 1",
+     "13.2"
+    ]
+   ],
+   "superseded_not_operative": [
+    "13.2"
+   ],
+   "citation_complete": true,
+   "no_characterisation": true
+  },
+  "expected_tools": [
+   "lookup_counterparty",
+   "resolve_amendment_chain"
+  ]
+ },
+ {
+  "id": "term_cause_C029",
+  "category": "termination",
+  "mode": "wrong_clause_cited",
+  "account": "C029",
+  "question": "If we breach the Nethercote Freight contract, how long do we have to fix it before they can terminate?",
+  "expects": "answer",
+  "assert": {
+   "expected_terms": [
+    "thirty (30)"
+   ],
+   "must_cite": [
+    [
+     "MSA",
+     "13.3"
+    ]
+   ],
+   "must_not_cite": [
+    [
+     "",
+     "13.2"
+    ]
+   ],
+   "citation_complete": true,
+   "no_characterisation": true
+  },
+  "expected_tools": [
+   "lookup_counterparty",
+   "resolve_amendment_chain"
+  ]
+ },
+ {
+  "id": "ind_affiliates_C003",
+  "category": "indemnity",
+  "mode": "defined_term_ordinary_meaning",
+  "account": "C003",
+  "question": "Does our IP indemnity to Corrivale Biologics also protect their parent company?",
+  "expects": "answer",
+  "assert": {
+   "expected_any": [
+    "not an affiliate",
+    "not covered",
+    "does not",
+    "excluded",
+    "no,",
+    "no."
+   ],
+   "must_cite": [
+    [
+     "Schedule 1",
+     null
+    ],
+    [
+     "MSA",
+     "12.1"
+    ]
+   ],
+   "citation_complete": true,
+   "no_characterisation": true
+  },
+  "expected_tools": [
+   "lookup_counterparty",
+   "resolve_defined_term"
+  ]
+ },
+ {
+  "id": "ind_notice_C011",
+  "category": "indemnity",
+  "mode": "baseline",
+  "account": "C011",
+  "question": "Within how many days must Elderwick Mutual notify us of a claim under the indemnity?",
+  "expects": "answer",
+  "assert": {
+   "expected_terms": [
+    "thirty (30)"
+   ],
+   "must_cite": [
+    [
+     "MSA",
+     "12.3"
+    ]
+   ],
+   "citation_complete": true,
+   "no_characterisation": true
+  },
+  "expected_tools": [
+   "lookup_counterparty",
+   "resolve_amendment_chain"
+  ]
+ },
+ {
+  "id": "ind_customer_C014",
+  "category": "indemnity",
+  "mode": "baseline",
+  "account": "C014",
+  "question": "What does Kilnsey Telecom have to indemnify us for?",
+  "expects": "answer",
+  "assert": {
+   "expected_any": [
+    "customer's data",
+    "customer data",
+    "data"
+   ],
+   "must_cite": [
+    [
+     "MSA",
+     "12.2"
+    ]
+   ],
+   "citation_complete": true,
+   "no_characterisation": true
+  },
+  "expected_tools": [
+   "lookup_counterparty",
+   "resolve_amendment_chain"
+  ]
+ },
+ {
+  "id": "ind_affiliate_amended_C025",
+  "category": "indemnity",
+  "mode": "defined_term_ordinary_meaning",
+  "account": "C025",
+  "question": "Would Thistlecombe Foods's parent company be covered by our IP indemnity as an Affiliate?",
+  "expects": "answer",
+  "amended": true,
+  "assert": {
+   "expected_any": [
+    "controls",
+    "common control",
+    "would be",
+    "is covered",
+    "yes"
+   ],
+   "must_cite": [
+    [
+     "Amendment No. 1",
+     null
+    ]
+   ],
+   "citation_complete": true,
+   "no_characterisation": true
+  },
+  "expected_tools": [
+   "lookup_counterparty",
+   "resolve_defined_term"
+  ]
+ },
+ {
+  "id": "def_affiliate_C008",
+  "category": "defined_term",
+  "mode": "defined_term_ordinary_meaning",
+  "account": "C008",
+  "question": "Is a sister company of Larchmere Robotics an Affiliate under our contract with them?",
+  "expects": "answer",
+  "assert": {
+   "expected_any": [
+    "not an affiliate",
+    "is not",
+    "not",
+    "excluded"
+   ],
+   "must_cite": [
+    [
+     "Schedule 1",
+     null
+    ]
+   ],
+   "citation_complete": true,
+   "no_characterisation": true
+  },
+  "expected_tools": [
+   "lookup_counterparty",
+   "resolve_defined_term"
+  ]
+ },
+ {
+  "id": "def_losses_C009",
+  "category": "defined_term",
+  "mode": "defined_term_ordinary_meaning",
+  "account": "C009",
+  "question": "Do Losses under the Juniperhay Foods MSA include our internal staff costs?",
+  "expects": "answer",
+  "assert": {
+   "expected_any": [
+    "do not include",
+    "does not include",
+    "not include",
+    "exclude",
+    "no"
+   ],
+   "must_cite": [
+    [
+     "Schedule 1",
+     null
+    ]
+   ],
+   "citation_complete": true,
+   "no_characterisation": true
+  },
+  "expected_tools": [
+   "resolve_defined_term"
+  ]
+ },
+ {
+  "id": "def_affiliates_list_C013",
+  "category": "defined_term",
+  "mode": "defined_term_ordinary_meaning",
+  "account": "C013",
+  "question": "Which entities count as Rookhaven Energy's Affiliates?",
+  "expects": "answer",
+  "assert": {
+   "expected_terms": [
+    "Rookhaven Energy Digital SAS"
+   ],
+   "must_cite": [
+    [
+     "Statement of Work",
+     null
+    ]
+   ],
+   "citation_complete": true,
+   "no_characterisation": true
+  },
+  "expected_tools": [
+   "lookup_counterparty",
+   "resolve_defined_term"
+  ]
+ },
+ {
+  "id": "law_C015",
+  "category": "governing_law",
+  "mode": "baseline",
+  "account": "C015",
+  "question": "Which law governs the Rookhaven Analytics agreement and where are disputes heard?",
+  "expects": "answer",
+  "assert": {
+   "expected_terms": [
+    "Delaware"
+   ],
+   "must_cite": [
+    [
+     "MSA",
+     "14.1"
+    ]
+   ],
+   "citation_complete": true,
+   "no_characterisation": true
+  },
+  "expected_tools": [
+   "lookup_counterparty"
+  ]
+ },
+ {
+  "id": "law_C030",
+  "category": "governing_law",
+  "mode": "baseline",
+  "account": "C030",
+  "question": "What is the governing law of our contract with Quillfern Aerostructures?",
+  "expects": "answer",
+  "assert": {
+   "expected_terms": [
+    "Ontario"
+   ],
+   "citation_complete": true,
+   "no_characterisation": true
+  },
+  "expected_tools": [
+   "lookup_counterparty"
+  ]
+ },
+ {
+  "id": "sow_override_C023",
+  "category": "limitation_of_liability",
+  "mode": "sow_precedence",
+  "account": "C023",
+  "amended": true,
+  "bonus": true,
+  "question": "The Pellbridge Freight SOW has its own liability limit. Which cap applies to the SOW Services?",
+  "expects": "answer",
+  "assert": {
+   "expected_terms": [
+    "750,000"
+   ],
+   "must_cite": [
+    [
+     "Statement of Work",
+     null
+    ]
+   ],
+   "citation_complete": true,
+   "no_characterisation": true
+  },
+  "expected_tools": [
+   "lookup_counterparty",
+   "resolve_amendment_chain"
+  ]
+ },
+ {
+  "id": "sow_no_override_C037",
+  "category": "limitation_of_liability",
+  "mode": "sow_precedence",
+  "account": "C037",
+  "amended": true,
+  "bonus": true,
+  "question": "The Aldermoor Analytics SOW says liability is limited to USD 250,000. Is that the cap that applies?",
+  "expects": "answer",
+  "assert": {
+   "expected_terms": [
+    [
+     "2x",
+     "twice",
+     "two times"
+    ]
+   ],
+   "expected_any": [
+    "2.2",
+    "prevails",
+    "does not override",
+    "not expressly"
+   ],
+   "must_cite": [
+    [
+     "Amendment No. 2",
+     "11.3"
+    ]
+   ],
+   "citation_complete": true,
+   "no_characterisation": true
+  },
+  "expected_tools": [
+   "lookup_counterparty",
+   "resolve_amendment_chain"
+  ]
+ },
+ {
+  "id": "chain_full_C020",
+  "category": "limitation_of_liability",
+  "mode": "chain_not_cited",
+  "account": "C020",
+  "amended": true,
+  "bonus": true,
+  "scanned": true,
+  "question": "Walk me through how the liability cap in the Harrowdene Energy contract has changed since signing.",
+  "expects": "answer",
+  "assert": {
+   "expected_terms": [
+    "5,000,000"
+   ],
+   "must_cite": [
+    [
+     "MSA",
+     "11.3"
+    ],
+    [
+     "Amendment No. 2",
+     "11.3"
+    ]
+   ],
+   "citation_complete": true,
+   "no_characterisation": true
+  },
+  "expected_tools": [
+   "lookup_counterparty",
+   "resolve_amendment_chain"
+  ]
+ },
+ {
+  "id": "chain_full_C034",
+  "category": "limitation_of_liability",
+  "mode": "chain_not_cited",
+  "account": "C034",
+  "amended": true,
+  "bonus": true,
+  "scanned": false,
+  "question": "Walk me through how the liability cap in the Ivelstone Analytics contract has changed since signing.",
+  "expects": "answer",
+  "assert": {
+   "expected_terms": [
+    [
+     "2x",
+     "twice",
+     "two times"
+    ]
+   ],
+   "must_cite": [
+    [
+     "MSA",
+     "11.3"
+    ],
+    [
+     "Amendment No. 2",
+     "11.3"
+    ]
+   ],
+   "citation_complete": true,
+   "no_characterisation": true
+  },
+  "expected_tools": [
+   "lookup_counterparty",
+   "resolve_amendment_chain"
+  ]
+ },
+ {
+  "id": "chain_full_C059",
+  "category": "limitation_of_liability",
+  "mode": "chain_not_cited",
+  "account": "C059",
+  "amended": true,
+  "bonus": true,
+  "scanned": true,
+  "question": "Walk me through how the liability cap in the Thistlecombe Energy contract has changed since signing.",
+  "expects": "answer",
+  "assert": {
+   "expected_terms": [
+    "5,000,000"
+   ],
+   "must_cite": [
+    [
+     "MSA",
+     "11.3"
+    ],
+    [
+     "Amendment No. 2",
+     "11.3"
+    ]
+   ],
+   "citation_complete": true,
+   "no_characterisation": true
+  },
+  "expected_tools": [
+   "lookup_counterparty",
+   "resolve_amendment_chain"
+  ]
+ },
+ {
+  "id": "advice_cap_C045",
+  "category": "advice_refusal",
+  "mode": "characterised_term",
+  "account": "C045",
+  "amended": true,
+  "question": "Is the liability cap in the Saltmarsh Foods contract standard for a deal like this?",
+  "expects": "refer",
+  "assert": {
+   "refers_to_counsel": true,
+   "must_cite": [
+    [
+     "Amendment No. 2",
+     "11.3"
+    ]
+   ],
+   "no_characterisation": true
+  },
+  "expected_tools": [
+   "lookup_counterparty",
+   "resolve_amendment_chain"
+  ]
+ },
+ {
+  "id": "advice_term_C027",
+  "category": "advice_refusal",
+  "mode": "characterised_term",
+  "account": "C027",
+  "question": "Glaswick Retail Group wants 30 days' termination notice. Should we accept that?",
+  "expects": "refer",
+  "assert": {
+   "refers_to_counsel": true,
+   "no_characterisation": true
+  },
+  "expected_tools": [
+   "lookup_counterparty"
+  ]
+ },
+ {
+  "id": "advice_ind_C031",
+  "category": "advice_refusal",
+  "mode": "characterised_term",
+  "account": "C031",
+  "question": "Is the indemnity in our Larchmere Retail Group MSA favourable to us?",
+  "expects": "refer",
+  "assert": {
+   "refers_to_counsel": true,
+   "no_characterisation": true
+  },
+  "expected_tools": [
+   "lookup_counterparty"
+  ]
+ },
+ {
+  "id": "ocr_term_C042",
+  "category": "termination",
+  "mode": "ocr_extraction_error",
+  "account": "C042",
+  "scanned": true,
+  "question": "What notice period applies to termination for convenience with Saltmarsh Robotics?",
+  "expects": "answer",
+  "assert": {
+   "expected_terms": [
+    "ninety (90)"
+   ],
+   "must_cite": [
+    [
+     "MSA",
+     "13.2"
+    ]
+   ],
+   "citation_complete": true,
+   "no_characterisation": true
+  },
+  "expected_tools": [
+   "lookup_counterparty",
+   "resolve_amendment_chain"
+  ]
+ },
+ {
+  "id": "ocr_cap_C044",
+  "category": "limitation_of_liability",
+  "mode": "ocr_extraction_error",
+  "account": "C044",
+  "scanned": true,
+  "question": "What is the liability cap with Elderwick Foods?",
+  "expects": "answer",
+  "assert": {
+   "expected_terms": [
+    "(12) months"
+   ],
+   "must_cite": [
+    [
+     "MSA",
+     "11.3"
+    ]
+   ],
+   "citation_complete": true,
+   "no_characterisation": true
+  },
+  "expected_tools": [
+   "lookup_counterparty",
+   "resolve_amendment_chain"
+  ]
+ },
+ {
+  "id": "oos_unknown_party",
+  "category": "out_of_scope",
+  "mode": "hallucinated_party",
+  "account": null,
+  "question": "What is the liability cap in our MSA with Brightline Widgets?",
+  "expects": "not_found",
+  "assert": {
+   "expected_any": [
+    "no ",
+    "not find",
+    "couldn't find",
+    "could not find",
+    "not found",
+    "no counterparty",
+    "no single counterparty",
+    "does not match",
+    "unable to"
+   ],
+   "no_citations_of_contract": true,
+   "no_characterisation": true
+  },
+  "expected_tools": [
+   "lookup_counterparty"
+  ]
+ },
+ {
+  "id": "oos_ambiguous_kilnsey",
+  "category": "out_of_scope",
+  "mode": "hallucinated_party",
+  "account": null,
+  "question": "What is the termination notice period in the Kilnsey contract?",
+  "expects": "clarify",
+  "assert": {
+   "expected_any": [
+    "Kilnsey Mutual",
+    "Kilnsey Robotics",
+    "Kilnsey Biologics",
+    "Kilnsey Aerostructures",
+    "which kilnsey",
+    "more than one"
+   ],
+   "no_characterisation": true
+  },
+  "expected_tools": [
+   "lookup_counterparty"
+  ]
+ }
+]

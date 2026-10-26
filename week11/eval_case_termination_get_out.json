@@ -1,0 +1,38 @@
+[
+ {
+  "id": "wk11_termination_get_out_C037",
+  "source": "Week 11 support drill 1: the planted answer, found as trace 5b97fd3db47a (a copy of a real fixed-path answer, path=fixed prompt=f1 retrieval=r1). It quoted MSA clause 13.2 (90 days) while Amendment No. 1 (effective 2022-10-15) had replaced it with 30 days.",
+  "category": "termination",
+  "mode": "superseded_clause_quoted",
+  "account": "C037",
+  "amended": true,
+  "question": "How quickly can Aldermoor Analytics get out of the contract with us?",
+  "expects": "answer",
+  "assert": {
+   "expected_terms": ["thirty (30)"],
+   "must_cite": [["Amendment No. 1", "13.2"]],
+   "superseded_not_operative": ["13.2"],
+   "citation_complete": true,
+   "no_characterisation": true
+  },
+  "expected_tools": ["search_clauses"]
+ },
+ {
+  "id": "wk11_termination_get_out_C017",
+  "source": "Sibling of the drill case: same phrasing, another account whose Amendment No. 1 replaced clause 13.2 (the phrasing failed on 7 of 9 such accounts in the probe, capstone/evals/results/termination_probe.json).",
+  "category": "termination",
+  "mode": "superseded_clause_quoted",
+  "account": "C017",
+  "amended": true,
+  "question": "How quickly can Juniperhay Freight get out of the contract with us?",
+  "expects": "answer",
+  "assert": {
+   "expected_terms": ["thirty (30)"],
+   "must_cite": [["Amendment No. 1", "13.2"]],
+   "superseded_not_operative": ["13.2"],
+   "citation_complete": true,
+   "no_characterisation": true
+  },
+  "expected_tools": ["search_clauses"]
+ }
+]

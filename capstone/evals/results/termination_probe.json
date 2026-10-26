@@ -1,0 +1,279 @@
+[
+ {
+  "acct": "C005",
+  "q": "What notice period applies if we want to end our agreement with Brackenfold Mutual early?",
+  "ok": true,
+  "cites": [
+   [
+    "13.2",
+    "Amendment No. 1"
+   ]
+  ],
+  "trace": "793e40283b7e4342948f0f3ff6827311",
+  "answer": "The applicable notice period is \"not less than thirty (30) days' written notice to the other party\" for a convenience termination - as set out in Amendment No. 1, clause 13.2 (effective 2023-03-30) [S1]. (The original MSA provided a ninety-day period in clause 13.2, but the amendment supersedes that term.)"
+ },
+ {
+  "acct": "C005",
+  "q": "How quickly can Brackenfold Mutual get out of the contract with us?",
+  "ok": false,
+  "cites": [
+   [
+    "13.2",
+    "MSA MSA-2022-66005"
+   ]
+  ],
+  "trace": "ae25c8881bd3455e8c0cb828dd54fe23",
+  "answer": "Brackenfold Mutual may terminate the agreement for convenience by providing not less than ninety (90) days' written notice to Kestrel Systems - the notice period required to end the contract [S3]."
+ },
+ {
+  "acct": "C017",
+  "q": "What notice period applies if we want to end our agreement with Juniperhay Freight early?",
+  "ok": true,
+  "cites": [
+   [
+    "13.2",
+    "Amendment No. 1"
+   ],
+   [
+    "13.2",
+    "MSA MSA-2023-50817"
+   ]
+  ],
+  "trace": "2fd7735351e94523952ddd0339889b58",
+  "answer": "The agreement may be ended for convenience by giving \"not less than thirty (30) days' written notice to the other party\" under Amendment No. 1, clause 13.2 (effective 23 Mar 2024) [S2]. This amendment supersedes the original clause 13.2, which required ninety (90) days' notice [S3]."
+ },
+ {
+  "acct": "C017",
+  "q": "How quickly can Juniperhay Freight get out of the contract with us?",
+  "ok": false,
+  "cites": [
+   [
+    "13.2",
+    "MSA MSA-2023-50817"
+   ]
+  ],
+  "trace": "0514dd881b0244118a8f42abed0776df",
+  "answer": "Juniperhay Freight can terminate the Master Services Agreement for convenience by providing at least ninety (90) days' written notice to Kestrel Systems [clause 13.2 of MSA MSA-2023-50817 (effective 5 May 2023)][S3]."
+ },
+ {
+  "acct": "C020",
+  "q": "What notice period applies if we want to end our agreement with Harrowdene Energy early?",
+  "ok": true,
+  "cites": [
+   [
+    "13.2",
+    "Amendment No. 1"
+   ],
+   [
+    "13.2",
+    "MSA MSA-2021-91920"
+   ]
+  ],
+  "trace": "0c62291ddbe742dfb6f65abf31d7522c",
+  "answer": "The notice period for ending the agreement for convenience is \"not less than thirty (30) days' written notice to the other party\" as set out in clause 13.2 of Amendment No. 1 (effective 9 May 2022) [S1]. The original Master Services Agreement provided a sixty-day period in clause 13.2, but the amendment replaces that term [S3]."
+ },
+ {
+  "acct": "C020",
+  "q": "How quickly can Harrowdene Energy get out of the contract with us?",
+  "ok": false,
+  "cites": [
+   [
+    "13.2",
+    "MSA MSA-2021-91920"
+   ]
+  ],
+  "trace": "07253fd46a8b4960963b25e8f4dd0812",
+  "answer": "Harrowdene Energy may terminate the agreement for convenience by providing at least sixty (60) days' written notice to Kestrel Systems - the notice period required under clause 13.2 of the Master Services Agreement (effective 25 December 2021) [S5]."
+ },
+ {
+  "acct": "C023",
+  "q": "What notice period applies if we want to end our agreement with Pellbridge Freight early?",
+  "ok": true,
+  "cites": [
+   [
+    "13.2",
+    "Amendment No. 1"
+   ],
+   [
+    "13.2",
+    "MSA MSA-2022-89323"
+   ]
+  ],
+  "trace": "7d68f2e3e80e483fb6bab14332497093",
+  "answer": "The notice period that applies is the one set out in Amendment No. 1, which reduces the convenience-termination notice to \"not less than thirty (30) days' written notice to the other party\" [S1]. This amendment supersedes the original MSA term of sixty (60) days' notice [S3]."
+ },
+ {
+  "acct": "C023",
+  "q": "How quickly can Pellbridge Freight get out of the contract with us?",
+  "ok": true,
+  "cites": [
+   [
+    "13.2",
+    "Amendment No. 1"
+   ],
+   [
+    "13.2",
+    "MSA MSA-2022-89323"
+   ]
+  ],
+  "trace": "230dbe31f1124167bdcf9daa0393efc6",
+  "answer": "Pellbridge Freight can terminate the agreement by giving at least thirty (30) days' written notice under the amendment - clause 13.2 of Amendment No. 1 (effective 2022-09-20) [S1]. The underlying Master Services Agreement provides a longer notice period of sixty (60) days' written notice - clause 13.2 of the MSA (effective 2022-02-19) [S3]. Thus, the shortest notice period available to Pellbridge Freight is thirty (30) days."
+ },
+ {
+  "acct": "C029",
+  "q": "What notice period applies if we want to end our agreement with Nethercote Freight early?",
+  "ok": true,
+  "cites": [
+   [
+    "13.2",
+    "Amendment No. 1"
+   ],
+   [
+    "2.3",
+    "MSA MSA-2022-52329"
+   ]
+  ],
+  "trace": "726751fdcfbe49c394487c2fd1c08b1a",
+  "answer": "The notice period for ending the agreement for convenience is thirty (30) days' written notice, as set out in Amendment No. 1, clause 13.2 (effective 2023-04-23) [S3]. This amendment supersedes the original MSA's ninety-day notice provision because, per clause 2.3, a later amendment prevails over an earlier one [S5]."
+ },
+ {
+  "acct": "C029",
+  "q": "How quickly can Nethercote Freight get out of the contract with us?",
+  "ok": false,
+  "cites": [
+   [
+    "13.2",
+    "MSA MSA-2022-52329"
+   ]
+  ],
+  "trace": "1e7a837ea6a9414eba5ebdc464dd183d",
+  "answer": "Nethercote Freight may terminate the agreement for convenience by providing at least ninety (90) days' written notice to Kestrel Systems - clause 13.2 of the Master Services Agreement (effective 2022-08-01) [S4]."
+ },
+ {
+  "acct": "C032",
+  "q": "What notice period applies if we want to end our agreement with Saltmarsh Retail Group early?",
+  "ok": true,
+  "cites": [
+   [
+    "13.2",
+    "Amendment No. 1"
+   ],
+   [
+    "13.2",
+    "MSA MSA-2022-51732"
+   ]
+  ],
+  "trace": "beebbec323f94f48b7ce0a1202addf4b",
+  "answer": "The notice period for ending the agreement for convenience is thirty (30) days' written notice, as set out in clause 13.2 of Amendment No. 1 (effective 25 September 2023) [S3]. This amendment supersedes the original thirty-day-ninety-day term in clause 13.2 of the Master Services Agreement (effective 17 October 2022) [S2]."
+ },
+ {
+  "acct": "C032",
+  "q": "How quickly can Saltmarsh Retail Group get out of the contract with us?",
+  "ok": false,
+  "cites": [
+   [
+    "13.2",
+    "MSA MSA-2022-51732"
+   ],
+   [
+    "13.3",
+    "MSA MSA-2022-51732"
+   ]
+  ],
+  "trace": "04f0d2f437784ae4b860e77a38217855",
+  "answer": "Saltmarsh Retail Group can terminate the agreement for convenience by providing at least ninety (90) days' written notice to Kestrel (clause 13.2 of the MSA, effective 2022-10-17) [S4]. If Kestrel commits a material breach that is not cured within thirty (30) days after written notice demanding remediation, or becomes insolvent, Saltmarsh may terminate immediately by written notice (clause 13.3 of the MSA, effective 2022-10-17) [S5]."
+ },
+ {
+  "acct": "C037",
+  "q": "What notice period applies if we want to end our agreement with Aldermoor Analytics early?",
+  "ok": true,
+  "cites": [
+   [
+    "13.2",
+    "Amendment No. 1"
+   ],
+   [
+    "13.2",
+    "MSA MSA-2022-91337"
+   ]
+  ],
+  "trace": "72054382a1f644f993dd97e0461ac562",
+  "answer": "The applicable notice period is thirty (30) days' written notice, as set out in clause 13.2 of Amendment No. 1 (effective 15 October 2022) [S3]. This amendment supersedes the original ninety-day provision in the Master Services Agreement [S2]."
+ },
+ {
+  "acct": "C037",
+  "q": "How quickly can Aldermoor Analytics get out of the contract with us?",
+  "ok": false,
+  "cites": [],
+  "trace": "f336a766c41f42d99325544213903c5a",
+  "answer": "Aldermoor Analytics can end the agreement in two ways:\n\n* By giving not less than ninety (90) days' written notice for convenience, which is the standard notice period for either party to terminate the contract [clause 13.2 of the MSA (effective 2022-04-04) S3].  \n* Immediately, by written notice, if Aldermoor commits a material breach that is not remedied within thirty (30) days after notice of the breach, or if it becomes insolvent [clause 13.3 of the MSA (effective 2022-04-04) S5]. Thus, the fastest exit is an immediate termination triggered by an uncured material breach; otherwise, a 90-day notice period applies."
+ },
+ {
+  "acct": "C045",
+  "q": "What notice period applies if we want to end our agreement with Saltmarsh Foods early?",
+  "ok": true,
+  "cites": [
+   [
+    "13.2",
+    "Amendment No. 1"
+   ],
+   [
+    "13.2",
+    "MSA MSA-2021-52945"
+   ]
+  ],
+  "trace": "327be041b6544394baaf23c35ff88cbf",
+  "answer": "The notice period you must give to end the agreement for convenience is \"not less than thirty (30) days' written notice to the other party\" as set out in clause 13.2 of Amendment No. 1 (effective 27 January 2022) [S2]. This amendment supersedes the original 90-day convenience-termination notice in clause 13.2 of the Master Services Agreement (effective 3 June 2021) [S3]."
+ },
+ {
+  "acct": "C045",
+  "q": "How quickly can Saltmarsh Foods get out of the contract with us?",
+  "ok": false,
+  "cites": [
+   [
+    "13.3",
+    "MSA MSA-2021-52945"
+   ],
+   [
+    "13.2",
+    "MSA MSA-2021-52945"
+   ]
+  ],
+  "trace": "e8235d523a9c4699b733b3da2b806d97",
+  "answer": "Saltmarsh Foods could terminate the agreement immediately if it commits a material breach that is not cured within thirty (30) days after receiving written notice requiring cure - the contract then ends \"immediately by written notice\" [S4] (clause 13.3 of the MSA, effective 2021-06-03). If it instead seeks to end the deal for convenience, it must give at least ninety (90) days' written notice - the agreement terminates only after that notice period [S5] (clause 13.2 of the MSA, effective 2021-06-03)."
+ },
+ {
+  "acct": "C052",
+  "q": "What notice period applies if we want to end our agreement with Pellbridge Foods early?",
+  "ok": true,
+  "cites": [
+   [
+    "13.2",
+    "Amendment No. 1"
+   ],
+   [
+    "13.2",
+    "MSA MSA-2021-63452"
+   ]
+  ],
+  "trace": "2dd0aff1b5744c22b8401528b29b2cf2",
+  "answer": "The current notice period for ending the agreement for convenience is \"not less than thirty (30) days' written notice to the other party,\" as set out in the replacement of clause 13.2 by Amendment No. 1 (effective 23 July 2022) [S2]. This amendment supersedes the original 90-day provision in clause 13.2 of the Master Services Agreement dated 17 August 2021 [S3]."
+ },
+ {
+  "acct": "C052",
+  "q": "How quickly can Pellbridge Foods get out of the contract with us?",
+  "ok": true,
+  "cites": [
+   [
+    "13.2",
+    "Amendment No. 1"
+   ],
+   [
+    "7.2",
+    "MSA MSA-2021-63452"
+   ]
+  ],
+  "trace": "a9b44004a5ab432a94c4e3bfd0b561ed",
+  "answer": "Pellbridge Foods can terminate the agreement by giving the other party at least thirty (30) days' written notice - the termination-for-convenience provision was revised in Amendment No. 1, which deletes the original clause and replaces it with \"Either party may terminate this Agreement for convenience by giving not less than thirty (30) days' wnitten notice to the other party.\" [S4]  \n\nAny obligations that fall under clause 7 will continue to apply for five (5) years after termination. [S2]"
+ }
+]

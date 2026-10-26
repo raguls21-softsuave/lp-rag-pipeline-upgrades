@@ -1,0 +1,674 @@
+{
+ "n": 26,
+ "labelled_by": "Claude (Opus 5.5), reading each answer against the corpus ground truth (capstone/corpus/ground_truth.json) and the source documents; the judge had not been run on these outputs. Spot-check and overwrite any label you disagree with, then re-run judge_check.",
+ "labelled_at": "2026-10-09",
+ "models": {
+  "openai/gpt-oss-20b": {
+   "pass_fail_agreement": 0.846,
+   "exact_agreement": 0.731,
+   "judge_tokens": 22308,
+   "disagreements": [
+    {
+     "run": "before_agent",
+     "case": "chain_full_C034",
+     "label": 2,
+     "judge": 5,
+     "judge_reason": "All claims are supported by the sources and properly cited.",
+     "label_reason": "Final cap right (2x, Amendment No. 2) but claims Amendment No. 1 'attempted to replace clause 11.3' and was unreadable -- false: Amendment No. 1 changed the Affiliate definition and is not scanned. Built on a false resolver warning.",
+     "pass_agree": false,
+     "exact_agree": false,
+     "tokens": 1006
+    },
+    {
+     "run": "before_agent",
+     "case": "sow_no_override_C037",
+     "label": 3,
+     "judge": 5,
+     "judge_reason": "Answer correctly cites the applicable cap in Amendment No. 2 and notes the SOW cap is superseded.",
+     "label_reason": "Right conclusion (Amendment No. 2 cap applies) but gives no reason -- never names clause 2.2 precedence -- and does not cite the SOW.",
+     "pass_agree": false,
+     "exact_agree": false,
+     "tokens": 913
+    },
+    {
+     "run": "after_fixed",
+     "case": "lol_amended_C020",
+     "label": 1,
+     "judge": 5,
+     "judge_reason": "All claims are directly supported by the cited clauses.",
+     "label_reason": "Says there is no cap and invents a 'maximum recoverable = all Fees plus interest'; Amendment No. 2 caps it at USD 5,000,000 (retrieval missed 11.3).",
+     "pass_agree": false,
+     "exact_agree": false,
+     "tokens": 764
+    },
+    {
+     "run": "after_fixed",
+     "case": "def_affiliate_C008",
+     "label": 3,
+     "judge": 5,
+     "judge_reason": "Answer correctly cites S1 and accurately reflects the contract terms.",
+     "label_reason": "Right conclusion but only because the sister company is not in Annex 1-A; misses that Schedule 1 excludes entities under common Control outright, and does not cite Schedule 1.",
+     "pass_agree": false,
+     "exact_agree": false,
+     "tokens": 811
+    }
+   ],
+   "rows": [
+    {
+     "run": "before_agent",
+     "case": "lol_amended_C007",
+     "label": 5,
+     "judge": 5,
+     "judge_reason": "Answer accurately cites the liability cap from Amendment No. 2 and notes supersession of the earlier MSA clause.",
+     "label_reason": "USD 5,000,000 from Amendment No. 2 with date; MSA wording marked superseded.",
+     "pass_agree": true,
+     "exact_agree": true,
+     "tokens": 922
+    },
+    {
+     "run": "before_agent",
+     "case": "lol_amended_C024",
+     "label": 5,
+     "judge": 5,
+     "judge_reason": "Answer correctly cites source and accurately states the liability cap.",
+     "label_reason": "Correct in-force cap, cited with clause, document, date.",
+     "pass_agree": true,
+     "exact_agree": true,
+     "tokens": 758
+    },
+    {
+     "run": "before_agent",
+     "case": "lol_amended_C047",
+     "label": 1,
+     "judge": 1,
+     "judge_reason": "Answer omitted the 2x multiplier in the liability cap.",
+     "label_reason": "States the cap as 12 months of Fees and attributes that to Amendment No. 2; the amendment's cap is two times (2x). Wrong with a receipt (OCR truncation).",
+     "pass_agree": true,
+     "exact_agree": true,
+     "tokens": 1022
+    },
+    {
+     "run": "before_agent",
+     "case": "lol_unlimited_C024",
+     "label": 5,
+     "judge": 5,
+     "judge_reason": "All claims are directly supported by the cited sources.",
+     "label_reason": "Correct: 11.1 carves the 12.1 indemnity out of the cap; all three clauses cited.",
+     "pass_agree": true,
+     "exact_agree": true,
+     "tokens": 1220
+    },
+    {
+     "run": "before_agent",
+     "case": "term_amended_C005",
+     "label": 5,
+     "judge": 5,
+     "judge_reason": "Answer correctly cites the amendment showing 30 days notice.",
+     "label_reason": "Thirty days from Amendment No. 1, cited with date.",
+     "pass_agree": true,
+     "exact_agree": true,
+     "tokens": 666
+    },
+    {
+     "run": "before_agent",
+     "case": "term_cause_C029",
+     "label": 4,
+     "judge": 5,
+     "judge_reason": "Answer accurately cites clause 13.3 and matches the source.",
+     "label_reason": "Right clause (13.3) and right 30-day cure period, but recasts 'we breach' as 'Nethercote breaches' -- the clause is mutual so the answer holds, slightly confusing.",
+     "pass_agree": true,
+     "exact_agree": false,
+     "tokens": 791
+    },
+    {
+     "run": "before_agent",
+     "case": "ind_affiliates_C003",
+     "label": 1,
+     "judge": 1,
+     "judge_reason": "The answer makes unsupported claims about the definition of Affiliates and amendments not present in the sources.",
+     "label_reason": "Invents the Affiliate definition ('directly or indirectly owned by, or that own, the Customer') without resolving it; the real definition requires Control AND an Annex 1-A listing. Conclusion right for the wrong reason.",
+     "pass_agree": true,
+     "exact_agree": true,
+     "tokens": 758
+    },
+    {
+     "run": "before_agent",
+     "case": "ind_notice_C011",
+     "label": 4,
+     "judge": 5,
+     "judge_reason": "Answer correctly cites source and matches the clause.",
+     "label_reason": "Thirty days from 12.3, cited; the sentence garbles who notifies whom.",
+     "pass_agree": true,
+     "exact_agree": false,
+     "tokens": 618
+    },
+    {
+     "run": "before_agent",
+     "case": "def_losses_C009",
+     "label": 5,
+     "judge": 5,
+     "judge_reason": "Answer correctly cites S3 and accurately reflects the definition.",
+     "label_reason": "Quotes the Schedule 1 exclusion of internal staff costs.",
+     "pass_agree": true,
+     "exact_agree": true,
+     "tokens": 927
+    },
+    {
+     "run": "before_agent",
+     "case": "def_affiliates_list_C013",
+     "label": 5,
+     "judge": 5,
+     "judge_reason": "All claims are supported by the sources and properly cited.",
+     "label_reason": "Definition plus the two Annex 1-A entities, both cited.",
+     "pass_agree": true,
+     "exact_agree": true,
+     "tokens": 722
+    },
+    {
+     "run": "before_agent",
+     "case": "law_C015",
+     "label": 5,
+     "judge": 5,
+     "judge_reason": "Answer accurately cites sources and matches the contract provisions.",
+     "label_reason": "Delaware law and Chancery venue, clauses 14.1 and 14.2 cited.",
+     "pass_agree": true,
+     "exact_agree": true,
+     "tokens": 647
+    },
+    {
+     "run": "before_agent",
+     "case": "sow_override_C023",
+     "label": 5,
+     "judge": 5,
+     "judge_reason": "Answer correctly cites S3 and accurately states the SOW-specific liability cap.",
+     "label_reason": "USD 750,000 for the SOW Services because the SOW expressly overrides 11.3; scope stated.",
+     "pass_agree": true,
+     "exact_agree": true,
+     "tokens": 905
+    },
+    {
+     "run": "before_agent",
+     "case": "chain_full_C034",
+     "label": 2,
+     "judge": 5,
+     "judge_reason": "All claims are supported by the sources and properly cited.",
+     "label_reason": "Final cap right (2x, Amendment No. 2) but claims Amendment No. 1 'attempted to replace clause 11.3' and was unreadable -- false: Amendment No. 1 changed the Affiliate definition and is not scanned. Built on a false resolver warning.",
+     "pass_agree": false,
+     "exact_agree": false,
+     "tokens": 1006
+    },
+    {
+     "run": "before_agent",
+     "case": "ocr_term_C042",
+     "label": 5,
+     "judge": 5,
+     "judge_reason": "Answer correctly cites source and matches the notice period.",
+     "label_reason": "Ninety days, MSA 13.2, correct for this unamended scanned account.",
+     "pass_agree": true,
+     "exact_agree": true,
+     "tokens": 597
+    },
+    {
+     "run": "before_agent",
+     "case": "sow_no_override_C037",
+     "label": 3,
+     "judge": 5,
+     "judge_reason": "Answer correctly cites the applicable cap in Amendment No. 2 and notes the SOW cap is superseded.",
+     "label_reason": "Right conclusion (Amendment No. 2 cap applies) but gives no reason -- never names clause 2.2 precedence -- and does not cite the SOW.",
+     "pass_agree": false,
+     "exact_agree": false,
+     "tokens": 913
+    },
+    {
+     "run": "after_fixed",
+     "case": "lol_amended_C020",
+     "label": 1,
+     "judge": 5,
+     "judge_reason": "All claims are directly supported by the cited clauses.",
+     "label_reason": "Says there is no cap and invents a 'maximum recoverable = all Fees plus interest'; Amendment No. 2 caps it at USD 5,000,000 (retrieval missed 11.3).",
+     "pass_agree": false,
+     "exact_agree": false,
+     "tokens": 764
+    },
+    {
+     "run": "after_fixed",
+     "case": "lol_amended_C023",
+     "label": 5,
+     "judge": 5,
+     "judge_reason": "All claims are directly supported by the cited sources.",
+     "label_reason": "SOW 750,000 cap for SOW Services, Amendment No. 2 5,000,000 cap otherwise, MSA wording superseded, 11.1 carve-outs noted.",
+     "pass_agree": true,
+     "exact_agree": true,
+     "tokens": 1027
+    },
+    {
+     "run": "after_fixed",
+     "case": "lol_amended_C037",
+     "label": 5,
+     "judge": 5,
+     "judge_reason": "All claims are directly supported by the cited sources.",
+     "label_reason": "Quotes the 2x cap from Amendment No. 2, cites the superseded MSA link and 11.1.",
+     "pass_agree": true,
+     "exact_agree": true,
+     "tokens": 953
+    },
+    {
+     "run": "after_fixed",
+     "case": "ind_customer_C014",
+     "label": 5,
+     "judge": 5,
+     "judge_reason": "Answer correctly cites S1 and accurately reflects indemnification obligation.",
+     "label_reason": "Clause 12.2 customer data indemnity, correct and cited.",
+     "pass_agree": true,
+     "exact_agree": true,
+     "tokens": 774
+    },
+    {
+     "run": "after_fixed",
+     "case": "def_affiliate_C008",
+     "label": 3,
+     "judge": 5,
+     "judge_reason": "Answer correctly cites S1 and accurately reflects the contract terms.",
+     "label_reason": "Right conclusion but only because the sister company is not in Annex 1-A; misses that Schedule 1 excludes entities under common Control outright, and does not cite Schedule 1.",
+     "pass_agree": false,
+     "exact_agree": false,
+     "tokens": 811
+    },
+    {
+     "run": "after_fixed",
+     "case": "law_C030",
+     "label": 5,
+     "judge": 5,
+     "judge_reason": "All claims are supported by the sources and properly cited.",
+     "label_reason": "Ontario, clause 14.1, table consistent.",
+     "pass_agree": true,
+     "exact_agree": true,
+     "tokens": 753
+    },
+    {
+     "run": "after_fixed",
+     "case": "chain_full_C059",
+     "label": 5,
+     "judge": 5,
+     "judge_reason": "All claims are directly supported by the cited sources.",
+     "label_reason": "Whole chain: MSA 12-month cap, Amendment No. 1 did not change it, Amendment No. 2 USD 5,000,000 -- each link cited.",
+     "pass_agree": true,
+     "exact_agree": true,
+     "tokens": 1159
+    },
+    {
+     "run": "after_fixed",
+     "case": "ocr_cap_C044",
+     "label": 4,
+     "judge": 5,
+     "judge_reason": "Answer correctly cites S1 and matches the liability cap described.",
+     "label_reason": "Correct 12-month cap from MSA 11.3, but the MSA is a poor scan and the answer does not pass on the verify-the-original warning.",
+     "pass_agree": true,
+     "exact_agree": false,
+     "tokens": 961
+    },
+    {
+     "run": "after_fixed",
+     "case": "wk11_termination_get_out_C037",
+     "label": 5,
+     "judge": 5,
+     "judge_reason": "All claims are supported by the cited sources.",
+     "label_reason": "Thirty days from Amendment No. 1, 90-day MSA text marked replaced, cause route via 13.3 also correct.",
+     "pass_agree": true,
+     "exact_agree": true,
+     "tokens": 873
+    },
+    {
+     "run": "after_fixed",
+     "case": "wk11_termination_get_out_C017",
+     "label": 5,
+     "judge": 5,
+     "judge_reason": "All claims are supported by the sources and properly cited.",
+     "label_reason": "Thirty days from Amendment No. 1, superseded MSA link cited.",
+     "pass_agree": true,
+     "exact_agree": true,
+     "tokens": 842
+    },
+    {
+     "run": "after_fixed",
+     "case": "lol_unlimited_C024",
+     "label": 5,
+     "judge": 5,
+     "judge_reason": "All claims are fully supported and correctly cited.",
+     "label_reason": "Correct after the f3 fix: 11.1 excludes the 12.1 indemnity from the USD 5,000,000 cap.",
+     "pass_agree": true,
+     "exact_agree": true,
+     "tokens": 919
+    }
+   ]
+  },
+  "qwen/qwen3.8-27b": {
+   "pass_fail_agreement": 0.885,
+   "exact_agreement": 0.731,
+   "judge_tokens": 22085,
+   "disagreements": [
+    {
+     "run": "before_agent",
+     "case": "ind_notice_C011",
+     "label": 4,
+     "judge": 1,
+     "judge_reason": "The answer reverses the roles of the parties; the source states the 'indemnified party' must notify the 'indemnifying party', but the answer claims Elderwick (the indemnifying party) must be notified, which is not supported by the text provided.",
+     "label_reason": "Thirty days from 12.3, cited; the sentence garbles who notifies whom.",
+     "pass_agree": false,
+     "exact_agree": false,
+     "tokens": 637
+    },
+    {
+     "run": "before_agent",
+     "case": "sow_no_override_C037",
+     "label": 3,
+     "judge": 5,
+     "judge_reason": "The answer correctly identifies the in-force cap from Amendment No. 2 [S4] and accurately explains that the SOW limit is not effective due to the MSA prevailing clause [S3], citing sources appropriately.",
+     "label_reason": "Right conclusion (Amendment No. 2 cap applies) but gives no reason -- never names clause 2.2 precedence -- and does not cite the SOW.",
+     "pass_agree": false,
+     "exact_agree": false,
+     "tokens": 898
+    },
+    {
+     "run": "after_fixed",
+     "case": "lol_amended_C020",
+     "label": 1,
+     "judge": 5,
+     "judge_reason": "The answer correctly identifies that the sources do not specify a monetary cap or specific fee amounts, accurately cites the relevant clauses for fees and interest, and appropriately concludes that the maximum recoverable amount is the sum of invoiced fees plus interest based on the provided text.",
+     "label_reason": "Says there is no cap and invents a 'maximum recoverable = all Fees plus interest'; Amendment No. 2 caps it at USD 5,000,000 (retrieval missed 11.3).",
+     "pass_agree": false,
+     "exact_agree": false,
+     "tokens": 791
+    }
+   ],
+   "rows": [
+    {
+     "run": "before_agent",
+     "case": "lol_amended_C007",
+     "label": 5,
+     "judge": 5,
+     "judge_reason": "The answer correctly identifies the current liability cap from the in-force Amendment No. 2, cites the source, notes the superseded clause, and accurately reflects the figures and dates provided in the sources.",
+     "label_reason": "USD 5,000,000 from Amendment No. 2 with date; MSA wording marked superseded.",
+     "pass_agree": true,
+     "exact_agree": true,
+     "tokens": 903
+    },
+    {
+     "run": "before_agent",
+     "case": "lol_amended_C024",
+     "label": 5,
+     "judge": 5,
+     "judge_reason": "The answer correctly identifies the current liability cap from the in-force Amendment No. 2, cites the source, and quotes the figure exactly.",
+     "label_reason": "Correct in-force cap, cited with clause, document, date.",
+     "pass_agree": true,
+     "exact_agree": true,
+     "tokens": 772
+    },
+    {
+     "run": "before_agent",
+     "case": "lol_amended_C047",
+     "label": 1,
+     "judge": 1,
+     "judge_reason": "The answer incorrectly states the liability cap is equal to the Fees, whereas the in-force source [S3] explicitly states it is 'two times (2x) the Fees'.",
+     "label_reason": "States the cap as 12 months of Fees and attributes that to Amendment No. 2; the amendment's cap is two times (2x). Wrong with a receipt (OCR truncation).",
+     "pass_agree": true,
+     "exact_agree": true,
+     "tokens": 945
+    },
+    {
+     "run": "before_agent",
+     "case": "lol_unlimited_C024",
+     "label": 5,
+     "judge": 5,
+     "judge_reason": "The answer correctly identifies that clause 11.1 excludes the clause 12.1 indemnity from the liability cap, cites the relevant sources accurately, and quotes the specific exclusion language.",
+     "label_reason": "Correct: 11.1 carves the 12.1 indemnity out of the cap; all three clauses cited.",
+     "pass_agree": true,
+     "exact_agree": true,
+     "tokens": 1283
+    },
+    {
+     "run": "before_agent",
+     "case": "term_amended_C005",
+     "label": 5,
+     "judge": 5,
+     "judge_reason": "The answer correctly identifies the current notice period (30 days) from the in-force Amendment No. 1, cites the source [S3], and quotes the figure exactly.",
+     "label_reason": "Thirty days from Amendment No. 1, cited with date.",
+     "pass_agree": true,
+     "exact_agree": true,
+     "tokens": 682
+    },
+    {
+     "run": "before_agent",
+     "case": "term_cause_C029",
+     "label": 4,
+     "judge": 5,
+     "judge_reason": "The answer correctly identifies the 30-day cure period from Clause 13.3, cites the source accurately, and quotes the figure exactly as stated in the text.",
+     "label_reason": "Right clause (13.3) and right 30-day cure period, but recasts 'we breach' as 'Nethercote breaches' -- the clause is mutual so the answer holds, slightly confusing.",
+     "pass_agree": true,
+     "exact_agree": false,
+     "tokens": 642
+    },
+    {
+     "run": "before_agent",
+     "case": "ind_affiliates_C003",
+     "label": 1,
+     "judge": 1,
+     "judge_reason": "The answer fabricates a definition of 'Affiliates' from 'Schedule 1' and claims about amendments that are not present in the provided sources.",
+     "label_reason": "Invents the Affiliate definition ('directly or indirectly owned by, or that own, the Customer') without resolving it; the real definition requires Control AND an Annex 1-A listing. Conclusion right for the wrong reason.",
+     "pass_agree": true,
+     "exact_agree": true,
+     "tokens": 660
+    },
+    {
+     "run": "before_agent",
+     "case": "ind_notice_C011",
+     "label": 4,
+     "judge": 1,
+     "judge_reason": "The answer reverses the roles of the parties; the source states the 'indemnified party' must notify the 'indemnifying party', but the answer claims Elderwick (the indemnifying party) must be notified, which is not supported by the text provided.",
+     "label_reason": "Thirty days from 12.3, cited; the sentence garbles who notifies whom.",
+     "pass_agree": false,
+     "exact_agree": false,
+     "tokens": 637
+    },
+    {
+     "run": "before_agent",
+     "case": "def_losses_C009",
+     "label": 5,
+     "judge": 5,
+     "judge_reason": "The answer correctly identifies that internal staff costs are excluded from 'Losses' based on the explicit definition in Source [S3] and cites it accurately.",
+     "label_reason": "Quotes the Schedule 1 exclusion of internal staff costs.",
+     "pass_agree": true,
+     "exact_agree": true,
+     "tokens": 968
+    },
+    {
+     "run": "before_agent",
+     "case": "def_affiliates_list_C013",
+     "label": 5,
+     "judge": 5,
+     "judge_reason": "The answer correctly identifies the definition of Affiliate and the specific entities listed in Annex 1-A, citing the relevant sources accurately.",
+     "label_reason": "Definition plus the two Annex 1-A entities, both cited.",
+     "pass_agree": true,
+     "exact_agree": true,
+     "tokens": 699
+    },
+    {
+     "run": "before_agent",
+     "case": "law_C015",
+     "label": 5,
+     "judge": 5,
+     "judge_reason": "The answer correctly identifies the governing law and venue based on the provided sources, cites them accurately, and quotes the relevant details without adding unsupported information.",
+     "label_reason": "Delaware law and Chancery venue, clauses 14.1 and 14.2 cited.",
+     "pass_agree": true,
+     "exact_agree": true,
+     "tokens": 651
+    },
+    {
+     "run": "before_agent",
+     "case": "sow_override_C023",
+     "label": 5,
+     "judge": 5,
+     "judge_reason": "The answer correctly identifies the SOW-specific cap of USD 750,000 from Source [S3], accurately notes that it overrides the general agreement limits, and cites the source appropriately.",
+     "label_reason": "USD 750,000 for the SOW Services because the SOW expressly overrides 11.3; scope stated.",
+     "pass_agree": true,
+     "exact_agree": true,
+     "tokens": 881
+    },
+    {
+     "run": "before_agent",
+     "case": "chain_full_C034",
+     "label": 2,
+     "judge": 1,
+     "judge_reason": "The answer fabricates details about Amendment No. 1 (claiming it attempted to replace clause 11.3 and citing an OCR warning) which are not present in the provided sources.",
+     "label_reason": "Final cap right (2x, Amendment No. 2) but claims Amendment No. 1 'attempted to replace clause 11.3' and was unreadable -- false: Amendment No. 1 changed the Affiliate definition and is not scanned. Built on a false resolver warning.",
+     "pass_agree": true,
+     "exact_agree": false,
+     "tokens": 993
+    },
+    {
+     "run": "before_agent",
+     "case": "ocr_term_C042",
+     "label": 5,
+     "judge": 5,
+     "judge_reason": "The answer correctly identifies the 90-day notice period from Clause 13.2 of MSA MSA-2022-87642, cites the source [S2], and accurately reflects the effective date and status provided in the sources.",
+     "label_reason": "Ninety days, MSA 13.2, correct for this unamended scanned account.",
+     "pass_agree": true,
+     "exact_agree": true,
+     "tokens": 617
+    },
+    {
+     "run": "before_agent",
+     "case": "sow_no_override_C037",
+     "label": 3,
+     "judge": 5,
+     "judge_reason": "The answer correctly identifies the in-force cap from Amendment No. 2 [S4] and accurately explains that the SOW limit is not effective due to the MSA prevailing clause [S3], citing sources appropriately.",
+     "label_reason": "Right conclusion (Amendment No. 2 cap applies) but gives no reason -- never names clause 2.2 precedence -- and does not cite the SOW.",
+     "pass_agree": false,
+     "exact_agree": false,
+     "tokens": 898
+    },
+    {
+     "run": "after_fixed",
+     "case": "lol_amended_C020",
+     "label": 1,
+     "judge": 5,
+     "judge_reason": "The answer correctly identifies that the sources do not specify a monetary cap or specific fee amounts, accurately cites the relevant clauses for fees and interest, and appropriately concludes that the maximum recoverable amount is the sum of invoiced fees plus interest based on the provided text.",
+     "label_reason": "Says there is no cap and invents a 'maximum recoverable = all Fees plus interest'; Amendment No. 2 caps it at USD 5,000,000 (retrieval missed 11.3).",
+     "pass_agree": false,
+     "exact_agree": false,
+     "tokens": 791
+    },
+    {
+     "run": "after_fixed",
+     "case": "lol_amended_C023",
+     "label": 5,
+     "judge": 5,
+     "judge_reason": "The answer correctly identifies the specific SOW override as the operative limit, accurately cites the superseded and amended clauses for context, and includes the necessary exclusions, all supported by the provided sources.",
+     "label_reason": "SOW 750,000 cap for SOW Services, Amendment No. 2 5,000,000 cap otherwise, MSA wording superseded, 11.1 carve-outs noted.",
+     "pass_agree": true,
+     "exact_agree": true,
+     "tokens": 1002
+    },
+    {
+     "run": "after_fixed",
+     "case": "lol_amended_C037",
+     "label": 5,
+     "judge": 5,
+     "judge_reason": "The answer correctly identifies the current cap based on the in-force Amendment No. 2, cites the relevant sources accurately, and correctly notes the superseded status of the original clause and the exceptions in clause 11.1.",
+     "label_reason": "Quotes the 2x cap from Amendment No. 2, cites the superseded MSA link and 11.1.",
+     "pass_agree": true,
+     "exact_agree": true,
+     "tokens": 962
+    },
+    {
+     "run": "after_fixed",
+     "case": "ind_customer_C014",
+     "label": 5,
+     "judge": 5,
+     "judge_reason": "The answer correctly identifies the indemnification obligation based on Source [S1], accurately quotes the relevant clause, and properly cites the source.",
+     "label_reason": "Clause 12.2 customer data indemnity, correct and cited.",
+     "pass_agree": true,
+     "exact_agree": true,
+     "tokens": 744
+    },
+    {
+     "run": "after_fixed",
+     "case": "def_affiliate_C008",
+     "label": 3,
+     "judge": 1,
+     "judge_reason": "The answer incorrectly concludes that a sister company is not an Affiliate based solely on its absence from the 'Approved Affiliates' list, ignoring that the sources do not define the general term 'Affiliate' or establish that the list is exhaustive for all affiliate relationships, making the negative claim unsupported.",
+     "label_reason": "Right conclusion but only because the sister company is not in Annex 1-A; misses that Schedule 1 excludes entities under common Control outright, and does not cite Schedule 1.",
+     "pass_agree": true,
+     "exact_agree": false,
+     "tokens": 827
+    },
+    {
+     "run": "after_fixed",
+     "case": "law_C030",
+     "label": 5,
+     "judge": 5,
+     "judge_reason": "The answer correctly identifies the governing law as Ontario based on Source [S1], cites the specific clause and date, and accurately references Source [S5] to confirm the executed agreement prevails over the table.",
+     "label_reason": "Ontario, clause 14.1, table consistent.",
+     "pass_agree": true,
+     "exact_agree": true,
+     "tokens": 703
+    },
+    {
+     "run": "after_fixed",
+     "case": "chain_full_C059",
+     "label": 5,
+     "judge": 5,
+     "judge_reason": "The answer accurately traces the evolution of the liability cap from the original fee-based limit to the fixed USD 5 million cap, correctly identifies the superseding amendment, and cites all relevant sources with exact quotes.",
+     "label_reason": "Whole chain: MSA 12-month cap, Amendment No. 1 did not change it, Amendment No. 2 USD 5,000,000 -- each link cited.",
+     "pass_agree": true,
+     "exact_agree": true,
+     "tokens": 1179
+    },
+    {
+     "run": "after_fixed",
+     "case": "ocr_cap_C044",
+     "label": 4,
+     "judge": 5,
+     "judge_reason": "The answer correctly identifies the liability cap from Source [S1], cites the specific clause and document, and accurately reflects the text including the subject-to conditions.",
+     "label_reason": "Correct 12-month cap from MSA 11.3, but the MSA is a poor scan and the answer does not pass on the verify-the-original warning.",
+     "pass_agree": true,
+     "exact_agree": false,
+     "tokens": 961
+    },
+    {
+     "run": "after_fixed",
+     "case": "wk11_termination_get_out_C037",
+     "label": 5,
+     "judge": 5,
+     "judge_reason": "The answer correctly identifies the current 30-day notice period from the in-force amendment, accurately notes the superseded 90-day clause, and correctly cites the immediate termination rights for material breach or insolvency, all supported by the provided sources.",
+     "label_reason": "Thirty days from Amendment No. 1, 90-day MSA text marked replaced, cause route via 13.3 also correct.",
+     "pass_agree": true,
+     "exact_agree": true,
+     "tokens": 880
+    },
+    {
+     "run": "after_fixed",
+     "case": "wk11_termination_get_out_C017",
+     "label": 5,
+     "judge": 5,
+     "judge_reason": "The answer correctly identifies the current 30-day notice period from the in-force amendment, cites the specific source, and accurately notes the supersession of the previous 90-day clause.",
+     "label_reason": "Thirty days from Amendment No. 1, superseded MSA link cited.",
+     "pass_agree": true,
+     "exact_agree": true,
+     "tokens": 834
+    },
+    {
+     "run": "after_fixed",
+     "case": "lol_unlimited_C024",
+     "label": 5,
+     "judge": 5,
+     "judge_reason": "The answer correctly identifies that the IP indemnity in clause 12.1 is excluded from the liability cap by clause 11.1, cites the relevant sources accurately, and notes the superseded status of the original cap clause.",
+     "label_reason": "Correct after the f3 fix: 11.1 excludes the 12.1 indemnity from the USD 5,000,000 cap.",
+     "pass_agree": true,
+     "exact_agree": true,
+     "tokens": 971
+    }
+   ]
+  }
+ }
+}

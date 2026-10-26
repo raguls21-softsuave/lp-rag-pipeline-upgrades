@@ -1,0 +1,66 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Length 1336 >>
+stream
+BT
+/F1 10 Tf
+12 TL
+56 760 Td
+(STATEMENT OF WORK No. 1) Tj T*
+(Under Master Services Agreement No. MSA-2021-65024 between Kestrel Systems Ltd and Ivelstone) Tj T*
+(Biologics Corp..) Tj T*
+(Effective Date: 17 June 2021) Tj T*
+() Tj T*
+(Section 1 Services) Tj T*
+(Managed analytics platform operation, including hosting, monitoring and quarterly model reviews.) Tj T*
+() Tj T*
+(Section 2 Fees) Tj T*
+(Annual Fees: USD 1,750,000, invoiced quarterly in advance.) Tj T*
+() Tj T*
+(Section 3 Term) Tj T*
+(This Statement of Work runs from its Effective Date until terminated in accordance with the) Tj T*
+(Agreement.) Tj T*
+() Tj T*
+(Section 4 Service levels) Tj T*
+(Platform availability of 99.5% per calendar month, measured at the Supplier's network edge.) Tj T*
+() Tj T*
+(Section 5 Payment details) Tj T*
+(Bank: Harbour Mercantile Bank. IBAN GB14 HMBK 2742 8914 3934 91. Remittance contact: Maya Iyer,) Tj T*
+(accounts@ivelstone-biologics.example.) Tj T*
+() Tj T*
+(Section 6 Annex 1-A Approved Affiliates) Tj T*
+(The following entities are Approved Affiliates of the Customer for the purposes of Schedule 1:) Tj T*
+(- Ivelstone Biologics Digital SAS) Tj T*
+(- Ivelstone Biologics Logistics GmbH) Tj T*
+() Tj T*
+(SIGNED for Kestrel Systems Ltd by Jonas Weber. SIGNED for Ivelstone Biologics Corp. by Nikolai) Tj T*
+(Petrov.) Tj T*
+() Tj T*
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 4 0 R >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000212 00000 n 
+0000001600 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1726
+%%EOF

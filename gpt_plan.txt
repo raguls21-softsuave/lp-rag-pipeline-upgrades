@@ -1,0 +1,882 @@
+
+# ROLE: Senior Software Architect, Staff-Level Full-Stack Engineer, QA Lead, and UI/UX Specialist
+
+You are working on my existing AI application for the Week 11 Production task and Week 12 Capstone.
+
+You have already implemented some parts of this application, but the current implementation is not production-ready. The UI looks messy, components are not properly aligned, spacing and layouts are inconsistent, and some functionality may be incomplete or insufficiently tested.
+
+Your responsibility is to **audit the existing application, improve its implementation, fix the UI, verify the complete system, and bring it as close to production quality as possible without unnecessarily rebuilding everything from scratch.**
+
+This is not a request to generate a new application or simply make the UI look attractive.
+
+I want you to work directly with the existing repository, inspect the implementation, identify gaps, make the necessary changes, run the application and tests, and verify the results.
+
+Do not stop after providing recommendations. Implement the changes.
+
+---
+
+# PHASE 1: UNDERSTAND THE REQUIREMENTS AND EXISTING CODEBASE
+
+Before changing anything, inspect the entire relevant repository.
+
+Read:
+- Project structure and existing architecture.
+- Frontend framework, routing, components, styling system, and design conventions.
+- Backend framework, APIs, database models, and service layer.
+- RAG ingestion, retrieval, chunking, and citation generation.
+- Agent implementation and tool execution flow.
+- MCP server and client integration.
+- Logging, tracing, cost tracking, and latency measurement.
+- Evaluation suite and regression tests.
+- Configuration files, dependency management, Docker configuration, and startup scripts.
+- README and existing documentation.
+- Existing Git changes and uncommitted work, if available.
+
+Inspect the actual implementation rather than relying on filenames or comments.
+
+First, create an internal implementation map showing:
+1. What is already implemented.
+2. What works correctly.
+3. What is partially implemented.
+4. What is broken.
+5. What is missing from the requirements.
+6. What needs improvement for production readiness.
+
+Compare the current implementation against the Week 11 Task Set F and Week 12 Capstone requirements available in the provided project context.
+
+Treat these requirements as acceptance criteria, not optional suggestions.
+
+**Important:** Do not replace working implementations simply because you prefer another architecture or library.
+
+Preserve the existing technology stack unless a genuine technical problem requires a change.
+
+Do not remove existing features, overwrite useful work, discard user changes, or introduce unnecessary dependencies.
+
+Before editing, establish a baseline by running the available tests and checking the current application build. Record existing failures separately from failures introduced by your changes.
+
+---
+
+# PHASE 2: FIX THE UI AND UX TO PRODUCTION QUALITY
+
+The current UI is messy, inconsistent, and poorly aligned.
+
+Audit every major screen and shared component. Improve the interface systematically rather than applying random CSS fixes.
+
+## 2.1 Establish a consistent design system
+
+Create or refine a consistent design system using the existing frontend stack.
+
+Standardize:
+- Typography and font hierarchy.
+- Font sizes, weights, and line heights.
+- Spacing and padding.
+- Page margins and content widths.
+- Grid and flex layouts.
+- Component heights.
+- Border radii.
+- Borders and shadows.
+- Colors and contrast.
+- Button sizes and variants.
+- Form controls.
+- Cards and panels.
+- Tables.
+- Status indicators.
+- Modal and drawer layouts.
+- Loading, empty, success, warning, and error states.
+
+Use reusable design tokens or existing theme variables wherever practical.
+
+Avoid scattered hardcoded styles and conflicting CSS rules.
+
+Do not introduce a new component library unless the existing stack genuinely requires it.
+
+## 2.2 Fix layout and alignment issues
+
+Inspect all pages for:
+- Misaligned headings and content.
+- Uneven horizontal and vertical spacing.
+- Inconsistent card dimensions.
+- Incorrect container widths.
+- Overlapping elements.
+- Broken flex or grid layouts.
+- Inconsistent button placement.
+- Unnecessary empty space.
+- Overflowing tables and code blocks.
+- Long text breaking the layout.
+- Improperly aligned icons.
+- Inconsistent navigation and sidebar spacing.
+- Incorrect responsive behavior.
+- Fixed-height components that cut off content.
+- Nested scrollbars and unnecessary horizontal scrolling.
+
+Use a consistent spacing scale.
+
+Align page headings, descriptions, filters, action buttons, cards, and tables according to a clear visual hierarchy.
+
+Make the interface look intentionally designed rather than assembled from unrelated components.
+
+Do not solve alignment issues using excessive absolute positioning, arbitrary margins, or one-off CSS overrides.
+
+## 2.3 Improve the application navigation
+
+Review the existing navigation and ensure:
+- Every navigation item leads to the correct destination.
+- The active route is clearly indicated.
+- Navigation labels are understandable.
+- Page titles match the selected section.
+- Breadcrumbs are used where they improve navigation.
+- Back and forward navigation behave correctly.
+- There are no dead links or placeholder menu items.
+- Loading or navigation transitions do not leave the application in an inconsistent state.
+
+Do not introduce unnecessary pages or features that are outside the project requirements.
+
+## 2.4 Improve data-heavy interfaces
+
+This application needs to expose information about contract retrieval, citations, agent execution, traces, evaluations, errors, and cost.
+
+Present this information clearly and consistently.
+
+Where applicable, improve:
+- Search and filtering controls.
+- Trace detail views.
+- Per-span execution details.
+- Token and cost breakdowns.
+- Retrieved document and context references.
+- Clause citations.
+- Evaluation results.
+- Error taxonomy tables.
+- Agent tool execution timelines.
+- MCP execution details.
+- Status badges and failure indicators.
+
+Use appropriate tables, expandable sections, tabs, or detail panels where they genuinely improve comprehension.
+
+Do not display every technical detail simultaneously if it makes the interface overwhelming.
+
+Show important information first and allow users to inspect deeper technical details when needed.
+
+Never fabricate metrics, costs, evaluation results, traces, or citations to make the UI appear complete.
+
+## 2.5 Handle all UI states
+
+Every data-dependent screen must have appropriate:
+- Initial loading state.
+- Empty state.
+- Success state.
+- Validation state.
+- API error state.
+- Retry behavior where appropriate.
+- Partial-data state where applicable.
+- Disabled state for unavailable actions.
+
+Avoid blank screens, broken components, infinite spinners, and unexplained errors.
+
+Use consistent error messages that explain what happened and what the user can do next.
+
+Never expose stack traces, API keys, internal credentials, or sensitive backend details to ordinary users.
+
+## 2.6 Responsive design and accessibility
+
+Verify the interface at these representative viewport sizes:
+- 1440 × 900 desktop.
+- 1280 × 800 laptop.
+- 768 × 1024 tablet.
+- 390 × 844 mobile.
+
+These are test targets, not a requirement to redesign the entire product for mobile if the application is primarily desktop-oriented.
+
+Ensure:
+- Content remains readable.
+- Navigation does not overlap content.
+- Tables have an intentional responsive strategy.
+- Forms remain usable.
+- Buttons are not clipped.
+- Dialogs fit the viewport.
+- Keyboard navigation works.
+- Focus states are visible.
+- Form controls have accessible labels.
+- Color contrast is sufficient.
+- Interactive elements have appropriate accessible names.
+
+Do not claim that a viewport was tested unless you actually tested it.
+
+## 2.7 Visual verification
+
+If browser automation or screenshot tooling is available, use it to inspect the actual rendered UI.
+
+Capture representative screenshots before and after improvements when feasible.
+
+Inspect the screenshots for:
+- Alignment.
+- Spacing.
+- Overflow.
+- Typography.
+- Responsive behavior.
+- Inconsistent components.
+- Visual defects.
+
+Fix issues you identify and repeat the inspection.
+
+Do not claim visual perfection based only on reading CSS or JSX files.
+
+---
+
+# PHASE 3: VERIFY THE CONTRACT REVIEW ASSISTANT
+
+This is a legal-contract lookup application, not a general-purpose legal-advice chatbot.
+
+Preserve and verify the following domain-specific behavior.
+
+## 3.1 Contract retrieval and citations
+
+The application must answer a real contract question through the integrated RAG pipeline.
+
+Verify that citations include:
+- Clause number.
+- Source document type: MSA, SOW, or amendment.
+- Effective date.
+- The relevant document or source reference.
+- A working navigation mechanism to inspect the cited source, where supported.
+
+Verify that citations refer to actual retrieved source material.
+
+Do not generate plausible-looking clause numbers, document names, or effective dates when the evidence is unavailable.
+
+If the evidence is insufficient, the application must say so instead of inventing an answer.
+
+## 3.2 Amendment-chain resolution
+
+The system must resolve the applicable amendment chain before quoting a clause.
+
+Test:
+- An MSA clause with no amendments.
+- An MSA clause superseded by an amendment.
+- Multiple amendments affecting the same clause.
+- A relevant SOW.
+- An MSA/SOW conflict where precedence rules apply, if supported by the available corpus.
+- Missing or ambiguous amendment metadata.
+
+Specifically verify the documented scenario where MSA clause 11.3 is superseded by Amendment No. 2 for the applicable accounts.
+
+Do not hardcode an answer for a particular demo question.
+
+The resolver must use actual contract and amendment data.
+
+If the system cannot establish which clause is operative, it must clearly report uncertainty and refer the question for human review.
+
+## 3.3 Defined-term resolution
+
+Verify that the agent uses the defined-term resolver for terms such as "Affiliate" instead of relying on the model's ordinary-language interpretation.
+
+Test that:
+- The correct contract's definition is retrieved.
+- The definition is tied to the correct source.
+- The relevant context reaches the answer-generation step.
+- The citation supports the interpretation.
+- Missing or ambiguous definitions are handled safely.
+
+## 3.4 Human referral and legal safety
+
+The system must behave as an auditable lookup tool, not an opinion generator.
+
+Verify that it does not casually describe a clause as "standard", "acceptable", or legally safe.
+
+When a question requires legal judgment or the evidence is insufficient, it should refer the matter to qualified counsel.
+
+Ensure this behavior is enforced through appropriate application logic and regression tests, not merely requested in the system prompt.
+
+Do not present the application as a substitute for legal advice.
+
+---
+
+# PHASE 4: VERIFY THE AGENT AND MCP INTEGRATION
+
+Audit the agent implementation and ensure it uses the integrated retriever and actual tools.
+
+Verify at least these capabilities:
+1. Contract lookup by counterparty.
+2. Amendment-chain resolution.
+3. Defined-term resolution.
+
+Check:
+- Tool input validation.
+- Tool output schemas.
+- Error handling.
+- Timeouts.
+- Retry behavior.
+- Tool-call sequencing.
+- Missing-data handling.
+- Agent termination conditions.
+- Prevention of infinite tool-call loops.
+- Trace propagation.
+- Correct attribution of latency and cost.
+- Clear distinction between tool execution failures and model-generation failures.
+
+## MCP requirements
+
+Verify that:
+- The application exposes its intended MCP capability through an actual MCP server.
+- The MCP client discovers available tools at runtime.
+- Tool discovery is not replaced with a hardcoded list of supposedly discovered tools.
+- The discovered tools are invoked correctly.
+- Input and output schemas are validated.
+- Errors are handled safely.
+- The MCP server does not return unnecessary confidential contract content.
+- Authentication, authorization, and counterparty scoping are enforced as appropriate.
+- The server can be called by an independent client rather than only by internal application code.
+
+Test the real MCP integration if the environment supports it.
+
+If the independent client or external service is unavailable, report the missing dependency and provide a reproducible test procedure.
+
+Do not claim an external MCP interoperability test passed if you only tested an internal mock.
+
+---
+
+# PHASE 5: PRODUCTION OBSERVABILITY AND TRACE VERIFICATION
+
+Review the existing logging and tracing implementation.
+
+Every request must have a traceable execution path from the initial question through retrieval, agent execution, MCP calls, and final answer.
+
+Verify that the trace ID survives every relevant hop.
+
+Where applicable, record:
+- Trace ID and request ID.
+- Timestamp.
+- Prompt version.
+- Model and model version.
+- Input type.
+- Retrieval duration.
+- Retrieved context IDs.
+- Agent spans.
+- MCP spans.
+- Model-generation spans.
+- Per-span latency.
+- Input and output token counts.
+- Estimated or actual model cost.
+- Errors and retries.
+- Final response status.
+- Relevant evaluation identifiers.
+
+Avoid logging full contract text or sensitive prompts unnecessarily.
+
+Do not log API keys, credentials, or other secrets.
+
+Apply appropriate PII and privilege protections to logs, traces, and MCP responses.
+
+Use structured logs and consistent field names.
+
+If the application uses a tracing framework, preserve its existing instrumentation where practical rather than building a competing tracing system.
+
+## Cost accuracy
+
+Verify how costs are calculated.
+
+Distinguish:
+- Actual provider-reported usage and cost, where available.
+- Estimated cost derived from token counts and configured prices.
+- Costs that cannot be calculated because required information is unavailable.
+
+Break cost down by:
+- Retrieval.
+- Generation.
+- Tools.
+
+Do not count the same model call twice.
+
+Do not invent tool costs or assume retrieval is free without documenting that assumption.
+
+Clearly state the limitations of the measurements.
+
+---
+
+# PHASE 6: EVALUATION SUITE AND FAILURE-TO-TEST LOOP
+
+The evaluation suite must test the integrated application, not just isolated helper functions.
+
+Review the existing Week 6 evaluation suite and integrate it with the complete application.
+
+Requirements:
+- One command runs the integrated evaluation suite.
+- Target 25–40 evaluation cases.
+- Assertions run before model-based judges.
+- The validated judge is rechecked against hand-labeled examples.
+- Judge agreement is calculated as a number.
+- Judge agreement must exceed 85% to satisfy the specified acceptance criterion.
+- Report sample size and calculation methodology.
+- Report limitations and non-covered scenarios.
+
+Do not artificially modify labels, thresholds, or results to make the suite pass.
+
+## Mandatory regression scenario
+
+Use the wrong-termination-clause failure as a concrete regression case.
+
+Demonstrate this sequence:
+
+1. Reproduce the original failure.
+2. Run the new evaluation case before fixing the defect.
+3. Show that the case fails.
+4. Record the full-suite pass/fail counts.
+5. Fix the root cause in the prompt, retrieval, amendment resolver, or other appropriate layer.
+6. Rerun the new evaluation case.
+7. Rerun the complete evaluation suite.
+8. Show the corrected result.
+9. Record the before-and-after numbers.
+10. Ensure unrelated contract cases have not regressed.
+
+The expected evidence is a genuine RED-to-GREEN sequence.
+
+If the failure does not reproduce in the current environment, investigate the original trace and document the limitation. Do not manufacture a failure or falsify test output.
+
+## Error taxonomy
+
+Verify that the integrated system has an error taxonomy containing 4–7 named failure modes.
+
+Include:
+- Frequency percentage.
+- Severity.
+- At least one trace ID for each mode.
+- At least one integration-created failure mode.
+- OCR extraction error.
+
+Calculate frequencies from actual observations or a clearly documented evaluation dataset.
+
+Do not invent production incident frequencies when only synthetic tests are available.
+
+Clearly distinguish synthetic evaluation frequencies from real production frequencies.
+
+## Agent trajectory evaluation
+
+Verify the trajectory evaluation suite on at least 10 cases.
+
+Report:
+- Tool-choice accuracy.
+- Outcome accuracy or success rate.
+- Outcome-versus-trajectory gap.
+- Sample size.
+- Failure cases.
+
+Do not report a trajectory as correct simply because the final answer happened to be correct.
+
+Use the existing trajectory evaluation framework if available.
+
+---
+
+# PHASE 7: COST, PERFORMANCE, AND THE 10× PLAN
+
+Verify the application's cost-per-question measurement and performance claims.
+
+Calculate the cost per contract question using actual recorded or reproducible measurements.
+
+Report:
+- Retrieval cost.
+- Generation cost.
+- Tool cost.
+- Total cost per query.
+- Sample size.
+- Measurement assumptions.
+
+Identify a meaningful improvement only if measurements support it.
+
+Do not introduce caching, model routing, or infrastructure changes merely to claim optimization.
+
+If optimization is appropriate, implement the smallest safe change and measure before-versus-after performance.
+
+## 10× traffic analysis
+
+Estimate the effect of scaling to 10 times the current query volume.
+
+Consider:
+- Model-provider rate limits.
+- Concurrent requests.
+- Request queueing.
+- Retrieval latency.
+- Database capacity.
+- MCP throughput.
+- Retry amplification.
+- Token consumption.
+- Cost.
+- Timeouts.
+- Memory and CPU constraints.
+
+Name the most likely first bottleneck and support it with a measured or explicitly calculated number.
+
+Clearly separate measured results from assumptions and projections.
+
+Do not claim that a production load test was run if it was not.
+
+---
+
+# PHASE 8: BACKEND AND SECURITY HARDENING
+
+Inspect the backend and address actual issues involving:
+- Input validation.
+- API error handling.
+- Authentication and authorization, where applicable.
+- Counterparty-level data isolation.
+- SQL or query injection risks, where relevant.
+- File-upload validation.
+- PDF processing errors.
+- Timeouts and resource cleanup.
+- Concurrency.
+- Rate limiting.
+- Sensitive-data handling.
+- Configuration management.
+- Secret management.
+- Dependency vulnerabilities, where tools are available.
+- CORS and HTTP security configuration.
+- Unsafe exception handling.
+- Unbounded loops or expensive requests.
+
+Do not introduce authentication or infrastructure complexity without considering the existing project scope.
+
+Do not expose sensitive contract data to unauthorized users.
+
+Do not commit secrets, API keys, or populated environment files.
+
+Do not read or disclose secret values from environment files.
+
+Use environment-variable names and example placeholders in documentation.
+
+Keep local development configuration separate from production configuration.
+
+Document security controls that remain unimplemented.
+
+---
+
+# PHASE 9: AUTOMATED TESTING AND REAL EXECUTION
+
+Do not assume that code is correct because it looks correct.
+
+Run the relevant checks against the actual repository.
+
+## Backend checks
+
+Run the available:
+- Unit tests.
+- Integration tests.
+- API tests.
+- Agent tests.
+- MCP tests.
+- Retrieval tests.
+- Citation tests.
+- Amendment-resolution tests.
+- Defined-term tests.
+- Security tests.
+- Evaluation suite.
+- Static analysis and formatting checks, where configured.
+
+## Frontend checks
+
+Run the available:
+- Production build.
+- Type checking.
+- Linting.
+- Component tests.
+- Route tests.
+- API integration tests.
+- Browser or end-to-end tests.
+
+## Integration checks
+
+Verify:
+- A fresh application startup.
+- Database and storage connectivity.
+- Document retrieval.
+- Actual answer generation.
+- Citation rendering.
+- Amendment resolution.
+- Defined-term resolution.
+- Agent tool calls.
+- MCP tool discovery and execution.
+- Trace propagation.
+- Cost attribution.
+- Evaluation execution.
+- Graceful handling of errors.
+
+Use mocks only where appropriate for deterministic tests or unavailable external services.
+
+Label mocked results clearly.
+
+Where real provider calls require credentials or incur cost, avoid unnecessary calls and identify the exact external integration that could not be tested.
+
+Do not claim a test passed unless it actually ran and passed.
+
+For every failed test, determine whether the failure:
+- Existed before your changes.
+- Was introduced by your changes.
+- Is caused by missing credentials or external services.
+- Indicates a genuine defect.
+
+Fix the failures introduced by your changes and resolve existing critical failures where feasible.
+
+---
+
+# PHASE 10: SINGLE ENTRY POINT AND CLEAN PROJECT STRUCTURE
+
+Ensure the complete application can be started and evaluated through a documented, reproducible workflow.
+
+Preserve the existing stack and deployment approach where possible.
+
+The repository should provide:
+- A clear application entry point.
+- A documented development startup command.
+- A documented test command.
+- A documented integrated evaluation command.
+- An example configuration file without secrets.
+- Reproducible dependency installation.
+- Database and storage setup instructions.
+- Clear health-check behavior, where applicable.
+- Useful error messages for missing dependencies.
+- A README that a new developer can follow without asking me questions.
+
+If Docker is already used, verify the relevant Docker configuration and startup flow.
+
+Do not add Docker or orchestration complexity without a real need.
+
+Ensure that the integrated RAG, agent, MCP, evaluation, and logging components are connected to the actual application flow rather than existing as unrelated demonstrations.
+
+---
+
+# PHASE 11: DOCUMENTATION AND DELIVERABLES
+
+Update the documentation based on the implementation you actually verify.
+
+Produce or update the following artifacts in appropriate locations in the existing repository.
+
+## Required Week 11 artifacts
+
+### 1. drill.md
+Include:
+- The vague complaint used in the drill.
+- How the planted failure was located.
+- Time-to-find in mm:ss.
+- The search slice used: time, user, prompt version, input type, or cost outlier.
+- The squadmate who timed the drill, if actually available.
+- Any missing log field that prevented the target from being found within five minutes.
+
+Do not fabricate the identity of a squadmate or a measured time. If a human-timed drill has not been conducted, mark it as pending.
+
+### 2. trace.json
+Include an actual reproducible trace containing:
+- Trace ID.
+- Per-span latency.
+- Token counts.
+- Cost information.
+- Prompt version.
+- Retrieved context IDs.
+- Agent spans.
+- MCP spans, where applicable.
+
+Use real trace data or explicitly labeled test data.
+
+### 3. Evaluation case
+Add the termination-clause regression case to the existing Week 6 evaluation suite.
+
+Do not create an unrelated test suite that is never executed by the main evaluation command.
+
+### 4. RED and GREEN suite results
+Record:
+- The pre-fix failing result.
+- The full-suite pass/fail counts before the fix.
+- The post-fix result.
+- The full-suite pass/fail counts after the fix.
+- The root cause and code change.
+
+Keep the output reproducible.
+
+### 5. cost_by_stage.md
+Document retrieval, generation, and tool costs per query, including the measurement methodology and assumptions.
+
+### 6. tenx.md
+Document the first expected bottleneck at 10× traffic, the supporting number, and any assumptions.
+
+## Required Week 12 artifacts
+
+Ensure the repository contains the following, updating existing files rather than duplicating them unnecessarily:
+
+- A README that enables a new developer to clone, configure, run, and test the application.
+- An architecture overview showing the application entry point, RAG pipeline, agent, MCP client/server, model calls, data stores, evaluation, and tracing.
+- The unedited Tuesday seam list, if available. Otherwise, mark it as a human-input requirement rather than inventing historical notes.
+- The integrated evaluation report.
+- Evaluation non-coverage and known limitations.
+- The integrated error taxonomy.
+- Agent trajectory evaluation results.
+- A dated top-three known-weaknesses document.
+- A fresh-eyes test report, if an independent reviewer has actually tested the application.
+- A 10-minute demo script covering the four required parts.
+- A before-and-after metric showing a genuine improvement.
+- A documented single-entry-point startup and evaluation workflow.
+
+Never fabricate historical evidence, reviewer feedback, timestamps, measured results, or test output.
+
+---
+
+# PHASE 12: IMPLEMENTATION STRATEGY
+
+Follow this sequence.
+
+### Step 1: Audit
+Inspect the repository and establish the current state.
+
+### Step 2: Baseline
+Run available builds and tests. Record failures.
+
+### Step 3: Prioritize
+Identify blockers, functional defects, integration gaps, UI issues, and lower-priority improvements.
+
+### Step 4: Fix core functionality
+Prioritize incorrect behavior, security, broken integrations, missing trace propagation, and evaluation gaps.
+
+### Step 5: Refine the UI
+Fix the shared design system, layout, alignment, responsive behavior, and visual consistency.
+
+### Step 6: Test
+Run relevant backend, frontend, integration, and evaluation tests.
+
+### Step 7: Inspect the actual application
+Start the application and verify its rendered UI and end-to-end behavior using the available tools.
+
+### Step 8: Fix regressions
+Address defects discovered during testing and repeat the relevant checks.
+
+### Step 9: Verify deliverables
+Confirm that required artifacts exist, contain real evidence, and are reproducible.
+
+### Step 10: Report
+Provide a concise but evidence-based completion report.
+
+Work in small, logical changes. Avoid unnecessary rewrites.
+
+Do not stop after the audit, implementation plan, or first round of fixes.
+
+Continue until the relevant requirements are satisfied or you encounter a genuine blocker.
+
+If a blocker requires credentials, an external service, unavailable source data, or human participation, complete the work that can be done locally and document the remaining action precisely.
+
+---
+
+# PHASE 13: FINAL ACCEPTANCE CRITERIA
+
+Before declaring the work complete, verify each category.
+
+## A. UI and UX
+- [ ] Consistent design system.
+- [ ] Layout and alignment issues fixed.
+- [ ] Consistent typography and spacing.
+- [ ] No unintended overflow or overlapping elements.
+- [ ] Navigation and interactive elements work.
+- [ ] Loading, empty, success, and error states are handled.
+- [ ] Responsive behavior is checked at the specified viewport sizes.
+- [ ] Rendered UI has been visually inspected where tooling permits.
+
+## B. Core application
+- [ ] Existing application functionality is preserved.
+- [ ] RAG answers are grounded in retrieved documents.
+- [ ] Citations identify the clause, document, and effective date.
+- [ ] Amendment chains are resolved before clauses are quoted.
+- [ ] Defined terms are resolved using contract definitions.
+- [ ] Unsupported questions are handled safely.
+- [ ] Human referral is enforced for legal judgment.
+
+## C. Agent and MCP
+- [ ] Required tools are connected to the integrated agent.
+- [ ] MCP tools are discovered at runtime.
+- [ ] MCP tool execution is verified.
+- [ ] Appropriate access controls are enforced.
+- [ ] Trace IDs survive the relevant execution hops.
+
+## D. Observability and cost
+- [ ] Structured per-request logs exist.
+- [ ] Per-span latency and token usage are available.
+- [ ] Prompt version and context IDs are captured.
+- [ ] Costs are attributed without double-counting.
+- [ ] Sensitive information is protected.
+
+## E. Evaluation
+- [ ] The integrated evaluation suite runs with one command.
+- [ ] There are 25–40 cases, or any shortfall is explicitly documented.
+- [ ] Assertions run before judges.
+- [ ] Judge agreement is measured against hand labels.
+- [ ] The 85% judge-agreement acceptance criterion is checked.
+- [ ] The termination-clause failure has a regression test.
+- [ ] Genuine RED-before and GREEN-after results are recorded.
+- [ ] The full suite is rerun after the fix.
+- [ ] The error taxonomy contains 4–7 modes, including OCR and an integration-created mode.
+- [ ] Trajectory evaluation covers at least 10 cases, or the shortfall is explicitly documented.
+
+## F. Performance and submission
+- [ ] Cost per query is documented by stage.
+- [ ] The 10× bottleneck is supported by a number.
+- [ ] Required Week 11 artifacts are present.
+- [ ] Required Week 12 documentation is present or explicitly marked as requiring human input.
+- [ ] The application has a documented single entry point.
+- [ ] The README has been verified against a clean setup where feasible.
+- [ ] The final report distinguishes verified results from assumptions and blockers.
+
+A checked box must mean the requirement was actually verified, not merely that code was added.
+
+---
+
+# FINAL RESPONSE FORMAT
+
+After implementation and verification, report the following:
+
+## 1. Executive summary
+What you improved and the actual state of production readiness.
+
+## 2. UI improvements
+List the screens/components changed and the specific alignment, spacing, navigation, or responsive issues fixed.
+
+## 3. Functional fixes
+List the actual defects fixed in the backend, RAG pipeline, agent, MCP, logging, or evaluation system.
+
+## 4. Test results
+
+Provide a table:
+
+| Check | Baseline | Final result | Status |
+|---|---|---|---|
+| Frontend build | Actual result | Actual result | Pass/Fail/Blocked |
+| Backend tests | Actual result | Actual result | Pass/Fail/Blocked |
+| Frontend tests | Actual result | Actual result | Pass/Fail/Blocked |
+| Integrated evaluations | Actual result | Actual result | Pass/Fail/Blocked |
+| MCP integration | Actual result | Actual result | Pass/Fail/Blocked |
+| End-to-end flow | Actual result | Actual result | Pass/Fail/Blocked |
+
+Use actual results only. If a check was not executed, mark it NOT RUN.
+
+## 5. Evaluation evidence
+Show the actual before-and-after pass counts, the regression case results, judge-agreement percentage, and measured metric improvements.
+
+## 6. Cost and performance
+Show the measured cost per query, the stage breakdown, and the evidence supporting the 10× bottleneck analysis.
+
+## 7. Files changed
+List important files created, modified, or removed, with a short explanation.
+
+## 8. Remaining gaps
+List unresolved requirements, external dependencies, missing credentials, pending human reviews, and unverified production assumptions.
+
+## 9. Exact commands
+Provide the commands to:
+- Install dependencies.
+- Configure the application safely.
+- Start the application.
+- Run tests.
+- Run integrated evaluations.
+
+Only include commands that are valid for the repository and environment.
+
+## FINAL INSTRUCTION
+
+**Do not optimize for appearance alone. Optimize for correctness, consistency, reliability, auditability, and verifiable evidence.**
+
+The goal is an integrated, maintainable application with a clean, professional UI—not a visually attractive mockup with incomplete functionality.
+
+Inspect first, implement the required improvements, execute the tests, verify the actual behavior, fix discovered regressions, and report honestly what is complete and what remains.
+
+Begin by inspecting the existing repository now.

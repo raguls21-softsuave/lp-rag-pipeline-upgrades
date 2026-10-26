@@ -1,0 +1,102 @@
+MASTER SERVICES AGREEMENT
+Agreement No. MSA-2022-61319
+
+This Master Services Agreement is made between Kestrel Systems Ltd (the "Supplier") and Fenmarsh Aerostructures Ltd (the "Customer").
+Effective Date: 11 December 2022
+
+Clause 1 Definitions and Interpretation
+1.1 Defined terms
+Capitalised terms used in this Agreement have the meanings given in Schedule 1 (Defined Terms) of the Kestrel MSA terms. Where a capitalised term is used, the Schedule 1 definition applies and not the ordinary meaning of the word.
+1.2 Interpretation
+Headings do not affect interpretation. References to clauses are to clauses of this Agreement. The words including and include mean including without limitation.
+
+Clause 2 Structure and Precedence
+2.1 Statements of Work
+The Services are ordered under one or more Statements of Work, each of which incorporates the terms of this Agreement.
+2.2 Order of precedence
+In the event of conflict between this Agreement and a Statement of Work, this Agreement prevails, unless the Statement of Work expressly states that it overrides a specific numbered clause of this Agreement, in which case the Statement of Work prevails for the Services under that Statement of Work only.
+2.3 Amendments
+This Agreement may be amended only by a written amendment signed by both parties. A later amendment prevails over an earlier amendment and over this Agreement to the extent of any conflict, from the amendment's effective date.
+
+Clause 3 Services
+3.1 Provision of Services
+The Supplier shall provide the Services described in each Statement of Work with reasonable skill and care.
+3.2 Service levels
+The Supplier shall meet the service levels set out in the applicable Statement of Work. Service credits are the Customer's sole financial remedy for a service level failure.
+
+Clause 4 Customer Obligations
+4.1 Cooperation
+The Customer shall provide timely access to information, premises and personnel reasonably required by the Supplier.
+
+Clause 5 Fees and Payment
+5.1 Fees
+The Customer shall pay the Fees set out in each Statement of Work.
+5.2 Payment terms
+Invoices are payable within thirty (30) days of the date of receipt of a valid invoice.
+5.3 Late payment
+Overdue amounts bear interest at two per cent (2%) per annum above the base rate of the Bank of England.
+
+Clause 6 Intellectual Property
+6.1 Supplier materials
+The Supplier retains all Intellectual Property Rights in its pre-existing materials.
+6.2 Deliverables
+On payment in full, Intellectual Property Rights in the Deliverables vest in the Customer.
+
+Clause 7 Confidentiality
+7.1 Obligations
+Each party shall keep the other party's Confidential Information confidential and use it only to perform this Agreement.
+7.2 Duration
+The obligations in this clause 7 survive termination for five (5) years.
+
+Clause 8 Data Protection
+8.1 Processing
+Each party shall comply with applicable data protection law. The Supplier processes Customer personal data only on the Customer's documented instructions.
+
+Clause 9 Warranties
+9.1 Mutual warranties
+Each party warrants that it has full capacity and authority to enter into this Agreement.
+
+Clause 10 Insurance
+10.1 Cover
+The Supplier shall maintain professional indemnity insurance of not less than USD 5,000,000 per claim.
+
+Clause 11 Limitation of Liability
+11.1 Unlimited liability
+Nothing in this Agreement limits either party's liability for death or personal injury caused by negligence, for fraud, for breach of clause 7 (Confidentiality), or under the indemnity in clause 12.1.
+11.2 Exclusion of indirect loss
+Neither party is liable for any indirect or consequential loss, or for loss of profit, revenue or goodwill.
+11.3 Cap on liability
+Subject to clauses 11.1 and 11.2, each party's total aggregate liability arising out of or in connection with this Agreement shall not exceed an amount equal to the Fees paid or payable in the twelve (12) months preceding the event giving rise to the claim.
+
+Clause 12 Indemnities
+12.1 Intellectual property indemnity
+The Supplier shall indemnify the Customer and its Affiliates against all Losses arising from any third-party claim that the Deliverables infringe that third party's Intellectual Property Rights.
+12.2 Customer data indemnity
+The Customer shall indemnify the Supplier against all Losses arising from any third-party claim that the Customer's data, as supplied to the Supplier, infringes that third party's rights.
+12.3 Indemnity procedure
+The indemnified party shall notify the indemnifying party of a claim in writing within thirty (30) days of becoming aware of it, allow the indemnifying party conduct of the claim, and make no admission without the indemnifying party's consent. A failure to notify within that period reduces the indemnity to the extent the indemnifying party is prejudiced.
+
+Clause 13 Term and Termination
+13.1 Term
+This Agreement starts on the Effective Date and continues for an initial term of three (3) years, then renews for successive periods of twelve (12) months unless terminated under this clause 13.
+13.2 Termination for convenience
+Either party may terminate this Agreement for convenience by giving not less than ninety (90) days' written notice to the other party.
+13.3 Termination for cause
+Either party may terminate this Agreement immediately by written notice if the other party commits a material breach that is not remedied within thirty (30) days of written notice requiring it to be remedied, or becomes insolvent.
+13.4 Consequences of termination
+On termination the Customer shall pay all Fees for Services performed up to the termination date. Clauses 6, 7, 11 and 12 survive termination.
+
+Clause 14 Governing Law and Jurisdiction
+14.1 Governing law
+This Agreement and any dispute arising out of it are governed by the laws of England and Wales.
+14.2 Jurisdiction
+In relation to any dispute arising out of this Agreement, the courts of England and Wales, sitting in London, have exclusive jurisdiction.
+
+Clause 15 General
+15.1 Notices
+Notices must be in writing and sent to the addresses below. Customer notices: Grace Nakamura, grace.nakamura@fenmarsh-aerostructures.example, telephone +44 20 7159 8363.
+15.2 Entire agreement
+This Agreement, together with its Statements of Work and any signed amendments, is the entire agreement between the parties.
+
+SIGNED for Kestrel Systems Ltd by Maya Iyer, Director.
+SIGNED for Fenmarsh Aerostructures Ltd by Grace Nakamura, General Counsel.

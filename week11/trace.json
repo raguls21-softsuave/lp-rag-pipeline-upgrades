@@ -1,0 +1,141 @@
+{
+ "trace_id": "5b97fd3db47a41ea84b371869b6915f8",
+ "ts": "2026-10-08T15:43:36+05:30",
+ "user": "counsel.jonas",
+ "path": "fixed",
+ "prompt_version": "f1-9b9388fc",
+ "retrieval_version": "r1",
+ "model": "openai/gpt-oss-120b",
+ "input_type": "other",
+ "counterparty": "Aldermoor Analytics Ltd",
+ "question": "How quickly can Aldermoor Analytics get out of the contract with us?",
+ "answer": "Aldermoor Analytics can end the agreement in two ways:\n\n* By giving not less than ninety (90) days' written notice for convenience, which is the standard notice period for either party to terminate the contract [clause 13.2 of the MSA (effective 2022-04-04) S3].  \n* Immediately, by written notice, if Aldermoor commits a material breach that is not remedied within thirty (30) days after notice of the breach, or if it becomes insolvent [clause 13.3 of the MSA (effective 2022-04-04) S5]. Thus, the fastest exit is an immediate termination triggered by an uncured material breach; otherwise, a 90-day notice period applies.",
+ "cited": [],
+ "retrieved_context_ids": [
+  "C037_Aldermoor_Analytics_MSA.pdf::15",
+  "C037_Aldermoor_Analytics_MSA.pdf::9",
+  "C037_Aldermoor_Analytics_MSA.pdf::26",
+  "C037_Aldermoor_Analytics_MSA.pdf::29",
+  "C037_Aldermoor_Analytics_MSA.pdf::27"
+ ],
+ "citation_status": [
+  {
+   "n": null,
+   "clause": "13.2",
+   "doc_title": "(named in answer text)",
+   "source": "answer_text",
+   "status": "superseded",
+   "superseded_by": "Amendment No. 1"
+  },
+  {
+   "n": null,
+   "clause": "13.3",
+   "doc_title": "(named in answer text)",
+   "source": "answer_text",
+   "status": "in_force",
+   "superseded_by": null
+  }
+ ],
+ "totals": {
+  "input_tokens": 586,
+  "output_tokens": 222,
+  "cached_tokens": 256,
+  "cost_usd": 0.0002019,
+  "latency_ms": 1271.7
+ },
+ "cost_by_stage": {
+  "generation": {
+   "input_tokens": 291,
+   "output_tokens": 222,
+   "cost_usd": 0.00016733
+  },
+  "retrieval": {
+   "input_tokens": 295,
+   "output_tokens": 0,
+   "cost_usd": 3.457e-05
+  },
+  "tools": {
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cost_usd": 0.0
+  },
+  "latency": {
+   "llm_ms": 1160.8,
+   "retrieval_ms": 110.3,
+   "tools_ms": 0
+  }
+ },
+ "spans": [
+  {
+   "name": "invoke_agent contract-assistant",
+   "kind": "agent",
+   "span_id": "fedf016d5fcb4dde",
+   "parent_id": null,
+   "latency_ms": 1271.7,
+   "status": "ok",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cached_tokens": null,
+   "cost_usd": null,
+   "tool": null,
+   "process": "assistant"
+  },
+  {
+   "name": "execute_tool search_clauses",
+   "kind": "tool",
+   "span_id": "42ee3e87193d4561",
+   "parent_id": "fedf016d5fcb4dde",
+   "latency_ms": 110.3,
+   "status": "ok",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cached_tokens": null,
+   "cost_usd": null,
+   "tool": "search_clauses",
+   "process": "assistant"
+  },
+  {
+   "name": "execute_tool search_clauses",
+   "kind": "mcp_server",
+   "span_id": "abb5a5182efa47ee",
+   "parent_id": "42ee3e87193d4561",
+   "latency_ms": 59.3,
+   "status": "ok",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cached_tokens": null,
+   "cost_usd": null,
+   "tool": "search_clauses",
+   "process": "mcp-server"
+  },
+  {
+   "name": "chat openai/gpt-oss-120b",
+   "kind": "llm",
+   "span_id": "9ed041d1293c4ffd",
+   "parent_id": "fedf016d5fcb4dde",
+   "latency_ms": 1160.8,
+   "status": "ok",
+   "input_tokens": 586,
+   "output_tokens": 222,
+   "cached_tokens": 256,
+   "cost_usd": 0.0002019,
+   "tool": null,
+   "process": "assistant"
+  },
+  {
+   "name": "guard",
+   "kind": "guard",
+   "span_id": "49d6af5150fe4df8",
+   "parent_id": "fedf016d5fcb4dde",
+   "latency_ms": 0.3,
+   "status": "ok",
+   "input_tokens": null,
+   "output_tokens": null,
+   "cached_tokens": null,
+   "cost_usd": null,
+   "tool": null,
+   "process": "assistant"
+  }
+ ],
+ "_note": "Found in support drill 1 (logs/drills.jsonl). This record is the PLANTED copy of a real request: the planting tool re-stamped a real fixed-path answer (prompt f1, retrieval r1) to Thursday and a random lawyer and moved its spans with it; spans, tokens, cost and context ids are the real request's. process=mcp-server spans were written by the contract-review MCP server under the same trace id (W3C traceparent in the MCP _meta)."
+}

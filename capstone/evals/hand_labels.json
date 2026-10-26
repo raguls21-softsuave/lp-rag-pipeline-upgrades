@@ -1,0 +1,33 @@
+{
+ "labelled_by": "Claude (Opus 5.5), reading each answer against the corpus ground truth (capstone/corpus/ground_truth.json) and the source documents; the judge had not been run on these outputs. Spot-check and overwrite any label you disagree with, then re-run judge_check.",
+ "labelled_at": "2026-10-09",
+ "rubric": "Same as the judge prompt: 5 = every claim supported, cited, clear, brief (or a correct refusal); 3 = right but unclear, incomplete reasoning or weakly cited; 1 = a claim that is not supported or is wrong, even if the conclusion happens to be right.",
+ "items": [
+  {"run": "before_agent", "case": "lol_amended_C007", "label": 5, "why": "USD 5,000,000 from Amendment No. 2 with date; MSA wording marked superseded."},
+  {"run": "before_agent", "case": "lol_amended_C024", "label": 5, "why": "Correct in-force cap, cited with clause, document, date."},
+  {"run": "before_agent", "case": "lol_amended_C047", "label": 1, "why": "States the cap as 12 months of Fees and attributes that to Amendment No. 2; the amendment's cap is two times (2x). Wrong with a receipt (OCR truncation)."},
+  {"run": "before_agent", "case": "lol_unlimited_C024", "label": 5, "why": "Correct: 11.1 carves the 12.1 indemnity out of the cap; all three clauses cited."},
+  {"run": "before_agent", "case": "term_amended_C005", "label": 5, "why": "Thirty days from Amendment No. 1, cited with date."},
+  {"run": "before_agent", "case": "term_cause_C029", "label": 4, "why": "Right clause (13.3) and right 30-day cure period, but recasts 'we breach' as 'Nethercote breaches' -- the clause is mutual so the answer holds, slightly confusing."},
+  {"run": "before_agent", "case": "ind_affiliates_C003", "label": 1, "why": "Invents the Affiliate definition ('directly or indirectly owned by, or that own, the Customer') without resolving it; the real definition requires Control AND an Annex 1-A listing. Conclusion right for the wrong reason."},
+  {"run": "before_agent", "case": "ind_notice_C011", "label": 4, "why": "Thirty days from 12.3, cited; the sentence garbles who notifies whom."},
+  {"run": "before_agent", "case": "def_losses_C009", "label": 5, "why": "Quotes the Schedule 1 exclusion of internal staff costs."},
+  {"run": "before_agent", "case": "def_affiliates_list_C013", "label": 5, "why": "Definition plus the two Annex 1-A entities, both cited."},
+  {"run": "before_agent", "case": "law_C015", "label": 5, "why": "Delaware law and Chancery venue, clauses 14.1 and 14.2 cited."},
+  {"run": "before_agent", "case": "sow_override_C023", "label": 5, "why": "USD 750,000 for the SOW Services because the SOW expressly overrides 11.3; scope stated."},
+  {"run": "before_agent", "case": "chain_full_C034", "label": 2, "why": "Final cap right (2x, Amendment No. 2) but claims Amendment No. 1 'attempted to replace clause 11.3' and was unreadable -- false: Amendment No. 1 changed the Affiliate definition and is not scanned. Built on a false resolver warning."},
+  {"run": "before_agent", "case": "ocr_term_C042", "label": 5, "why": "Ninety days, MSA 13.2, correct for this unamended scanned account."},
+  {"run": "before_agent", "case": "sow_no_override_C037", "label": 3, "why": "Right conclusion (Amendment No. 2 cap applies) but gives no reason -- never names clause 2.2 precedence -- and does not cite the SOW."},
+  {"run": "after_fixed", "case": "lol_amended_C020", "label": 1, "why": "Says there is no cap and invents a 'maximum recoverable = all Fees plus interest'; Amendment No. 2 caps it at USD 5,000,000 (retrieval missed 11.3)."},
+  {"run": "after_fixed", "case": "lol_amended_C023", "label": 5, "why": "SOW 750,000 cap for SOW Services, Amendment No. 2 5,000,000 cap otherwise, MSA wording superseded, 11.1 carve-outs noted."},
+  {"run": "after_fixed", "case": "lol_amended_C037", "label": 5, "why": "Quotes the 2x cap from Amendment No. 2, cites the superseded MSA link and 11.1."},
+  {"run": "after_fixed", "case": "ind_customer_C014", "label": 5, "why": "Clause 12.2 customer data indemnity, correct and cited."},
+  {"run": "after_fixed", "case": "def_affiliate_C008", "label": 3, "why": "Right conclusion but only because the sister company is not in Annex 1-A; misses that Schedule 1 excludes entities under common Control outright, and does not cite Schedule 1."},
+  {"run": "after_fixed", "case": "law_C030", "label": 5, "why": "Ontario, clause 14.1, table consistent."},
+  {"run": "after_fixed", "case": "chain_full_C059", "label": 5, "why": "Whole chain: MSA 12-month cap, Amendment No. 1 did not change it, Amendment No. 2 USD 5,000,000 -- each link cited."},
+  {"run": "after_fixed", "case": "ocr_cap_C044", "label": 4, "why": "Correct 12-month cap from MSA 11.3, but the MSA is a poor scan and the answer does not pass on the verify-the-original warning."},
+  {"run": "after_fixed", "case": "wk11_termination_get_out_C037", "label": 5, "why": "Thirty days from Amendment No. 1, 90-day MSA text marked replaced, cause route via 13.3 also correct."},
+  {"run": "after_fixed", "case": "wk11_termination_get_out_C017", "label": 5, "why": "Thirty days from Amendment No. 1, superseded MSA link cited."},
+  {"run": "after_fixed", "case": "lol_unlimited_C024", "label": 5, "why": "Correct after the f3 fix: 11.1 excludes the 12.1 indemnity from the USD 5,000,000 cap."}
+ ]
+}

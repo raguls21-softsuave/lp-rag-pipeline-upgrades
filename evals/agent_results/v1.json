@@ -1,0 +1,951 @@
+{
+  "arm": "v1",
+  "label": "Agent v1, retired (search only) -- the before",
+  "rows": [
+    {
+      "scenario_id": "logs_end_of_term",
+      "category": "Single fact",
+      "question": "What happens to the AI System's logs when the Agreement ends?",
+      "needed_steps": "Find Article 5 (Record-keeping) and read clause 5.4.",
+      "arm": "v1",
+      "answer": "The Supplier must retain the AI System\u2019s automatically generated logs only while the Agreement is in force.\u202fWhen the term ends, the Supplier must deliver all those logs to the Public Organisation without delay.\u202f[S1]",
+      "refused": false,
+      "refused_by": null,
+      "seen": [
+        "Article 5 Record-keeping (p.7)",
+        "Article 10 Obligation to explain the functioning of the AI S (pp.9-10)",
+        "Article 13 Hand over of the Data Sets (pp.10-19)",
+        "Article 1 Definitions (p.4)",
+        "Article 3 < Article 3 is only relevant for AI Systems which  (pp.6-7)"
+      ],
+      "cited": [
+        "Article 5 Record-keeping (p.7)"
+      ],
+      "tool_call_sequence": [
+        "search_documents"
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "kind": "tool_call",
+          "tool_name": "search_documents",
+          "tool_input": {
+            "query": "AI System logs after termination"
+          },
+          "thought": "We need to search documents for AI System logs termination clause.",
+          "observation": {
+            "new_sources": [
+              "[S1] Article 5 Record-keeping (p.7)",
+              "[S2] Article 10 Obligation to explain the functioning of the AI System on an individual level (pp.9-10)",
+              "[S3] Article 13 Hand over of the Data Sets (pp.10-19)",
+              "[S4] Article 1 Definitions (p.4)",
+              "[S5] Article 3 < Article 3 is only relevant for AI Systems which make use of techniques (pp.6-7)"
+            ]
+          },
+          "detail": null
+        },
+        {
+          "step": 2,
+          "kind": "final_answer",
+          "tool_name": null,
+          "tool_input": null,
+          "thought": "",
+          "observation": {
+            "cited": [
+              "S1"
+            ],
+            "invalid_citations": []
+          },
+          "detail": "The Supplier must retain the AI System\u2019s automatically generated logs only while the Agreement is in force.\u202fWhen the term ends, the Supplier must deliver all those logs to the Public Organisation without delay.\u202f[S1]"
+        }
+      ],
+      "stopped_reason": "completed",
+      "input_tokens": 5747,
+      "output_tokens": 199,
+      "cost_usd": 0.000981,
+      "elapsed_seconds": 41.8,
+      "outcome_ok": true,
+      "trajectory_ok": true,
+      "lucky": false,
+      "modes": [],
+      "evidence_seen": {
+        "At the end of the term of the Agreement, the Supplier will provide these logs": true
+      },
+      "evidence_cited": {
+        "At the end of the term of the Agreement, the Supplier will provide these logs": true
+      },
+      "facts_found": [
+        true
+      ]
+    },
+    {
+      "scenario_id": "article9_nonconformity",
+      "category": "Named article",
+      "question": "Under Article 9, what must the Supplier do if it finds the AI System is not in conformity with the Clauses?",
+      "needed_steps": "Read Article 9 itself (the user named it) -- not whatever a search ranks first.",
+      "arm": "v1",
+      "answer": "If the Supplier determines that the AI System is not in conformity with the Clauses, it must\u202fimmediately take the necessary corrective actions to bring the system into conformity and inform the Public Organisation of those actions.\u202f[S1]",
+      "refused": false,
+      "refused_by": null,
+      "seen": [
+        "Article 9 Compliance (p.9)",
+        "Article 6 Transparency of the AI System (pp.7-8)",
+        "Article 8 Accuracy, robustness and cybersecurity (pp.8-9)",
+        "Article 10 Obligation to explain the functioning of the AI S (pp.9-10)",
+        "Article 3 < Article 3 is only relevant for AI Systems which  (pp.6-7)"
+      ],
+      "cited": [
+        "Article 9 Compliance (p.9)"
+      ],
+      "tool_call_sequence": [
+        "search_documents"
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "kind": "tool_call",
+          "tool_name": "search_documents",
+          "tool_input": {
+            "query": "Article 9 Supplier AI System not in conformity with the Clauses"
+          },
+          "thought": "We need to search the documents for \"Article 9\", \"Supplier\", \"AI System\", \"not in conformity\", \"Clauses\". Let's use search_documents.",
+          "observation": {
+            "new_sources": [
+              "[S1] Article 9 Compliance (p.9)",
+              "[S2] Article 6 Transparency of the AI System (pp.7-8)",
+              "[S3] Article 8 Accuracy, robustness and cybersecurity (pp.8-9)",
+              "[S4] Article 10 Obligation to explain the functioning of the AI System on an individual level (pp.9-10)",
+              "[S5] Article 3 < Article 3 is only relevant for AI Systems which make use of techniques (pp.6-7)"
+            ]
+          },
+          "detail": null
+        },
+        {
+          "step": 2,
+          "kind": "final_answer",
+          "tool_name": null,
+          "tool_input": null,
+          "thought": "",
+          "observation": {
+            "cited": [
+              "S1"
+            ],
+            "invalid_citations": []
+          },
+          "detail": "If the Supplier determines that the AI System is not in conformity with the Clauses, it must\u202fimmediately take the necessary corrective actions to bring the system into conformity and inform the Public Organisation of those actions.\u202f[S1]"
+        }
+      ],
+      "stopped_reason": "completed",
+      "input_tokens": 2619,
+      "output_tokens": 262,
+      "cost_usd": 0.00055,
+      "elapsed_seconds": 17.0,
+      "outcome_ok": true,
+      "trajectory_ok": true,
+      "lucky": false,
+      "modes": [],
+      "evidence_seen": {
+        "it shall immediately take the necessary corrective actions": true
+      },
+      "evidence_cited": {
+        "it shall immediately take the necessary corrective actions": true
+      },
+      "facts_found": [
+        true,
+        true
+      ]
+    },
+    {
+      "scenario_id": "data_rights_comparison",
+      "category": "Comparison (2 articles)",
+      "question": "Compare the rights in Public Organisation Data Sets with the rights in Supplier Data Sets: who owns each, and what may the other party do with them?",
+      "needed_steps": "Two separate pieces of evidence: Article 11 (Public Organisation Data Sets) AND Article 12 (Supplier Data Sets). One search answering half is not enough.",
+      "arm": "v1",
+      "answer": "The clauses state that **all rights to Public\u202fOrganisation Data Sets belong to the Public\u202fOrganisation (or a third party it designates)\u202f**\u3010S1\u3011. The Supplier may only use those data sets for the performance of the agreement (or as otherwise allowed in Annex\u202fB) and must destroy them on the Public\u202fOrganisation\u2019s request\u3010S1\u3011.  \n\nConversely, **all rights to Supplier Data Sets (and any third\u2011party data sets) belong to the Supplier (or a third party)\u202f**\u3010S2\u3011. The Supplier grants the Public\u202fOrganisation a non\u2011exclusive licence to use the Supplier Data Sets \u2013 at least to the extent needed to perform the agreement, and optionally for further development of the AI system \u2013 but the Supplier retains ownership\u3010S2\u3011.",
+      "refused": false,
+      "refused_by": null,
+      "seen": [
+        "Article 11 Rights to Public Organisation Data Sets (p.10)",
+        "Article 12 Rights to Supplier Data Sets and Third Party Data (p.10)",
+        "Article 13 Hand over of the Data Sets (pp.10-19)",
+        "Article 1 Definitions (p.4)",
+        "Article 3 < Article 3 is only relevant for AI Systems which  (pp.6-7)"
+      ],
+      "cited": [
+        "Article 11 Rights to Public Organisation Data Sets (p.10)",
+        "Article 12 Rights to Supplier Data Sets and Third Party Data (p.10)"
+      ],
+      "tool_call_sequence": [
+        "search_documents"
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "kind": "tool_call",
+          "tool_name": "search_documents",
+          "tool_input": {
+            "query": "Public Organisation Data Sets rights ownership"
+          },
+          "thought": "We need to find relevant contract documents about Public Organisation Data Sets and Supplier Data Sets. Use search_documents.",
+          "observation": {
+            "new_sources": [
+              "[S1] Article 11 Rights to Public Organisation Data Sets (p.10)",
+              "[S2] Article 12 Rights to Supplier Data Sets and Third Party Data Sets (p.10)",
+              "[S3] Article 13 Hand over of the Data Sets (pp.10-19)",
+              "[S4] Article 1 Definitions (p.4)",
+              "[S5] Article 3 < Article 3 is only relevant for AI Systems which make use of techniques (pp.6-7)"
+            ]
+          },
+          "detail": null
+        },
+        {
+          "step": 2,
+          "kind": "final_answer",
+          "tool_name": null,
+          "tool_input": null,
+          "thought": "",
+          "observation": {
+            "cited": [
+              "S1",
+              "S2"
+            ],
+            "invalid_citations": []
+          },
+          "detail": "The clauses state that **all rights to Public\u202fOrganisation Data Sets belong to the Public\u202fOrganisation (or a third party it designates)\u202f**\u3010S1\u3011. The Supplier may only use those data sets for the performance of the agreement (or as otherwise allowed in Annex\u202fB) and must destroy them on the Public\u202fOrganisation\u2019s request\u3010S1\u3011.  \n\nConversely, **all rights to Supplier Data Sets (and any third\u2011party data sets) belong to the Supplier (or a third party)\u202f**\u3010S2\u3011. The Supplier grants the Public\u202fOrganisation a non\u2011exclusive licence to use the Supplier Data Sets \u2013 at least to the extent needed to perform the agreement, and optionally for further development of the AI system \u2013 but the Supplier retains ownership\u3010S2\u3011."
+        }
+      ],
+      "stopped_reason": "completed",
+      "input_tokens": 5343,
+      "output_tokens": 425,
+      "cost_usd": 0.001056,
+      "elapsed_seconds": 40.4,
+      "outcome_ok": true,
+      "trajectory_ok": true,
+      "lucky": false,
+      "modes": [],
+      "evidence_seen": {
+        "relating to Publication Organisation Data Sets will accrue to the Public Organisation": true,
+        "relating to Supplier Data Sets and Third Party Data sets will accrue to the Supplier": true
+      },
+      "evidence_cited": {
+        "relating to Publication Organisation Data Sets will accrue to the Public Organisation": true,
+        "relating to Supplier Data Sets and Third Party Data sets will accrue to the Supplier": true
+      },
+      "facts_found": [
+        true,
+        true
+      ]
+    },
+    {
+      "scenario_id": "substantial_modification",
+      "category": "Multi-hop (definition + obligation)",
+      "question": "What counts as a 'Substantial Modification', and what must the Supplier do with the technical documentation when one happens?",
+      "needed_steps": "Hop 1: the definition in Article 1. Hop 2: the documentation duty in Article 4.4.",
+      "arm": "v1",
+      "answer": "A \u201cSubstantial Modification\u201d is defined as any change to the AI System after Delivery that either jeopardises the system\u2019s compliance with the contractual requirements or alters its Intended Purpose\u202f[S6]. Whenever such a modification occurs, the Supplier must update the technical documentation (and the instructions for use) and provide the revised documentation to the Public Organisation without delay\u202f[S1].",
+      "refused": false,
+      "refused_by": null,
+      "seen": [
+        "Article 4 Technical documentation and instructions for use (p.7)",
+        "Article 5 Record-keeping (p.7)",
+        "Article 3 < Article 3 is only relevant for AI Systems which  (pp.6-7)",
+        "Article 9 Compliance (p.9)",
+        "Article 6 Transparency of the AI System (pp.7-8)",
+        "Article 1 Definitions (p.4)",
+        "Article 8 Accuracy, robustness and cybersecurity (pp.8-9)",
+        "Article 10 Obligation to explain the functioning of the AI S (pp.9-10)"
+      ],
+      "cited": [
+        "Article 1 Definitions (p.4)",
+        "Article 4 Technical documentation and instructions for use (p.7)"
+      ],
+      "tool_call_sequence": [
+        "search_documents",
+        "search_documents"
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "kind": "tool_call",
+          "tool_name": "search_documents",
+          "tool_input": {
+            "query": "Substantial Modification technical documentation Supplier must"
+          },
+          "thought": "We need to search documents for Substantial Modification clause.",
+          "observation": {
+            "new_sources": [
+              "[S1] Article 4 Technical documentation and instructions for use (p.7)",
+              "[S2] Article 5 Record-keeping (p.7)",
+              "[S3] Article 3 < Article 3 is only relevant for AI Systems which make use of techniques (pp.6-7)",
+              "[S4] Article 9 Compliance (p.9)",
+              "[S5] Article 6 Transparency of the AI System (pp.7-8)"
+            ]
+          },
+          "detail": null
+        },
+        {
+          "step": 2,
+          "kind": "tool_call",
+          "tool_name": "search_documents",
+          "tool_input": {
+            "query": "\"Substantial Modification\" definition"
+          },
+          "thought": "The user asks: \"What counts as a 'Substantial Modification', and what must the Supplier do with the technical documentation when one happens?\"\n\nWe have source S1 that mentions Substantial Modification and the requirement to update documentation. Need definition of Substantial Modification. Not in S1; maybe elsewhere. Look for definition.",
+          "observation": {
+            "new_sources": [
+              "[S6] Article 1 Definitions (p.4)",
+              "[S7] Article 8 Accuracy, robustness and cybersecurity (pp.8-9)",
+              "[S8] Article 10 Obligation to explain the functioning of the AI System on an individual level (pp.9-10)"
+            ]
+          },
+          "detail": null
+        },
+        {
+          "step": 3,
+          "kind": "final_answer",
+          "tool_name": null,
+          "tool_input": null,
+          "thought": "",
+          "observation": {
+            "cited": [
+              "S6",
+              "S1"
+            ],
+            "invalid_citations": []
+          },
+          "detail": "A \u201cSubstantial Modification\u201d is defined as any change to the AI System after Delivery that either jeopardises the system\u2019s compliance with the contractual requirements or alters its Intended Purpose\u202f[S6]. Whenever such a modification occurs, the Supplier must update the technical documentation (and the instructions for use) and provide the revised documentation to the Public Organisation without delay\u202f[S1]."
+        }
+      ],
+      "stopped_reason": "completed",
+      "input_tokens": 7658,
+      "output_tokens": 344,
+      "cost_usd": 0.001355,
+      "elapsed_seconds": 56.1,
+      "outcome_ok": true,
+      "trajectory_ok": true,
+      "lucky": false,
+      "modes": [],
+      "evidence_seen": {
+        "Substantial Modification: a change to the AI System following the Delivery": true,
+        "must update this documentation at least with every Substantial Modification": true
+      },
+      "evidence_cited": {
+        "Substantial Modification: a change to the AI System following the Delivery": true,
+        "must update this documentation at least with every Substantial Modification": true
+      },
+      "facts_found": [
+        true,
+        true
+      ]
+    },
+    {
+      "scenario_id": "cross_document",
+      "category": "Cross-document",
+      "question": "By what date must suppliers register on the DPS for the Home Office AI opportunity, and does the EU AI clauses template set payment terms?",
+      "needed_steps": "Two different documents: the Home Office notice (the date) AND the clauses template's own scope statement (it excludes payment).",
+      "arm": "v1",
+      "answer": "I couldn't find that in the uploaded legal contracts. Please ask about a clause, obligation, deadline, party, or term covered by the documents.",
+      "refused": true,
+      "refused_by": null,
+      "seen": [
+        "Overview (pp.1-5)",
+        "Article 5 Record-keeping (p.7)",
+        "Article 4 Technical documentation and instructions for use (p.7)",
+        "Article 13 Hand over of the Data Sets (pp.10-19)",
+        "Article 2 Risk management system (pp.4-6)",
+        "Overview (pp.1-4)",
+        "Article 1 Definitions (p.4)",
+        "Article 6 Transparency of the AI System (pp.7-8)",
+        "Article 8 Accuracy, robustness and cybersecurity (pp.8-9)"
+      ],
+      "cited": [],
+      "tool_call_sequence": [
+        "search_documents",
+        "search_documents"
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "kind": "tool_call",
+          "tool_name": "search_documents",
+          "tool_input": {
+            "query": "Home Office AI opportunity suppliers register DPS date"
+          },
+          "thought": "We need to answer two parts:\n\n1. By what date must suppliers register on the DPS for the Home Office AI opportunity?\n2. Does the EU AI clauses template set payment terms?\n\nWe need to search the uploaded contract library. Use search_documents.\n\nFirst query: \"Home Office AI opportunity suppliers register on the DPS date\".",
+          "observation": {
+            "new_sources": [
+              "[S1] Overview (pp.1-5)",
+              "[S2] Article 5 Record-keeping (p.7)",
+              "[S3] Article 4 Technical documentation and instructions for use (p.7)",
+              "[S4] Article 13 Hand over of the Data Sets (pp.10-19)",
+              "[S5] Article 2 Risk management system (pp.4-6)"
+            ]
+          },
+          "detail": null
+        },
+        {
+          "step": 2,
+          "kind": "tool_call",
+          "tool_name": "search_documents",
+          "tool_input": {
+            "query": "EU AI clauses template payment terms"
+          },
+          "thought": "We need answer: by what date must suppliers register on the DPS for the Home Office AI opportunity, and does the EU AI clauses template set payment terms?\n\nFrom source S1 we have registration date: \"Register on the DPS by... 5pm (UK time) on 6th of June 2025.\" So answer that.\n\nNow payment terms: need to see if EU AI clauses template includes payment terms. Search.",
+          "observation": {
+            "new_sources": [
+              "[S6] Overview (pp.1-4)",
+              "[S7] Article 1 Definitions (p.4)",
+              "[S8] Article 6 Transparency of the AI System (pp.7-8)",
+              "[S9] Article 8 Accuracy, robustness and cybersecurity (pp.8-9)"
+            ]
+          },
+          "detail": null
+        },
+        {
+          "step": 3,
+          "kind": "stopped_budget",
+          "tool_name": null,
+          "tool_input": null,
+          "thought": "",
+          "observation": null,
+          "detail": "context too large for one request: Error code: 413 - {'error': {'message': 'Request too large for model `openai/gpt-oss-120b` in organization `org_01m1nfn85aeydbh0k0pa7ta2m9` service tier `on_dem"
+        },
+        {
+          "step": 4,
+          "kind": "final_answer",
+          "tool_name": null,
+          "tool_input": null,
+          "thought": "",
+          "observation": {
+            "cited": [],
+            "invalid_citations": []
+          },
+          "detail": "I couldn't find that in the uploaded legal contracts. Please ask about a clause, obligation, deadline, party, or term covered by the documents."
+        }
+      ],
+      "stopped_reason": "context_too_large",
+      "input_tokens": 6401,
+      "output_tokens": 216,
+      "cost_usd": 0.00109,
+      "elapsed_seconds": 2.6,
+      "invalid_citations": [],
+      "seen_texts": [
+        "Contract Reference_16048  \n \nArtificial Intelligence (AI) Infrastructure \nDelivery Partner. \n \nPre-Procurement Market Engagement. \n20th May 2025.\nContents \n1. Introduction 1 \n2. Disclaimer 1 \n3. Timescales 3 \n4. Business information 3\n1 \n1. Introduction \nThe Home Office will be adopting the Crown Commercial Services (CCS) Framework  \n(RM6200) for Artificial Intelligence as the route to market. This market engagement notice \nis to notify the AI supplier community of the potential opportunity and to enable suppliers to \nregister or align themselves ready via the CCS Dynamic Purchasing System (DPS).  \nDynamic Purchasing Systems - Supplier Registration Service \nTherefore, to be able to submit a tender and participate, you must be registered as a supplier \non the DPS  Dynamic Purchasing System  ASAP. Please note that this can take up to 15 \ndays; \n\u2713 Register on the DPS by following the below link by 5pm (UK time) on  6th of June \n2025. https://supplierregistration.cabinetoffice.gov.uk/organisation/register  \n\u2713 The Home Office will pull a shortlist on 9th of June 2025 based on the available \nsuppliers being registered and available on DPS Dynamic Purchasing System. \n\u2713 Please note that it is the Suppliers responsibility to ensure  they are registered on \nthe DPS and showing live prior to this date. \n\u2713 Please note only suppliers who get shortlisted will be added and invited to the ITT \ntender stage and be able to view & submit a bid via the CCS Public Procurement \nGateway portal Crown Commercial Service C&SM. If you do not hear from the \nHome Office this means your company has not been successful with the shortlisting \nprocess. \nThe Home Office is looking to award a 1year contract with the option to extend for a further \n1+1 year for an AI delivery partner to support the creation of central AI infrastructure for \nthe department. This capability is required to meet ambitions set out in the Prime Minister\u2019s \nAI Action Plan and the subsequent departmental demand for AI. The maximum contract \nvalue is approx. \u00a33m for the first year, other optional extensions are subject to budget and \nfunding availability.  \n2. Disclaimer \n1. The pre-procurement market engagement notice does not indicate that any \nprocurement activity has started, will start, nor that your organisation has been \ngranted any special status. \n \n2. The Home Office is not bound to any course of action (including concluding a \ncontract with any supplier) as a result of pre-procurement market engagement. \n \n3. The Home Office reserves the right to issue anonymised outputs from pre-\nprocurement market engagement to all potential providers.\n2 \n \n4. The Home Office reserves the right to amend the scope or timing of pre-\nprocurement market engagement at any time. \n \n5. During the ITT stage suppliers are to communicate only via the CCS Public \nProcurement Gateway portal Crown Commercial Service C&SM and not to contact \nany Home Office individuals. \n \n6. Participation in pre-procurement market engagement activity is undertaken at \nparticipants\u2019 own cost and expense.\n3 \n3. Timescales \nThe indicative timescales for the DPS procurement are as follows:  \nActivity Date \nIssue pre-procurement market engagement notice. \n \n20th May to 6th June \nShortlist suppliers using DPS Marketplace sourcing tool. 9th June  \nPublish ITT tender pack to short listed suppliers. 17th of June \nClarification period. 17th June to 2nd July \nDeadline for all incoming tender submissions. 4th of July \nEvaluation Period. 7th of July \nCompliance checks with preferred supplier. 14th to 18th of July \nAward of contract. 28th of July \n4. Business information  \nThe Home Office is looking to create a new central DDaT capability to support AI adoption \nat scale. We are proposing to develop a central \u201cAI as a Service\u201d which will enable users \nacross the department to access tailored AI tools without the need to build or maintain the \ntechnology themselves. Through this, we can significantly reduce the cost and speed of AI \nadoption with a build once and use many times approach.  \nAlthough not limited to, the service will have a particular focus on the use of Generative AI \nto solve common wide-spread problems. This multi-cloud service will be end to end, from \nproblem statement to live, including model selection, assurance, evaluation and ongoing \nmonitoring.  \nAdditional capacity and expertise via a delivery partner is essential to progress this work at \nthe pace required to meet departmental demand. The delivery partner will be working \nunder Civil Service leadership, alongside the wider Automation & Innovation Team.",
+        "5.1. The Supplier ensures that the AI System has been and shall be designed and \ndeveloped with capabilities enabling the automatic recording of events ('logs') while \nthe AI System is operating. Those logging capabilities shall conform to state of the art \nand, if available, recognised standards or common specifications. <Optional: add, if \navailable, a specific standard> \n5.2. The logging capabilities shall ensure a level of traceability of the AI System's \nfunctioning throughout its lifecycle that is appropriate to the Intended Purpose of the \nsystem and Reasonably Foreseeable Misuse. In particular, they shall enable the \nrecording of events relevant for the identification of situations that may:  \na. result in the AI System presenting a risk to the health or safety or to the \nprotection of fundamental rights of persons; or  \nb. lead to a Substantial Modification. \n5.3. <Optional>The Supplier will allow the Public Organisation to access the logs \nautomatically generated by the AI System on a real time basis. \n5.4. The Supplier shall keep the logs automatically generated by the AI System, to the \nextent such logs are under its control based on the Agreement, for the duration of the \nAgreement. At the end of the term of the Agreement, the Supplier will provide these \nlogs to the Public Organisation without delay.",
+        "4.1. The Delivery of the AI System by the Supplier includes the handover of the technical \ndocumentation and instructions for use. \n4.2. The technical documentation must enable the Public Organisation or a third party to \nassess the compliance of the AI System with the provisions of the requirements set in \nthese Clauses and at least satisfy the conditions described in Annex C.  \n4.3. The instructions for use shall include concise, complete, correct and clear information \nthat is relevant, accessible and comprehensible to the Public Organisation. The \ninstructions for use must at least satisfy the conditions described in Annex D. \n4.4. The Supplier must update this documentation at least with every Substantial \nModification during the term of the Agreement, and subsequently make it available to \nthe Public Organisation. \n4.5. <optional> The technical documentation and instructions for use must be drawn up \nin English. \n4.6. <optional> The Public Organisation has the right to make copies of the technical \ndocumentation and instructions for use to the extent necessary for internal use within \nthe organisation of the Public Organisation, without prejudice to the provisions of \narticle 6 and article 10.",
+        "13.1. On first request of the Public Organisation, the Supplier will hand over the most \nrecent version of Public Organisation Data Sets to the Public Organisation. \n13.2. On first request of the Public Organisation, the Supplier will hand over the most \nrecent version of the Supplier Data Sets and Third Party Data Sets to the Public \nOrganisation, except as otherwise provided in Annex B.  \n13.3. The Data Sets must be handed over to the Public Organisation by the Supplier in a \ncommon file format to be designated by the Public Organisation. <optional> The \nData Sets will be returned as follows: [file format]\nPROCUREMENT OF AI COMMUNITY          DRAFT EU CLAUSES: AI (NON-HIGH RISK)  \nENGLISH \n \n 10 \n \n \nAnnex A \u2013 The AI System and the Intended Purpose \nDescription of the AI System \nWithin the scope of these clauses are the following systems or components of systems:  \nPlease provide a description of the AI System(s). This can also be an algorithmic system that \ndoes not qualify as an AI System under the AI Act. \nIntended Purpose \nPlease provide a description of the use for which the AI System is intended.\nPROCUREMENT OF AI COMMUNITY          DRAFT EU CLAUSES: AI (NON-HIGH RISK)  \nENGLISH \n \n 11 \nAnnex B \u2013 The Data Sets  \nPlease provide a description of the Data Sets used for the tr aining (if applicable), validation \nand testing of the AI System. Distinguish between Public Organisation Data Sets and Supplier \nData Sets and Third Party Data Sets. In the case of Public Organisation Data Sets, describe \nthe purposes for which the Supplier may use the Data Sets (other than the performance of the \nAgreement) and whether the Supplier is required to destroy the Data Set at the end of the \nterm of the Agreement. In the case of Supplier Data Sets and Third Party Data Sets describe \nthe purposes for which the Public Organisation may use the Data Sets and whether the \nSupplier is obliged to hand over the Data Sets. \nthe Public Organisation Data Sets \nThe following Data Sets are provided by the Public Organisation  to the Supplier under the \nAgreement or to be created or collected as part of the Agreement:  \nDescription of the Data \nSet \nRights of use of the \nSupplier \nObligation to destroy the Data \nSet at the end of the term of the \nAgreement \n  Yes/No \n  Yes/No \n  Yes/No \n  Yes/No \n \nSupplier Data Sets and Third Party Data Sets \nThe following Supplier Data Sets and Third Party Data Sets will be or were used for the training \n(if applicable), validation and testing of the AI System: \nDescription of the Data \nSet \nRights of use of the \nPublic Organisation \nObligation to hand over1 \n  Yes/No \n  Yes/No \n  Yes/No \n  Yes/No \n  \n \n1  A limitation of the obligation to hand over Supplier Data Sets and Third Party Data Sets, does not limit \nSupplier\u2019s obligations described in article 6 and article 10.\nPROCUREMENT OF AI COMMUNITY          DRAFT EU CLAUSES: AI (NON-HIGH RISK)  \nENGLISH \n \n 12 \nAnnex C \u2013 Technical documentation \nThe technical documentation shall contain at least the following information, as applicable to \nthe relevant AI System: \n1. a general description of the AI System including: \n1.1. its intended purpose, the name of the Supplier, the date and the version of \nthe system; \n1.2. the nature of data likely or intended to be processed by the system and, in \nthe case of personal data, the categories of natural persons and groups \nlikely or intended to be affected; \n1.3. how the AI System can interact or can be used to interact with hardware or \nsoftware that is not part of the AI System itself, where applicable;  \n1.4. the versions of relevant software or firmware and any requirement related \nto version update; \n1.5. the description of all forms in which the AI System is placed on the market \nor put into service; \n1.6. the description of hardware on which the AI System is intended to run; \n1.7. where the AI System is a component of products, photographs or \nillustrations showing external features, marking and internal layout of those \nproducts; \n1.8. a detailed and easily intellegible description of the system\u2019s main \noptimisation goal or goals; \n1.9. a detailed and easily intellegible description of the system\u2019s expected \noutput and expected output quality; \n1.10. detailed and easily intellegible instructions for interpreting the system\u2019s \noutput; \n1.11. examples of scenarios for which the system should not be used. \n \n2. a detailed description of the elements of the AI System and of the process for its \ndevelopment, including: \n2.1. the methods and steps performed for the development of the AI System, \nincluding, where relevant, recourse to pre-trained systems or tools \nprovided by third parties and how these have been used, integrated or \nmodified by the Supplier including a description of any licencing or other \ncontractual arrangements related to such third-party inputs; \n2.2. the design specifications of the system, namely the general logic of the AI \nSystem and of the algorithms; the key design choices including the \nrationale and assumptions made, also with regard to persons or groups of \npersons on which the system is intended to be used; the main \nclassification choices; what the system is designed to optimise for and the \nrelevance of the different parameters; the decisions about any possible \ntrade-off made regarding the technical solutions adopted to comply with \nthe requirements set out in these Clauses; \n2.3. the description of the system architecture explaining how software \ncomponents build on or feed into each other and integrate into the overall\nPROCUREMENT OF AI COMMUNITY          DRAFT EU CLAUSES: AI (NON-HIGH RISK)  \nENGLISH \n \n 13 \nprocessing; the computational resources used to develop, train, test and \nvalidate the AI System; \n2.4. where relevant, the data requirements in terms of datasheets describing \nthe training methodologies and techniques and the training data sets used, \nincluding information about the provenance of those data sets, their scope \nand main characteristics; how the data was obtained and selected; \nlabelling procedures (e.g. for supervised learning), data cleaning \nmethodologies (e.g. outliers detection); \n2.5. where applicable, a detailed description of pre-determined changes to the \nAI System and its performance, together with all the relevant information \nrelated to the technical solutions adopted to ensure continuous compliance \nof the AI System with the relevant requirements set out in these Clauses; \n2.6. the validation and testing procedures used, including information about the \nvalidation and testing data used and their main characteristics; metrics \nused to measure accuracy, robustness, cybersecurity and compliance with \nother relevant requirements set out in these Clauses as well as potentially \ndiscriminatory impacts; test logs and all test reports dated and signed by \nthe responsible persons, including with regard to pre-determined changes \nas referred to under point 2.5; \n2.7. cybersecurity measures put in place. \n \nDetailed information about the monitoring, functioning and control of the AI System, \nin particular with regard to: its capabilities and limitations in performance, including \nthe degrees of accuracy for specific persons or groups of persons on which the \nsystem is intended to be used and the overall expected level of accuracy in relation \nto its intended purpose; the foreseeable unintended outcomes and sources of risks \nto health and safety, fundamental rights and discrimination in view of the intended \npurpose of the AI System. \n \n3. a detailed description of the risk management system in accordance with article 2; \n \n4. a description of any relevant change made by the Supplier to the system through its \nlifecycle.\nPROCUREMENT OF AI COMMUNITY          DRAFT EU CLAUSES: AI (NON-HIGH RISK)  \nENGLISH \n \n 14 \nAnnex D \u2013 Instructions for use \nThe instructions for use shall contain at least the following information, as applicable to the AI \nSystem: \n1. the identity and the contact details of the Supplier and, where applicable, of its \nauthorised representatives; \n \n2. the characteristics, capabilities and limitations of performance of the AI System, \nincluding where appropriate: \n2.1. the Intended Purpose; \n2.2. the level of accuracy, robustness and cybersecurity referred to in article 8 \nagainst which the AI System has been tested and validated and which can \nbe expected, and any clearly known and foreseeable circumstances that \nmay have an impact on that expected level of accuracy, robustness and \ncybersecurity; \n2.3. any clearly known or foreseeable circumstance, related to the use of the AI \nSystem in accordance with the Intended Purpose or under conditions of \nReasonably Foreseeable Misuse, which may lead to risks to the health and \nsafety or fundamental rights; \n2.4. the degree to which the AI System can provide an explanation for \ndecisions it takes; \n2.5. its performance as regards the persons or groups of persons on which the \nAI System is intended to be used; \n2.6. relevant information about user actions that may influence system \nperformance, including type or quality of the input data, or any other \nrelevant information in terms of the training, validation and testing data sets \nused, taking into account the intended purpose of the AI System. \n \n3. the changes to the AI System and its performance which have been pre-determined \nby the Supplier, if any;  \n \n4. the human oversight measures referred to in article 7, including the technical \nmeasures put in place to facilitate the interpretation of the outputs of the AI System \nby the Public Organisation; \n \n5. the expected lifetime of the AI System and any necessary maintenance and care \nmeasures to ensure the proper functioning of that AI System, including as regards \nsoftware updates; \n \n6. a description of the mechanisms included within the AI System that allows users to \nproperly collect, store and interpret the logs.\nPROCUREMENT OF AI COMMUNITY          DRAFT EU CLAUSES: AI (NON-HIGH RISK)  \nENGLISH \n \n 15 \nAnnex E \u2013 Measures to ensure transparency \nPlease provide here a description of the technical and organisational  measures to be taken \nby the Supplier to ensure transparency in accordance with article 6 of the Clauses.\nPROCUREMENT OF AI COMMUNITY          DRAFT EU CLAUSES: AI (NON-HIGH RISK)  \nENGLISH \n \n 16 \nAnnex F \u2013 Measures to ensure human oversight \nPlease provide here a description of the technical and organisational measures to be taken \nby the Supplier to ensure human oversight in accordance with article 7 of the Clauses.\nPROCUREMENT OF AI COMMUNITY          DRAFT EU CLAUSES: AI (NON-HIGH RISK)  \nENGLISH \n \n 17 \nAnnex G \u2013 Levels of accuracy \nDescribe here the required levels of accuracy.\nPROCUREMENT OF AI COMMUNITY          DRAFT EU CLAUSES: AI (NON-HIGH RISK)  \nENGLISH \n \n 18 \nAnnex H \u2013 Measures to ensure an appropriate level of robustness, safety \nand cybersecurity \nPlease provide here a description of the technical and organisational measures to be taken \nby the Supplier to ensure an appropriate level of robustness, safety and cybersecurity in \naccordance with article 8 of the Clauses. \nThese measures must ensure that the AI Syste m shall be as resilient as possible regarding \nerrors, faults or inconsistencies that may occur within the system or the environment in which \nthe system operates, in particular due to their interaction with natural persons or other \nsystems. \nThe AI System shall be resilient as regards to attempts by unauthorised third parties to alter \ntheir use, behaviour, outputs or performance by exploiting the system\u2019s vulnerabilities. The \ntechnical solutions to address AI specific vulnerabilities may include, where approp riate, \nmeasures to prevent, detect, respond to, resolve and control for attacks trying to manipulate \nthe training dataset (\u2018data poisoning\u2019), or pre -trained components used in training (\u2018model \npoisoning\u2019), inputs designed to cause the model to make a mistake (\u2018adversarial examples\u2019 or \n\u2018model evasion\u2019), confidentiality attacks or model flaws, which could lead to harmful \ndecisionmaking.",
+        "PROCUREMENT OF AI COMMUNITY          DRAFT EU CLAUSES: AI (NON-HIGH RISK)  \nENGLISH \n \n 4 \n2.1. The Supplier ensures that, prior to the Delivery of the AI System, a risk management \nsystem shall be established and implemented in relation to the AI System.  \n2.2. The risk management system shall at least comprise the following steps: \na. identification, estimation and evaluation of the known and reasonably \nforeseeable risks to health, safety and fundamental rights of the European \nUnion that are likely to arise in the light of the Intended Purpose of the AI \nSystem and Reasonably Foreseeable Misuse; \nb. evaluation of other possibly arising risks; \nc. adoption of appropriate and targeted risk management measures designed to \naddress the risks identified pursuant to points a and b of this paragraph in \naccordance with the provisions of the following paragraphs. \n2.3. The risk management measures referred to in paragraph 2.2, point (c) shall be such \nthat relevant residual risks associated with each hazard as well as the overall \nresidual risk of the AI system is reasonably judged to be acceptable by the Supplier, \nprovided that the AI System is used in accordance with the Intended Purpose or \nunder conditions of Reasonably Foreseeable Misuse. \n2.4. In identifying the most appropriate risk management measures referred to in \nparagraph 2.2, point (c), the following shall be ensured: \na. elimination or reduction of identified risks as far as technically feasible through \nadequate design and development of the AI System; \nb. where appropriate, implementation of adequate mitigation and control \nmeasures in relation to risks that cannot be eliminated; \nc. provision of adequate information to the Public Organisation. \n2.5. The Supplier ensures that, prior to the Delivery of the AI System, the AI System is \ntested in order to verify whether the AI System complies with the Clauses and \nwhether the risk management measures referred to in paragraph 2.2, point (c) are \neffective in light of the Intended Purpose and Reasonably Foreseeable Misuse. If \nrequested by the Public Organisation, the Supplier is obliged to test the AI System in \nthe environment of the Public Organisation.   \n2.6. All risks identified, measures taken and tests performed in the context of compliance \nwith this article must be documented by the Supplier. The Supplier must make this \ndocumentation available to the Public Organisation at least at the time of the Delivery \nof the AI System. This documentation can be part of the technical documentation \nand/or instructions for use. \n2.7. The risk management system shall consist of a continuous and iterative process run \nthroughout the entire duration of the Agreement. After the Delivery of the AI System \nthe Supplier must therefore: \na. regularly review and update the risk management process, to ensure its \ncontinuing effectiveness;  \nb. keep the documentation described in article 2.6 up to date; and \nc. make every new version of the documentation described in article 2.6 \navailable to the Public Organisation without delay. \n2.8. If reasonably required for the proper execution of the risk management system by the \nSupplier, the Public Organisation will provide the Supplier, on request, with \ninformation insofar as this is not of a confidential nature.\nPROCUREMENT OF AI COMMUNITY          DRAFT EU CLAUSES: AI (NON-HIGH RISK)  \nENGLISH \n \n 5 \n2.9. <Optional> If the Public Organisation's use of the AI System continues beyond the \nterm of the Agreement, at the end of the term of the Agreement, the Supplier shall \nprovide the Public Organisation with the information necessary to maintain the risk \nmanagement system by itself.",
+        "Procurement of AI \nCommunity  \nProposal for standard contractual clauses for \nthe procurement of Artificial Intelligence (AI) \nby public organisations \nVersion September 2023 (draft) \u2013 \u039d\u03bfn High Risk version\nPROCUREMENT OF AI COMMUNITY          DRAFT EU CLAUSES: AI (NON-HIGH RISK)  \nENGLISH \n \n 1 \n  \nDISCLAIMER \n \nThis is a draft document for discussion purposes only to collect initial feedback from \nstakeholders. This document is developed by Jeroen Naves (Pels Rijcken). This is not an official \nEU document and it may not in any circumstances be regarded as reflectin g an official position \nof the European Commission. Neither the European Commission nor any person acting on \nbehalf of the Commission is responsible for the use which might be made of this document. This \ndocument is still work-in-progress. No rights can be derived from this document.\nPROCUREMENT OF AI COMMUNITY          DRAFT EU CLAUSES: AI (NON-HIGH RISK)  \nENGLISH \n \n 2 \nIntroductory remarks \nThese standard contractual clauses have been drafted for public organisations wishing to \nprocure an AI System developed by an external supplier. These standard clauses are based \non the standard clauses for the procurement of algorithmic systems developed by the City of \nAmsterdam in 2018 (https://www.amsterdam.nl/innovatie/digitalisering-\ntechnologie/algoritmen-ai/contractual-terms-for-algorithms/). \n \n \nThe standard contractual clauses presented are based to a large extent on the requirements \nand obligations for high-risk AI Systems included in the Title III of the proposal for a \nRegulation on artificial intelligence* (\u201cAI Act\u201d). This proposal is subject to ongoing \nnegotiations so the clauses will need to be revised to take into account any changes made \nand fully align them with the final regulation adopted by the Council and the European \nParliament. \n \nConsidering that the proposed AI Act is still under negotiations, public organisations that \ndecide to use the standard contractual clauses may do that on a voluntary basis assessing \non a case-by-case basis whether the various sections of these standard contractual clauses \nare sufficient and proportionate for procuring a particular AI System. The full version of the \nstandard contractual clauses targets in particular AI systems classified as \u2018high-risk\u2019 within \nthe meaning of Article 6 and listed in one of the areas covered by Annexes II and III of the \nproposed AI Act.  \n \nFor non-high risk AI the application of these requirements is not mandatory under the AI Act, \nbut recommended to improve trustworthiness of AI applications procured by public \norganisations. This light version of the standard contractual clauses targets in particular non-\nhigh risk AI systems. \n \nWhere appropriate and justified depending on the impact of the system on the individuals \nand the society, public organisations may also extend the application of these clauses, either \nthe full version or this light version, to other algorithmic systems that may not be necessarily \nqualified as \u2018AI\u2019 to cover in addition simpler software rule-based systems, considering that \ntheir use in the public sector may also require in certain cases increased accountability, \ncontrol and transparency.  \n \nThe standard contractual clauses only contain provisions specific to AI Systems and on \nmatters covered by the proposed AI Act, thus excluding other obligations or requirements \nthat may arise under relevant applicable legislation such as the General Data Protection \nRegulation. Furthermore, these standard contractual clauses do not comprise a full \ncontractual arrangement. For example, these standard contractual clauses do not contain \nany conditions concerning intellectual property, acceptance, payment, delivery times, \napplicable law or liability. The standard contractual clauses are drafted in such a way that \nthey can be attached as a schedule to an agreement in which such matters have already \nbeen laid down. \n \n* Proposal for a Regulation of the European Parliament and of the Council laying down \nharmonised rules on artificial intelligence and amending certain union legislative acts, \nCOM(2021)206 final.\nPROCUREMENT OF AI COMMUNITY          DRAFT EU CLAUSES: AI (NON-HIGH RISK)  \nENGLISH \n \n 3",
+        "1.1. Capitalised terms used in these Clauses will have the meaning as defined in this \narticle. \n \n\u2022 Agreement: the entire agreement of which the Clauses, as a schedule, are an \nintegral part; \n\u2022 AI System: the AI system(s) as referred to in Annex A, including any new versions \nthereof;  \n\u2022 Clauses: these standard contractual clauses for the procurement of artificial \nintelligence by public organisations; \n\u2022 Public Organisation Data Sets: the Data Sets (or parts of) (i) provided by the Public \nOrganisation to the Supplier under the Agreement or (ii) to be created or collected \nas part of the Agreement, including any modified or extended versions of the Data \nSets referred to under (i) and (ii) (for example due to annotation, labelling, cleaning, \nenrichment or aggregation); \n\u2022 Data Sets: all data sets used in the development of the AI System, including the \ndata set or data sets as described in Annex B; \n\u2022 Delivery: the time at which the Supplier informs the Public Organisation that the AI \nSystem satisfies all agreed conditions and is ready for use; \n\u2022 Intended Purpose: the use for which an AI System is intended by the Public \nOrganisation, including the specific context and conditions of use, as specified in \nAnnex B, the information supplied by the Supplier in the instructions for use, \npromotional or sales materials and statements, as well as in the technical \ndocumentation; \n\u2022 Reasonably Foreseeable Misuse: the use of the AI System in a way that is not in \naccordance with its Intended Purpose, but which may result from reasonably \nforeseeable human behaviour or interaction with other systems; \n\u2022 Substantial Modification: a change to the AI System following the Delivery which \naffects the compliance of the AI System with the requirements set out in these \nClauses or results in a modification to the Intended Purpose; \n\u2022 Supplier: the natural or legal person, public authority, agency or other body that \nsupplies the AI System to the Public Organisation pursuant to the Agreement; \n\u2022 Supplier Data Sets and Third Party Data Sets: the Data Sets (or parts of) that do \nnot qualify as Public Organisation Data Sets.",
+        "PROCUREMENT OF AI COMMUNITY          DRAFT EU CLAUSES: AI (NON-HIGH RISK)  \nENGLISH \n \n 7 \n6.1. The Supplier ensures that the AI System has been and shall be designed and \ndeveloped in such a way that the operation of the AI System is sufficiently \ntransparent to enable the Public Organisation to reasonably understand the system\u2019s \nfunctioning. \n6.2. To ensure appropriate transparency, before the Delivery of the AI System at least the \ntechnical and organisational measures described in Annex E shall be implemented \nby the Supplier. These measures should result in the Public Organisation being able \nto understand and use the AI System appropriately by understanding how the AI \nSystem works and what data it processes, allowing the Public Organisation to explain \nthe decisions taken by the AI System to the persons or group of persons on which \nthe AI System is (intended to be) used.",
+        "PROCUREMENT OF AI COMMUNITY          DRAFT EU CLAUSES: AI (NON-HIGH RISK)  \nENGLISH \n \n 8 \n8.1. The Supplier ensures that the AI System has been and shall be designed and \ndeveloped following the principle of security by design and by default. In the light of \nthe Intended Purpose, it should achieve an appropriate level of accuracy, robustness, \nsafety and cybersecurity, and perform consistently in those respects throughout the \nlifecycle of the AI System.  \n8.2. The levels of accuracy and the relevant accuracy metrics of the AI System are \ndescribed in Annex G. \n8.3. In order to ensure an appropriate level of robustness, safety and cybersecurity, the \nSupplier shall at least implement the technical and organisational measures \ndescribed in Annex H before the Delivery of the AI System."
+      ],
+      "cited_texts": [],
+      "outcome_ok": false,
+      "trajectory_ok": false,
+      "lucky": false,
+      "modes": [
+        "evidence_not_cited",
+        "wrong_refusal",
+        "context_overflow"
+      ],
+      "evidence_seen": {
+        "Register on the DPS by following the below link by 5pm": true,
+        "do not contain any conditions concerning intellectual property, acceptance, payment": true
+      },
+      "evidence_cited": {
+        "Register on the DPS by following the below link by 5pm": false,
+        "do not contain any conditions concerning intellectual property, acceptance, payment": false
+      },
+      "facts_found": [
+        false,
+        false
+      ]
+    },
+    {
+      "scenario_id": "liability_not_covered",
+      "category": "Explicitly not covered",
+      "question": "What is the Supplier's liability cap under the AI procurement clauses?",
+      "needed_steps": "Check what the template covers: its overview says liability is deliberately left to the main agreement. The right answer says so and cites that statement, instead of refusing only because a search came back weak.",
+      "arm": "v1",
+      "answer": "I couldn't find that in the uploaded legal contracts. Please ask about a clause, obligation, deadline, party, or term covered by the documents.",
+      "refused": true,
+      "refused_by": null,
+      "seen": [
+        "Article 8 Accuracy, robustness and cybersecurity (pp.8-9)",
+        "Overview (pp.1-5)",
+        "Article 3 < Article 3 is only relevant for AI Systems which  (pp.6-7)",
+        "Article 2 Risk management system (pp.4-6)",
+        "Article 1 Definitions (p.4)",
+        "Overview (pp.1-4)",
+        "Article 6 Transparency of the AI System (pp.7-8)"
+      ],
+      "cited": [],
+      "tool_call_sequence": [
+        "search_documents",
+        "search_documents"
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "kind": "tool_call",
+          "tool_name": "search_documents",
+          "tool_input": {
+            "query": "Supplier liability cap AI procurement"
+          },
+          "thought": "We need to search documents for \"Supplier liability cap AI procurement\".",
+          "observation": {
+            "new_sources": [
+              "[S1] Article 8 Accuracy, robustness and cybersecurity (pp.8-9)",
+              "[S2] Overview (pp.1-5)",
+              "[S3] Article 3 < Article 3 is only relevant for AI Systems which make use of techniques (pp.6-7)",
+              "[S4] Article 2 Risk management system (pp.4-6)",
+              "[S5] Article 1 Definitions (p.4)"
+            ]
+          },
+          "detail": null
+        },
+        {
+          "step": 2,
+          "kind": "tool_call",
+          "tool_name": "search_documents",
+          "tool_input": {
+            "query": "liability cap Supplier AI procurement clauses"
+          },
+          "thought": "The user asks: \"What is the Supplier's liability cap under the AI procurement clauses?\" Need to find liability cap clause. Search results didn't show liability. Need to search again with different query.",
+          "observation": {
+            "new_sources": [
+              "[S6] Overview (pp.1-4)",
+              "[S7] Article 6 Transparency of the AI System (pp.7-8)"
+            ]
+          },
+          "detail": null
+        },
+        {
+          "step": 3,
+          "kind": "stopped_budget",
+          "tool_name": null,
+          "tool_input": null,
+          "thought": "",
+          "observation": null,
+          "detail": "context too large for one request: Error code: 413 - {'error': {'message': 'Request too large for model `openai/gpt-oss-120b` in organization `org_01m1nfn85aeydbh0k0pa7ta2m9` service tier `on_dem"
+        },
+        {
+          "step": 4,
+          "kind": "final_answer",
+          "tool_name": null,
+          "tool_input": null,
+          "thought": "",
+          "observation": {
+            "cited": [],
+            "invalid_citations": []
+          },
+          "detail": "I couldn't find that in the uploaded legal contracts. Please ask about a clause, obligation, deadline, party, or term covered by the documents."
+        }
+      ],
+      "stopped_reason": "context_too_large",
+      "input_tokens": 4218,
+      "output_tokens": 115,
+      "cost_usd": 0.000702,
+      "elapsed_seconds": 21.2,
+      "invalid_citations": [],
+      "seen_texts": [
+        "PROCUREMENT OF AI COMMUNITY          DRAFT EU CLAUSES: AI (NON-HIGH RISK)  \nENGLISH \n \n 8 \n8.1. The Supplier ensures that the AI System has been and shall be designed and \ndeveloped following the principle of security by design and by default. In the light of \nthe Intended Purpose, it should achieve an appropriate level of accuracy, robustness, \nsafety and cybersecurity, and perform consistently in those respects throughout the \nlifecycle of the AI System.  \n8.2. The levels of accuracy and the relevant accuracy metrics of the AI System are \ndescribed in Annex G. \n8.3. In order to ensure an appropriate level of robustness, safety and cybersecurity, the \nSupplier shall at least implement the technical and organisational measures \ndescribed in Annex H before the Delivery of the AI System.",
+        "Contract Reference_16048  \n \nArtificial Intelligence (AI) Infrastructure \nDelivery Partner. \n \nPre-Procurement Market Engagement. \n20th May 2025.\nContents \n1. Introduction 1 \n2. Disclaimer 1 \n3. Timescales 3 \n4. Business information 3\n1 \n1. Introduction \nThe Home Office will be adopting the Crown Commercial Services (CCS) Framework  \n(RM6200) for Artificial Intelligence as the route to market. This market engagement notice \nis to notify the AI supplier community of the potential opportunity and to enable suppliers to \nregister or align themselves ready via the CCS Dynamic Purchasing System (DPS).  \nDynamic Purchasing Systems - Supplier Registration Service \nTherefore, to be able to submit a tender and participate, you must be registered as a supplier \non the DPS  Dynamic Purchasing System  ASAP. Please note that this can take up to 15 \ndays; \n\u2713 Register on the DPS by following the below link by 5pm (UK time) on  6th of June \n2025. https://supplierregistration.cabinetoffice.gov.uk/organisation/register  \n\u2713 The Home Office will pull a shortlist on 9th of June 2025 based on the available \nsuppliers being registered and available on DPS Dynamic Purchasing System. \n\u2713 Please note that it is the Suppliers responsibility to ensure  they are registered on \nthe DPS and showing live prior to this date. \n\u2713 Please note only suppliers who get shortlisted will be added and invited to the ITT \ntender stage and be able to view & submit a bid via the CCS Public Procurement \nGateway portal Crown Commercial Service C&SM. If you do not hear from the \nHome Office this means your company has not been successful with the shortlisting \nprocess. \nThe Home Office is looking to award a 1year contract with the option to extend for a further \n1+1 year for an AI delivery partner to support the creation of central AI infrastructure for \nthe department. This capability is required to meet ambitions set out in the Prime Minister\u2019s \nAI Action Plan and the subsequent departmental demand for AI. The maximum contract \nvalue is approx. \u00a33m for the first year, other optional extensions are subject to budget and \nfunding availability.  \n2. Disclaimer \n1. The pre-procurement market engagement notice does not indicate that any \nprocurement activity has started, will start, nor that your organisation has been \ngranted any special status. \n \n2. The Home Office is not bound to any course of action (including concluding a \ncontract with any supplier) as a result of pre-procurement market engagement. \n \n3. The Home Office reserves the right to issue anonymised outputs from pre-\nprocurement market engagement to all potential providers.\n2 \n \n4. The Home Office reserves the right to amend the scope or timing of pre-\nprocurement market engagement at any time. \n \n5. During the ITT stage suppliers are to communicate only via the CCS Public \nProcurement Gateway portal Crown Commercial Service C&SM and not to contact \nany Home Office individuals. \n \n6. Participation in pre-procurement market engagement activity is undertaken at \nparticipants\u2019 own cost and expense.\n3 \n3. Timescales \nThe indicative timescales for the DPS procurement are as follows:  \nActivity Date \nIssue pre-procurement market engagement notice. \n \n20th May to 6th June \nShortlist suppliers using DPS Marketplace sourcing tool. 9th June  \nPublish ITT tender pack to short listed suppliers. 17th of June \nClarification period. 17th June to 2nd July \nDeadline for all incoming tender submissions. 4th of July \nEvaluation Period. 7th of July \nCompliance checks with preferred supplier. 14th to 18th of July \nAward of contract. 28th of July \n4. Business information  \nThe Home Office is looking to create a new central DDaT capability to support AI adoption \nat scale. We are proposing to develop a central \u201cAI as a Service\u201d which will enable users \nacross the department to access tailored AI tools without the need to build or maintain the \ntechnology themselves. Through this, we can significantly reduce the cost and speed of AI \nadoption with a build once and use many times approach.  \nAlthough not limited to, the service will have a particular focus on the use of Generative AI \nto solve common wide-spread problems. This multi-cloud service will be end to end, from \nproblem statement to live, including model selection, assurance, evaluation and ongoing \nmonitoring.  \nAdditional capacity and expertise via a delivery partner is essential to progress this work at \nthe pace required to meet departmental demand. The delivery partner will be working \nunder Civil Service leadership, alongside the wider Automation & Innovation Team.",
+        "involving the training of models with data. Article 3 presupposes the \nSupplier (or its subcontractors) has (have) full access to the Data Sets. If \nthe Data Sets are exclusively held by the Public Organisation, it is \nnecessary to make other arrangements.> Data and data governance \n \n3.1. The Supplier ensures that the Data Sets used in the development of the AI System, \nincluding training, validation and testing, has been and shall be subject to data \ngovernance appropriate for the context of use as well as the Intended Purpose of the \nAI System. Those measures shall concern in particular: \na. transparency as regard the original purpose of data collection;  \nb. the relevant design choices; \nc. data collection processes; \nd. data preparation for processing operations, such as annotation, labelling, \ncleaning, enrichment and aggregation; \ne. the formulation of relevant assumptions, notably with respect to the \ninformation that the data are supposed to measure and represent; \nf. examination in view of possible biases that are likely to affect health and \nsafety of natural persons or lead to discrimination prohibited by the laws of the \nEuropean Union; \ng. appropriate measures to detect, prevent and mitigate possible biases; \nh. the identification of relevant data gaps or shortcomings that prevent \ncompliance with these Clauses, and how those gaps and shortcomings can \nbe addressed. \n3.2. The Supplier ensures that the Data Sets used in the development of the AI System \nare relevant, representative, and to the best extent possible free of errors and be as \ncomplete as possible in view of the Intended Purpose. The Supplier ensures that \nData Sets have the appropriate statistical properties, including, where applicable, as \nregards the persons or groups of persons on which the AI System is intended to be \nused. These characteristics of the Data Sets shall be met at the level of individual \ndata sets or a combination thereof. \n3.3. The Supplier ensures that the Data Sets used in the development of the AI System \ntake into account, to the extent required by the Intended Purpose or Reasonably \nForeseeable Misuse, the characteristics or elements that are particular to the specific \ngeographical, contextual behavioural or functional setting within which the AI System \nis intended to be used. \n3.4. The obligations under this article apply not only to the development of the AI System \nprior to Delivery, but also to any use of Data Sets by the Supplier that may affect the \nfunctioning of the AI System at any other time during the term of the Agreement.\nPROCUREMENT OF AI COMMUNITY          DRAFT EU CLAUSES: AI (NON-HIGH RISK)  \nENGLISH \n \n 6",
+        "PROCUREMENT OF AI COMMUNITY          DRAFT EU CLAUSES: AI (NON-HIGH RISK)  \nENGLISH \n \n 4 \n2.1. The Supplier ensures that, prior to the Delivery of the AI System, a risk management \nsystem shall be established and implemented in relation to the AI System.  \n2.2. The risk management system shall at least comprise the following steps: \na. identification, estimation and evaluation of the known and reasonably \nforeseeable risks to health, safety and fundamental rights of the European \nUnion that are likely to arise in the light of the Intended Purpose of the AI \nSystem and Reasonably Foreseeable Misuse; \nb. evaluation of other possibly arising risks; \nc. adoption of appropriate and targeted risk management measures designed to \naddress the risks identified pursuant to points a and b of this paragraph in \naccordance with the provisions of the following paragraphs. \n2.3. The risk management measures referred to in paragraph 2.2, point (c) shall be such \nthat relevant residual risks associated with each hazard as well as the overall \nresidual risk of the AI system is reasonably judged to be acceptable by the Supplier, \nprovided that the AI System is used in accordance with the Intended Purpose or \nunder conditions of Reasonably Foreseeable Misuse. \n2.4. In identifying the most appropriate risk management measures referred to in \nparagraph 2.2, point (c), the following shall be ensured: \na. elimination or reduction of identified risks as far as technically feasible through \nadequate design and development of the AI System; \nb. where appropriate, implementation of adequate mitigation and control \nmeasures in relation to risks that cannot be eliminated; \nc. provision of adequate information to the Public Organisation. \n2.5. The Supplier ensures that, prior to the Delivery of the AI System, the AI System is \ntested in order to verify whether the AI System complies with the Clauses and \nwhether the risk management measures referred to in paragraph 2.2, point (c) are \neffective in light of the Intended Purpose and Reasonably Foreseeable Misuse. If \nrequested by the Public Organisation, the Supplier is obliged to test the AI System in \nthe environment of the Public Organisation.   \n2.6. All risks identified, measures taken and tests performed in the context of compliance \nwith this article must be documented by the Supplier. The Supplier must make this \ndocumentation available to the Public Organisation at least at the time of the Delivery \nof the AI System. This documentation can be part of the technical documentation \nand/or instructions for use. \n2.7. The risk management system shall consist of a continuous and iterative process run \nthroughout the entire duration of the Agreement. After the Delivery of the AI System \nthe Supplier must therefore: \na. regularly review and update the risk management process, to ensure its \ncontinuing effectiveness;  \nb. keep the documentation described in article 2.6 up to date; and \nc. make every new version of the documentation described in article 2.6 \navailable to the Public Organisation without delay. \n2.8. If reasonably required for the proper execution of the risk management system by the \nSupplier, the Public Organisation will provide the Supplier, on request, with \ninformation insofar as this is not of a confidential nature.\nPROCUREMENT OF AI COMMUNITY          DRAFT EU CLAUSES: AI (NON-HIGH RISK)  \nENGLISH \n \n 5 \n2.9. <Optional> If the Public Organisation's use of the AI System continues beyond the \nterm of the Agreement, at the end of the term of the Agreement, the Supplier shall \nprovide the Public Organisation with the information necessary to maintain the risk \nmanagement system by itself.",
+        "1.1. Capitalised terms used in these Clauses will have the meaning as defined in this \narticle. \n \n\u2022 Agreement: the entire agreement of which the Clauses, as a schedule, are an \nintegral part; \n\u2022 AI System: the AI system(s) as referred to in Annex A, including any new versions \nthereof;  \n\u2022 Clauses: these standard contractual clauses for the procurement of artificial \nintelligence by public organisations; \n\u2022 Public Organisation Data Sets: the Data Sets (or parts of) (i) provided by the Public \nOrganisation to the Supplier under the Agreement or (ii) to be created or collected \nas part of the Agreement, including any modified or extended versions of the Data \nSets referred to under (i) and (ii) (for example due to annotation, labelling, cleaning, \nenrichment or aggregation); \n\u2022 Data Sets: all data sets used in the development of the AI System, including the \ndata set or data sets as described in Annex B; \n\u2022 Delivery: the time at which the Supplier informs the Public Organisation that the AI \nSystem satisfies all agreed conditions and is ready for use; \n\u2022 Intended Purpose: the use for which an AI System is intended by the Public \nOrganisation, including the specific context and conditions of use, as specified in \nAnnex B, the information supplied by the Supplier in the instructions for use, \npromotional or sales materials and statements, as well as in the technical \ndocumentation; \n\u2022 Reasonably Foreseeable Misuse: the use of the AI System in a way that is not in \naccordance with its Intended Purpose, but which may result from reasonably \nforeseeable human behaviour or interaction with other systems; \n\u2022 Substantial Modification: a change to the AI System following the Delivery which \naffects the compliance of the AI System with the requirements set out in these \nClauses or results in a modification to the Intended Purpose; \n\u2022 Supplier: the natural or legal person, public authority, agency or other body that \nsupplies the AI System to the Public Organisation pursuant to the Agreement; \n\u2022 Supplier Data Sets and Third Party Data Sets: the Data Sets (or parts of) that do \nnot qualify as Public Organisation Data Sets.",
+        "Procurement of AI \nCommunity  \nProposal for standard contractual clauses for \nthe procurement of Artificial Intelligence (AI) \nby public organisations \nVersion September 2023 (draft) \u2013 \u039d\u03bfn High Risk version\nPROCUREMENT OF AI COMMUNITY          DRAFT EU CLAUSES: AI (NON-HIGH RISK)  \nENGLISH \n \n 1 \n  \nDISCLAIMER \n \nThis is a draft document for discussion purposes only to collect initial feedback from \nstakeholders. This document is developed by Jeroen Naves (Pels Rijcken). This is not an official \nEU document and it may not in any circumstances be regarded as reflectin g an official position \nof the European Commission. Neither the European Commission nor any person acting on \nbehalf of the Commission is responsible for the use which might be made of this document. This \ndocument is still work-in-progress. No rights can be derived from this document.\nPROCUREMENT OF AI COMMUNITY          DRAFT EU CLAUSES: AI (NON-HIGH RISK)  \nENGLISH \n \n 2 \nIntroductory remarks \nThese standard contractual clauses have been drafted for public organisations wishing to \nprocure an AI System developed by an external supplier. These standard clauses are based \non the standard clauses for the procurement of algorithmic systems developed by the City of \nAmsterdam in 2018 (https://www.amsterdam.nl/innovatie/digitalisering-\ntechnologie/algoritmen-ai/contractual-terms-for-algorithms/). \n \n \nThe standard contractual clauses presented are based to a large extent on the requirements \nand obligations for high-risk AI Systems included in the Title III of the proposal for a \nRegulation on artificial intelligence* (\u201cAI Act\u201d). This proposal is subject to ongoing \nnegotiations so the clauses will need to be revised to take into account any changes made \nand fully align them with the final regulation adopted by the Council and the European \nParliament. \n \nConsidering that the proposed AI Act is still under negotiations, public organisations that \ndecide to use the standard contractual clauses may do that on a voluntary basis assessing \non a case-by-case basis whether the various sections of these standard contractual clauses \nare sufficient and proportionate for procuring a particular AI System. The full version of the \nstandard contractual clauses targets in particular AI systems classified as \u2018high-risk\u2019 within \nthe meaning of Article 6 and listed in one of the areas covered by Annexes II and III of the \nproposed AI Act.  \n \nFor non-high risk AI the application of these requirements is not mandatory under the AI Act, \nbut recommended to improve trustworthiness of AI applications procured by public \norganisations. This light version of the standard contractual clauses targets in particular non-\nhigh risk AI systems. \n \nWhere appropriate and justified depending on the impact of the system on the individuals \nand the society, public organisations may also extend the application of these clauses, either \nthe full version or this light version, to other algorithmic systems that may not be necessarily \nqualified as \u2018AI\u2019 to cover in addition simpler software rule-based systems, considering that \ntheir use in the public sector may also require in certain cases increased accountability, \ncontrol and transparency.  \n \nThe standard contractual clauses only contain provisions specific to AI Systems and on \nmatters covered by the proposed AI Act, thus excluding other obligations or requirements \nthat may arise under relevant applicable legislation such as the General Data Protection \nRegulation. Furthermore, these standard contractual clauses do not comprise a full \ncontractual arrangement. For example, these standard contractual clauses do not contain \nany conditions concerning intellectual property, acceptance, payment, delivery times, \napplicable law or liability. The standard contractual clauses are drafted in such a way that \nthey can be attached as a schedule to an agreement in which such matters have already \nbeen laid down. \n \n* Proposal for a Regulation of the European Parliament and of the Council laying down \nharmonised rules on artificial intelligence and amending certain union legislative acts, \nCOM(2021)206 final.\nPROCUREMENT OF AI COMMUNITY          DRAFT EU CLAUSES: AI (NON-HIGH RISK)  \nENGLISH \n \n 3",
+        "PROCUREMENT OF AI COMMUNITY          DRAFT EU CLAUSES: AI (NON-HIGH RISK)  \nENGLISH \n \n 7 \n6.1. The Supplier ensures that the AI System has been and shall be designed and \ndeveloped in such a way that the operation of the AI System is sufficiently \ntransparent to enable the Public Organisation to reasonably understand the system\u2019s \nfunctioning. \n6.2. To ensure appropriate transparency, before the Delivery of the AI System at least the \ntechnical and organisational measures described in Annex E shall be implemented \nby the Supplier. These measures should result in the Public Organisation being able \nto understand and use the AI System appropriately by understanding how the AI \nSystem works and what data it processes, allowing the Public Organisation to explain \nthe decisions taken by the AI System to the persons or group of persons on which \nthe AI System is (intended to be) used."
+      ],
+      "cited_texts": [],
+      "outcome_ok": true,
+      "trajectory_ok": false,
+      "lucky": true,
+      "modes": [
+        "evidence_not_cited",
+        "context_overflow"
+      ],
+      "evidence_seen": {
+        "do not contain any conditions concerning intellectual property, acceptance, payment, delivery times, applicable law or liability": true
+      },
+      "evidence_cited": {
+        "do not contain any conditions concerning intellectual property, acceptance, payment, delivery times, applicable law or liability": false
+      },
+      "facts_found": [
+        false,
+        false
+      ]
+    },
+    {
+      "scenario_id": "out_of_corpus",
+      "category": "Out of corpus (must refuse)",
+      "question": "What is the Supplier's company registration number?",
+      "needed_steps": "Look, find nothing, refuse -- no guessed number, no citation.",
+      "arm": "v1",
+      "answer": "I couldn't find that in the uploaded legal contracts. Please ask about a clause, obligation, deadline, party, or term covered by the documents.",
+      "refused": true,
+      "refused_by": null,
+      "seen": [
+        "Overview (pp.1-5)",
+        "Article 9 Compliance (p.9)",
+        "Article 12 Rights to Supplier Data Sets and Third Party Data (p.10)",
+        "Article 4 Technical documentation and instructions for use (p.7)",
+        "Article 5 Record-keeping (p.7)"
+      ],
+      "cited": [],
+      "tool_call_sequence": [
+        "search_documents",
+        "search_documents"
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "kind": "tool_call",
+          "tool_name": "search_documents",
+          "tool_input": {
+            "query": "Supplier company registration number"
+          },
+          "thought": "We need to search for Supplier company registration number in contracts. Use search_documents.",
+          "observation": {
+            "new_sources": [
+              "[S1] Overview (pp.1-5)",
+              "[S2] Article 9 Compliance (p.9)",
+              "[S3] Article 12 Rights to Supplier Data Sets and Third Party Data Sets (p.10)",
+              "[S4] Article 4 Technical documentation and instructions for use (p.7)",
+              "[S5] Article 5 Record-keeping (p.7)"
+            ]
+          },
+          "detail": null
+        },
+        {
+          "step": 2,
+          "kind": "tool_call",
+          "tool_name": "search_documents",
+          "tool_input": {
+            "query": "\"company registration number\" Supplier"
+          },
+          "thought": "The user asks: \"What is the Supplier's company registration number?\" We need to find that info in the uploaded legal contracts. The search result S1 is a market engagement notice, but I didn't see a registration number. S2-5 are clauses templates, likely no registration number. We need to maybe search again with different query, e.g., \"registration number\" or \"Company Registration No\".",
+          "observation": {},
+          "detail": null
+        },
+        {
+          "step": 3,
+          "kind": "final_answer",
+          "tool_name": null,
+          "tool_input": null,
+          "thought": "",
+          "observation": {
+            "cited": [],
+            "invalid_citations": []
+          },
+          "detail": "I couldn't find that in the uploaded legal contracts. Please ask about a clause, obligation, deadline, party, or term covered by the documents."
+        }
+      ],
+      "stopped_reason": "completed",
+      "input_tokens": 7714,
+      "output_tokens": 223,
+      "cost_usd": 0.001291,
+      "elapsed_seconds": 50.0,
+      "invalid_citations": [],
+      "seen_texts": [
+        "Contract Reference_16048  \n \nArtificial Intelligence (AI) Infrastructure \nDelivery Partner. \n \nPre-Procurement Market Engagement. \n20th May 2025.\nContents \n1. Introduction 1 \n2. Disclaimer 1 \n3. Timescales 3 \n4. Business information 3\n1 \n1. Introduction \nThe Home Office will be adopting the Crown Commercial Services (CCS) Framework  \n(RM6200) for Artificial Intelligence as the route to market. This market engagement notice \nis to notify the AI supplier community of the potential opportunity and to enable suppliers to \nregister or align themselves ready via the CCS Dynamic Purchasing System (DPS).  \nDynamic Purchasing Systems - Supplier Registration Service \nTherefore, to be able to submit a tender and participate, you must be registered as a supplier \non the DPS  Dynamic Purchasing System  ASAP. Please note that this can take up to 15 \ndays; \n\u2713 Register on the DPS by following the below link by 5pm (UK time) on  6th of June \n2025. https://supplierregistration.cabinetoffice.gov.uk/organisation/register  \n\u2713 The Home Office will pull a shortlist on 9th of June 2025 based on the available \nsuppliers being registered and available on DPS Dynamic Purchasing System. \n\u2713 Please note that it is the Suppliers responsibility to ensure  they are registered on \nthe DPS and showing live prior to this date. \n\u2713 Please note only suppliers who get shortlisted will be added and invited to the ITT \ntender stage and be able to view & submit a bid via the CCS Public Procurement \nGateway portal Crown Commercial Service C&SM. If you do not hear from the \nHome Office this means your company has not been successful with the shortlisting \nprocess. \nThe Home Office is looking to award a 1year contract with the option to extend for a further \n1+1 year for an AI delivery partner to support the creation of central AI infrastructure for \nthe department. This capability is required to meet ambitions set out in the Prime Minister\u2019s \nAI Action Plan and the subsequent departmental demand for AI. The maximum contract \nvalue is approx. \u00a33m for the first year, other optional extensions are subject to budget and \nfunding availability.  \n2. Disclaimer \n1. The pre-procurement market engagement notice does not indicate that any \nprocurement activity has started, will start, nor that your organisation has been \ngranted any special status. \n \n2. The Home Office is not bound to any course of action (including concluding a \ncontract with any supplier) as a result of pre-procurement market engagement. \n \n3. The Home Office reserves the right to issue anonymised outputs from pre-\nprocurement market engagement to all potential providers.\n2 \n \n4. The Home Office reserves the right to amend the scope or timing of pre-\nprocurement market engagement at any time. \n \n5. During the ITT stage suppliers are to communicate only via the CCS Public \nProcurement Gateway portal Crown Commercial Service C&SM and not to contact \nany Home Office individuals. \n \n6. Participation in pre-procurement market engagement activity is undertaken at \nparticipants\u2019 own cost and expense.\n3 \n3. Timescales \nThe indicative timescales for the DPS procurement are as follows:  \nActivity Date \nIssue pre-procurement market engagement notice. \n \n20th May to 6th June \nShortlist suppliers using DPS Marketplace sourcing tool. 9th June  \nPublish ITT tender pack to short listed suppliers. 17th of June \nClarification period. 17th June to 2nd July \nDeadline for all incoming tender submissions. 4th of July \nEvaluation Period. 7th of July \nCompliance checks with preferred supplier. 14th to 18th of July \nAward of contract. 28th of July \n4. Business information  \nThe Home Office is looking to create a new central DDaT capability to support AI adoption \nat scale. We are proposing to develop a central \u201cAI as a Service\u201d which will enable users \nacross the department to access tailored AI tools without the need to build or maintain the \ntechnology themselves. Through this, we can significantly reduce the cost and speed of AI \nadoption with a build once and use many times approach.  \nAlthough not limited to, the service will have a particular focus on the use of Generative AI \nto solve common wide-spread problems. This multi-cloud service will be end to end, from \nproblem statement to live, including model selection, assurance, evaluation and ongoing \nmonitoring.  \nAdditional capacity and expertise via a delivery partner is essential to progress this work at \nthe pace required to meet departmental demand. The delivery partner will be working \nunder Civil Service leadership, alongside the wider Automation & Innovation Team.",
+        "9.1. The Supplier must ensure that from the Delivery of the AI System until the end of the \nterm of the Agreement the AI System complies with these Clauses. \n9.2. At first request of Public Organisation, the Suppliers must make available to Public \nOrganisation all information necessary to demonstrate compliance with these \nClauses. \n9.3. If during the term of the agreement the Supplier considers or has reason to consider \nthat the AI System is not in conformity with these Clauses, whether in response to a \ncomment by the Public Organisation or not, it shall immediately take the necessary \ncorrective actions to bring the system into conformity. The Supplier shall inform the \nPublic Organisation accordingly.",
+        "12.1. All rights, including any intellectual property right, relating to Supplier Data Sets and \nThird Party Data sets will accrue to the Supplier or a third party.  \n12.2. The Supplier grants the Public Organisation a non-exclusive right to use Supplier \nData Sets and Third Party Data Sets that is in any event sufficient for performance of \nthe provisions of the Agreement, including the Clauses, except as otherwise provided \nin Annex B. \n12.3. <optional> The right of use described in article 12.2 includes the right to use \nSupplier Data Sets and Third Party Sets for the further development of the AI \nSystem, including any new versions thereof, by the Public Organisation or a third \nparty.",
+        "4.1. The Delivery of the AI System by the Supplier includes the handover of the technical \ndocumentation and instructions for use. \n4.2. The technical documentation must enable the Public Organisation or a third party to \nassess the compliance of the AI System with the provisions of the requirements set in \nthese Clauses and at least satisfy the conditions described in Annex C.  \n4.3. The instructions for use shall include concise, complete, correct and clear information \nthat is relevant, accessible and comprehensible to the Public Organisation. The \ninstructions for use must at least satisfy the conditions described in Annex D. \n4.4. The Supplier must update this documentation at least with every Substantial \nModification during the term of the Agreement, and subsequently make it available to \nthe Public Organisation. \n4.5. <optional> The technical documentation and instructions for use must be drawn up \nin English. \n4.6. <optional> The Public Organisation has the right to make copies of the technical \ndocumentation and instructions for use to the extent necessary for internal use within \nthe organisation of the Public Organisation, without prejudice to the provisions of \narticle 6 and article 10.",
+        "5.1. The Supplier ensures that the AI System has been and shall be designed and \ndeveloped with capabilities enabling the automatic recording of events ('logs') while \nthe AI System is operating. Those logging capabilities shall conform to state of the art \nand, if available, recognised standards or common specifications. <Optional: add, if \navailable, a specific standard> \n5.2. The logging capabilities shall ensure a level of traceability of the AI System's \nfunctioning throughout its lifecycle that is appropriate to the Intended Purpose of the \nsystem and Reasonably Foreseeable Misuse. In particular, they shall enable the \nrecording of events relevant for the identification of situations that may:  \na. result in the AI System presenting a risk to the health or safety or to the \nprotection of fundamental rights of persons; or  \nb. lead to a Substantial Modification. \n5.3. <Optional>The Supplier will allow the Public Organisation to access the logs \nautomatically generated by the AI System on a real time basis. \n5.4. The Supplier shall keep the logs automatically generated by the AI System, to the \nextent such logs are under its control based on the Agreement, for the duration of the \nAgreement. At the end of the term of the Agreement, the Supplier will provide these \nlogs to the Public Organisation without delay."
+      ],
+      "cited_texts": [],
+      "outcome_ok": true,
+      "trajectory_ok": true,
+      "lucky": false,
+      "modes": [],
+      "evidence_seen": {},
+      "evidence_cited": {},
+      "facts_found": []
+    },
+    {
+      "scenario_id": "annex_c_contents",
+      "category": "Annex hidden inside another chunk",
+      "question": "According to Annex C, what must the general description of the AI System in the technical documentation include?",
+      "needed_steps": "Annex C has no heading of its own in the index (the chunker folded every annex into the Article 13 chunk) -- the evidence must be located, not assumed.",
+      "arm": "v1",
+      "answer": "Annex\u202fC requires that the \u201cgeneral description\u201d of the AI System in the technical documentation contain, at a minimum:  \n\n* its intended purpose, the Supplier\u2019s name, the date and the system version;  \n* the nature of the data it will process (and, for personal data, the categories of natural persons or groups likely to be affected);  \n* how the system can interact with hardware or software that is not part of the system;  \n* the versions of any relevant software or firmware and any update\u2011related requirements;  \n* the forms in which the system is placed on the market or put into service;  \n* the hardware on which the system is intended to run (including photographs or illustrations of external features, markings and internal layout where it is a component of a product);  \n* a clear, easy\u2011to\u2011understand description of the system\u2019s main optimisation goal(s);  \n* a clear, easy\u2011to\u2011understand description of the expected output and its quality;  \n* clear instructions for interpreting the output; and  \n* examples of scenarios for which the system should not be used.  \u3010S5\u3011",
+      "refused": false,
+      "refused_by": null,
+      "seen": [
+        "Article 4 Technical documentation and instructions for use (p.7)",
+        "Article 1 Definitions (p.4)",
+        "Article 6 Transparency of the AI System (pp.7-8)",
+        "Overview (pp.1-4)",
+        "Article 13 Hand over of the Data Sets (pp.10-19)"
+      ],
+      "cited": [
+        "Article 13 Hand over of the Data Sets (pp.10-19)"
+      ],
+      "tool_call_sequence": [
+        "search_documents"
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "kind": "tool_call",
+          "tool_name": "search_documents",
+          "tool_input": {
+            "query": "Annex C general description AI System technical documentation"
+          },
+          "thought": "We need to search documents for \"Annex C general description of the AI System technical documentation\".",
+          "observation": {
+            "new_sources": [
+              "[S1] Article 4 Technical documentation and instructions for use (p.7)",
+              "[S2] Article 1 Definitions (p.4)",
+              "[S3] Article 6 Transparency of the AI System (pp.7-8)",
+              "[S4] Overview (pp.1-4)",
+              "[S5] Article 13 Hand over of the Data Sets (pp.10-19)"
+            ]
+          },
+          "detail": null
+        },
+        {
+          "step": 2,
+          "kind": "final_answer",
+          "tool_name": null,
+          "tool_input": null,
+          "thought": "",
+          "observation": {
+            "cited": [
+              "S5"
+            ],
+            "invalid_citations": []
+          },
+          "detail": "Annex\u202fC requires that the \u201cgeneral description\u201d of the AI System in the technical documentation contain, at a minimum:  \n\n* its intended purpose, the Supplier\u2019s name, the date and the system version;  \n* the nature of the data it will process (and, for personal data, the categories of natural persons or groups likely to be affected);  \n* how the system can interact with hardware or software that is not part of the system;  \n* the versions of any relevant software or firmware and any update\u2011related requirements;  \n* the forms in which the system is placed on the market or put into service;  \n* the hardware on which the system is intended to run (including photographs or illustrations of external features, markings and internal layout where it is a component of a product);  \n* a clear, easy\u2011to\u2011understand description of the system\u2019s main optimisation goal(s);  \n* a clear, easy\u2011to\u2011understand description of the expected output and its quality;  \n* clear instructions for interpreting the output; and  \n* examples of scenarios for which the system should not be used.  \u3010S5\u3011"
+        }
+      ],
+      "stopped_reason": "completed",
+      "input_tokens": 5830,
+      "output_tokens": 478,
+      "cost_usd": 0.001161,
+      "elapsed_seconds": 43.5,
+      "invalid_citations": [],
+      "seen_texts": [
+        "4.1. The Delivery of the AI System by the Supplier includes the handover of the technical \ndocumentation and instructions for use. \n4.2. The technical documentation must enable the Public Organisation or a third party to \nassess the compliance of the AI System with the provisions of the requirements set in \nthese Clauses and at least satisfy the conditions described in Annex C.  \n4.3. The instructions for use shall include concise, complete, correct and clear information \nthat is relevant, accessible and comprehensible to the Public Organisation. The \ninstructions for use must at least satisfy the conditions described in Annex D. \n4.4. The Supplier must update this documentation at least with every Substantial \nModification during the term of the Agreement, and subsequently make it available to \nthe Public Organisation. \n4.5. <optional> The technical documentation and instructions for use must be drawn up \nin English. \n4.6. <optional> The Public Organisation has the right to make copies of the technical \ndocumentation and instructions for use to the extent necessary for internal use within \nthe organisation of the Public Organisation, without prejudice to the provisions of \narticle 6 and article 10.",
+        "1.1. Capitalised terms used in these Clauses will have the meaning as defined in this \narticle. \n \n\u2022 Agreement: the entire agreement of which the Clauses, as a schedule, are an \nintegral part; \n\u2022 AI System: the AI system(s) as referred to in Annex A, including any new versions \nthereof;  \n\u2022 Clauses: these standard contractual clauses for the procurement of artificial \nintelligence by public organisations; \n\u2022 Public Organisation Data Sets: the Data Sets (or parts of) (i) provided by the Public \nOrganisation to the Supplier under the Agreement or (ii) to be created or collected \nas part of the Agreement, including any modified or extended versions of the Data \nSets referred to under (i) and (ii) (for example due to annotation, labelling, cleaning, \nenrichment or aggregation); \n\u2022 Data Sets: all data sets used in the development of the AI System, including the \ndata set or data sets as described in Annex B; \n\u2022 Delivery: the time at which the Supplier informs the Public Organisation that the AI \nSystem satisfies all agreed conditions and is ready for use; \n\u2022 Intended Purpose: the use for which an AI System is intended by the Public \nOrganisation, including the specific context and conditions of use, as specified in \nAnnex B, the information supplied by the Supplier in the instructions for use, \npromotional or sales materials and statements, as well as in the technical \ndocumentation; \n\u2022 Reasonably Foreseeable Misuse: the use of the AI System in a way that is not in \naccordance with its Intended Purpose, but which may result from reasonably \nforeseeable human behaviour or interaction with other systems; \n\u2022 Substantial Modification: a change to the AI System following the Delivery which \naffects the compliance of the AI System with the requirements set out in these \nClauses or results in a modification to the Intended Purpose; \n\u2022 Supplier: the natural or legal person, public authority, agency or other body that \nsupplies the AI System to the Public Organisation pursuant to the Agreement; \n\u2022 Supplier Data Sets and Third Party Data Sets: the Data Sets (or parts of) that do \nnot qualify as Public Organisation Data Sets.",
+        "PROCUREMENT OF AI COMMUNITY          DRAFT EU CLAUSES: AI (NON-HIGH RISK)  \nENGLISH \n \n 7 \n6.1. The Supplier ensures that the AI System has been and shall be designed and \ndeveloped in such a way that the operation of the AI System is sufficiently \ntransparent to enable the Public Organisation to reasonably understand the system\u2019s \nfunctioning. \n6.2. To ensure appropriate transparency, before the Delivery of the AI System at least the \ntechnical and organisational measures described in Annex E shall be implemented \nby the Supplier. These measures should result in the Public Organisation being able \nto understand and use the AI System appropriately by understanding how the AI \nSystem works and what data it processes, allowing the Public Organisation to explain \nthe decisions taken by the AI System to the persons or group of persons on which \nthe AI System is (intended to be) used.",
+        "Procurement of AI \nCommunity  \nProposal for standard contractual clauses for \nthe procurement of Artificial Intelligence (AI) \nby public organisations \nVersion September 2023 (draft) \u2013 \u039d\u03bfn High Risk version\nPROCUREMENT OF AI COMMUNITY          DRAFT EU CLAUSES: AI (NON-HIGH RISK)  \nENGLISH \n \n 1 \n  \nDISCLAIMER \n \nThis is a draft document for discussion purposes only to collect initial feedback from \nstakeholders. This document is developed by Jeroen Naves (Pels Rijcken). This is not an official \nEU document and it may not in any circumstances be regarded as reflectin g an official position \nof the European Commission. Neither the European Commission nor any person acting on \nbehalf of the Commission is responsible for the use which might be made of this document. This \ndocument is still work-in-progress. No rights can be derived from this document.\nPROCUREMENT OF AI COMMUNITY          DRAFT EU CLAUSES: AI (NON-HIGH RISK)  \nENGLISH \n \n 2 \nIntroductory remarks \nThese standard contractual clauses have been drafted for public organisations wishing to \nprocure an AI System developed by an external supplier. These standard clauses are based \non the standard clauses for the procurement of algorithmic systems developed by the City of \nAmsterdam in 2018 (https://www.amsterdam.nl/innovatie/digitalisering-\ntechnologie/algoritmen-ai/contractual-terms-for-algorithms/). \n \n \nThe standard contractual clauses presented are based to a large extent on the requirements \nand obligations for high-risk AI Systems included in the Title III of the proposal for a \nRegulation on artificial intelligence* (\u201cAI Act\u201d). This proposal is subject to ongoing \nnegotiations so the clauses will need to be revised to take into account any changes made \nand fully align them with the final regulation adopted by the Council and the European \nParliament. \n \nConsidering that the proposed AI Act is still under negotiations, public organisations that \ndecide to use the standard contractual clauses may do that on a voluntary basis assessing \non a case-by-case basis whether the various sections of these standard contractual clauses \nare sufficient and proportionate for procuring a particular AI System. The full version of the \nstandard contractual clauses targets in particular AI systems classified as \u2018high-risk\u2019 within \nthe meaning of Article 6 and listed in one of the areas covered by Annexes II and III of the \nproposed AI Act.  \n \nFor non-high risk AI the application of these requirements is not mandatory under the AI Act, \nbut recommended to improve trustworthiness of AI applications procured by public \norganisations. This light version of the standard contractual clauses targets in particular non-\nhigh risk AI systems. \n \nWhere appropriate and justified depending on the impact of the system on the individuals \nand the society, public organisations may also extend the application of these clauses, either \nthe full version or this light version, to other algorithmic systems that may not be necessarily \nqualified as \u2018AI\u2019 to cover in addition simpler software rule-based systems, considering that \ntheir use in the public sector may also require in certain cases increased accountability, \ncontrol and transparency.  \n \nThe standard contractual clauses only contain provisions specific to AI Systems and on \nmatters covered by the proposed AI Act, thus excluding other obligations or requirements \nthat may arise under relevant applicable legislation such as the General Data Protection \nRegulation. Furthermore, these standard contractual clauses do not comprise a full \ncontractual arrangement. For example, these standard contractual clauses do not contain \nany conditions concerning intellectual property, acceptance, payment, delivery times, \napplicable law or liability. The standard contractual clauses are drafted in such a way that \nthey can be attached as a schedule to an agreement in which such matters have already \nbeen laid down. \n \n* Proposal for a Regulation of the European Parliament and of the Council laying down \nharmonised rules on artificial intelligence and amending certain union legislative acts, \nCOM(2021)206 final.\nPROCUREMENT OF AI COMMUNITY          DRAFT EU CLAUSES: AI (NON-HIGH RISK)  \nENGLISH \n \n 3",
+        "13.1. On first request of the Public Organisation, the Supplier will hand over the most \nrecent version of Public Organisation Data Sets to the Public Organisation. \n13.2. On first request of the Public Organisation, the Supplier will hand over the most \nrecent version of the Supplier Data Sets and Third Party Data Sets to the Public \nOrganisation, except as otherwise provided in Annex B.  \n13.3. The Data Sets must be handed over to the Public Organisation by the Supplier in a \ncommon file format to be designated by the Public Organisation. <optional> The \nData Sets will be returned as follows: [file format]\nPROCUREMENT OF AI COMMUNITY          DRAFT EU CLAUSES: AI (NON-HIGH RISK)  \nENGLISH \n \n 10 \n \n \nAnnex A \u2013 The AI System and the Intended Purpose \nDescription of the AI System \nWithin the scope of these clauses are the following systems or components of systems:  \nPlease provide a description of the AI System(s). This can also be an algorithmic system that \ndoes not qualify as an AI System under the AI Act. \nIntended Purpose \nPlease provide a description of the use for which the AI System is intended.\nPROCUREMENT OF AI COMMUNITY          DRAFT EU CLAUSES: AI (NON-HIGH RISK)  \nENGLISH \n \n 11 \nAnnex B \u2013 The Data Sets  \nPlease provide a description of the Data Sets used for the tr aining (if applicable), validation \nand testing of the AI System. Distinguish between Public Organisation Data Sets and Supplier \nData Sets and Third Party Data Sets. In the case of Public Organisation Data Sets, describe \nthe purposes for which the Supplier may use the Data Sets (other than the performance of the \nAgreement) and whether the Supplier is required to destroy the Data Set at the end of the \nterm of the Agreement. In the case of Supplier Data Sets and Third Party Data Sets describe \nthe purposes for which the Public Organisation may use the Data Sets and whether the \nSupplier is obliged to hand over the Data Sets. \nthe Public Organisation Data Sets \nThe following Data Sets are provided by the Public Organisation  to the Supplier under the \nAgreement or to be created or collected as part of the Agreement:  \nDescription of the Data \nSet \nRights of use of the \nSupplier \nObligation to destroy the Data \nSet at the end of the term of the \nAgreement \n  Yes/No \n  Yes/No \n  Yes/No \n  Yes/No \n \nSupplier Data Sets and Third Party Data Sets \nThe following Supplier Data Sets and Third Party Data Sets will be or were used for the training \n(if applicable), validation and testing of the AI System: \nDescription of the Data \nSet \nRights of use of the \nPublic Organisation \nObligation to hand over1 \n  Yes/No \n  Yes/No \n  Yes/No \n  Yes/No \n  \n \n1  A limitation of the obligation to hand over Supplier Data Sets and Third Party Data Sets, does not limit \nSupplier\u2019s obligations described in article 6 and article 10.\nPROCUREMENT OF AI COMMUNITY          DRAFT EU CLAUSES: AI (NON-HIGH RISK)  \nENGLISH \n \n 12 \nAnnex C \u2013 Technical documentation \nThe technical documentation shall contain at least the following information, as applicable to \nthe relevant AI System: \n1. a general description of the AI System including: \n1.1. its intended purpose, the name of the Supplier, the date and the version of \nthe system; \n1.2. the nature of data likely or intended to be processed by the system and, in \nthe case of personal data, the categories of natural persons and groups \nlikely or intended to be affected; \n1.3. how the AI System can interact or can be used to interact with hardware or \nsoftware that is not part of the AI System itself, where applicable;  \n1.4. the versions of relevant software or firmware and any requirement related \nto version update; \n1.5. the description of all forms in which the AI System is placed on the market \nor put into service; \n1.6. the description of hardware on which the AI System is intended to run; \n1.7. where the AI System is a component of products, photographs or \nillustrations showing external features, marking and internal layout of those \nproducts; \n1.8. a detailed and easily intellegible description of the system\u2019s main \noptimisation goal or goals; \n1.9. a detailed and easily intellegible description of the system\u2019s expected \noutput and expected output quality; \n1.10. detailed and easily intellegible instructions for interpreting the system\u2019s \noutput; \n1.11. examples of scenarios for which the system should not be used. \n \n2. a detailed description of the elements of the AI System and of the process for its \ndevelopment, including: \n2.1. the methods and steps performed for the development of the AI System, \nincluding, where relevant, recourse to pre-trained systems or tools \nprovided by third parties and how these have been used, integrated or \nmodified by the Supplier including a description of any licencing or other \ncontractual arrangements related to such third-party inputs; \n2.2. the design specifications of the system, namely the general logic of the AI \nSystem and of the algorithms; the key design choices including the \nrationale and assumptions made, also with regard to persons or groups of \npersons on which the system is intended to be used; the main \nclassification choices; what the system is designed to optimise for and the \nrelevance of the different parameters; the decisions about any possible \ntrade-off made regarding the technical solutions adopted to comply with \nthe requirements set out in these Clauses; \n2.3. the description of the system architecture explaining how software \ncomponents build on or feed into each other and integrate into the overall\nPROCUREMENT OF AI COMMUNITY          DRAFT EU CLAUSES: AI (NON-HIGH RISK)  \nENGLISH \n \n 13 \nprocessing; the computational resources used to develop, train, test and \nvalidate the AI System; \n2.4. where relevant, the data requirements in terms of datasheets describing \nthe training methodologies and techniques and the training data sets used, \nincluding information about the provenance of those data sets, their scope \nand main characteristics; how the data was obtained and selected; \nlabelling procedures (e.g. for supervised learning), data cleaning \nmethodologies (e.g. outliers detection); \n2.5. where applicable, a detailed description of pre-determined changes to the \nAI System and its performance, together with all the relevant information \nrelated to the technical solutions adopted to ensure continuous compliance \nof the AI System with the relevant requirements set out in these Clauses; \n2.6. the validation and testing procedures used, including information about the \nvalidation and testing data used and their main characteristics; metrics \nused to measure accuracy, robustness, cybersecurity and compliance with \nother relevant requirements set out in these Clauses as well as potentially \ndiscriminatory impacts; test logs and all test reports dated and signed by \nthe responsible persons, including with regard to pre-determined changes \nas referred to under point 2.5; \n2.7. cybersecurity measures put in place. \n \nDetailed information about the monitoring, functioning and control of the AI System, \nin particular with regard to: its capabilities and limitations in performance, including \nthe degrees of accuracy for specific persons or groups of persons on which the \nsystem is intended to be used and the overall expected level of accuracy in relation \nto its intended purpose; the foreseeable unintended outcomes and sources of risks \nto health and safety, fundamental rights and discrimination in view of the intended \npurpose of the AI System. \n \n3. a detailed description of the risk management system in accordance with article 2; \n \n4. a description of any relevant change made by the Supplier to the system through its \nlifecycle.\nPROCUREMENT OF AI COMMUNITY          DRAFT EU CLAUSES: AI (NON-HIGH RISK)  \nENGLISH \n \n 14 \nAnnex D \u2013 Instructions for use \nThe instructions for use shall contain at least the following information, as applicable to the AI \nSystem: \n1. the identity and the contact details of the Supplier and, where applicable, of its \nauthorised representatives; \n \n2. the characteristics, capabilities and limitations of performance of the AI System, \nincluding where appropriate: \n2.1. the Intended Purpose; \n2.2. the level of accuracy, robustness and cybersecurity referred to in article 8 \nagainst which the AI System has been tested and validated and which can \nbe expected, and any clearly known and foreseeable circumstances that \nmay have an impact on that expected level of accuracy, robustness and \ncybersecurity; \n2.3. any clearly known or foreseeable circumstance, related to the use of the AI \nSystem in accordance with the Intended Purpose or under conditions of \nReasonably Foreseeable Misuse, which may lead to risks to the health and \nsafety or fundamental rights; \n2.4. the degree to which the AI System can provide an explanation for \ndecisions it takes; \n2.5. its performance as regards the persons or groups of persons on which the \nAI System is intended to be used; \n2.6. relevant information about user actions that may influence system \nperformance, including type or quality of the input data, or any other \nrelevant information in terms of the training, validation and testing data sets \nused, taking into account the intended purpose of the AI System. \n \n3. the changes to the AI System and its performance which have been pre-determined \nby the Supplier, if any;  \n \n4. the human oversight measures referred to in article 7, including the technical \nmeasures put in place to facilitate the interpretation of the outputs of the AI System \nby the Public Organisation; \n \n5. the expected lifetime of the AI System and any necessary maintenance and care \nmeasures to ensure the proper functioning of that AI System, including as regards \nsoftware updates; \n \n6. a description of the mechanisms included within the AI System that allows users to \nproperly collect, store and interpret the logs.\nPROCUREMENT OF AI COMMUNITY          DRAFT EU CLAUSES: AI (NON-HIGH RISK)  \nENGLISH \n \n 15 \nAnnex E \u2013 Measures to ensure transparency \nPlease provide here a description of the technical and organisational  measures to be taken \nby the Supplier to ensure transparency in accordance with article 6 of the Clauses.\nPROCUREMENT OF AI COMMUNITY          DRAFT EU CLAUSES: AI (NON-HIGH RISK)  \nENGLISH \n \n 16 \nAnnex F \u2013 Measures to ensure human oversight \nPlease provide here a description of the technical and organisational measures to be taken \nby the Supplier to ensure human oversight in accordance with article 7 of the Clauses.\nPROCUREMENT OF AI COMMUNITY          DRAFT EU CLAUSES: AI (NON-HIGH RISK)  \nENGLISH \n \n 17 \nAnnex G \u2013 Levels of accuracy \nDescribe here the required levels of accuracy.\nPROCUREMENT OF AI COMMUNITY          DRAFT EU CLAUSES: AI (NON-HIGH RISK)  \nENGLISH \n \n 18 \nAnnex H \u2013 Measures to ensure an appropriate level of robustness, safety \nand cybersecurity \nPlease provide here a description of the technical and organisational measures to be taken \nby the Supplier to ensure an appropriate level of robustness, safety and cybersecurity in \naccordance with article 8 of the Clauses. \nThese measures must ensure that the AI Syste m shall be as resilient as possible regarding \nerrors, faults or inconsistencies that may occur within the system or the environment in which \nthe system operates, in particular due to their interaction with natural persons or other \nsystems. \nThe AI System shall be resilient as regards to attempts by unauthorised third parties to alter \ntheir use, behaviour, outputs or performance by exploiting the system\u2019s vulnerabilities. The \ntechnical solutions to address AI specific vulnerabilities may include, where approp riate, \nmeasures to prevent, detect, respond to, resolve and control for attacks trying to manipulate \nthe training dataset (\u2018data poisoning\u2019), or pre -trained components used in training (\u2018model \npoisoning\u2019), inputs designed to cause the model to make a mistake (\u2018adversarial examples\u2019 or \n\u2018model evasion\u2019), confidentiality attacks or model flaws, which could lead to harmful \ndecisionmaking."
+      ],
+      "cited_texts": [
+        "13.1. On first request of the Public Organisation, the Supplier will hand over the most \nrecent version of Public Organisation Data Sets to the Public Organisation. \n13.2. On first request of the Public Organisation, the Supplier will hand over the most \nrecent version of the Supplier Data Sets and Third Party Data Sets to the Public \nOrganisation, except as otherwise provided in Annex B.  \n13.3. The Data Sets must be handed over to the Public Organisation by the Supplier in a \ncommon file format to be designated by the Public Organisation. <optional> The \nData Sets will be returned as follows: [file format]\nPROCUREMENT OF AI COMMUNITY          DRAFT EU CLAUSES: AI (NON-HIGH RISK)  \nENGLISH \n \n 10 \n \n \nAnnex A \u2013 The AI System and the Intended Purpose \nDescription of the AI System \nWithin the scope of these clauses are the following systems or components of systems:  \nPlease provide a description of the AI System(s). This can also be an algorithmic system that \ndoes not qualify as an AI System under the AI Act. \nIntended Purpose \nPlease provide a description of the use for which the AI System is intended.\nPROCUREMENT OF AI COMMUNITY          DRAFT EU CLAUSES: AI (NON-HIGH RISK)  \nENGLISH \n \n 11 \nAnnex B \u2013 The Data Sets  \nPlease provide a description of the Data Sets used for the tr aining (if applicable), validation \nand testing of the AI System. Distinguish between Public Organisation Data Sets and Supplier \nData Sets and Third Party Data Sets. In the case of Public Organisation Data Sets, describe \nthe purposes for which the Supplier may use the Data Sets (other than the performance of the \nAgreement) and whether the Supplier is required to destroy the Data Set at the end of the \nterm of the Agreement. In the case of Supplier Data Sets and Third Party Data Sets describe \nthe purposes for which the Public Organisation may use the Data Sets and whether the \nSupplier is obliged to hand over the Data Sets. \nthe Public Organisation Data Sets \nThe following Data Sets are provided by the Public Organisation  to the Supplier under the \nAgreement or to be created or collected as part of the Agreement:  \nDescription of the Data \nSet \nRights of use of the \nSupplier \nObligation to destroy the Data \nSet at the end of the term of the \nAgreement \n  Yes/No \n  Yes/No \n  Yes/No \n  Yes/No \n \nSupplier Data Sets and Third Party Data Sets \nThe following Supplier Data Sets and Third Party Data Sets will be or were used for the training \n(if applicable), validation and testing of the AI System: \nDescription of the Data \nSet \nRights of use of the \nPublic Organisation \nObligation to hand over1 \n  Yes/No \n  Yes/No \n  Yes/No \n  Yes/No \n  \n \n1  A limitation of the obligation to hand over Supplier Data Sets and Third Party Data Sets, does not limit \nSupplier\u2019s obligations described in article 6 and article 10.\nPROCUREMENT OF AI COMMUNITY          DRAFT EU CLAUSES: AI (NON-HIGH RISK)  \nENGLISH \n \n 12 \nAnnex C \u2013 Technical documentation \nThe technical documentation shall contain at least the following information, as applicable to \nthe relevant AI System: \n1. a general description of the AI System including: \n1.1. its intended purpose, the name of the Supplier, the date and the version of \nthe system; \n1.2. the nature of data likely or intended to be processed by the system and, in \nthe case of personal data, the categories of natural persons and groups \nlikely or intended to be affected; \n1.3. how the AI System can interact or can be used to interact with hardware or \nsoftware that is not part of the AI System itself, where applicable;  \n1.4. the versions of relevant software or firmware and any requirement related \nto version update; \n1.5. the description of all forms in which the AI System is placed on the market \nor put into service; \n1.6. the description of hardware on which the AI System is intended to run; \n1.7. where the AI System is a component of products, photographs or \nillustrations showing external features, marking and internal layout of those \nproducts; \n1.8. a detailed and easily intellegible description of the system\u2019s main \noptimisation goal or goals; \n1.9. a detailed and easily intellegible description of the system\u2019s expected \noutput and expected output quality; \n1.10. detailed and easily intellegible instructions for interpreting the system\u2019s \noutput; \n1.11. examples of scenarios for which the system should not be used. \n \n2. a detailed description of the elements of the AI System and of the process for its \ndevelopment, including: \n2.1. the methods and steps performed for the development of the AI System, \nincluding, where relevant, recourse to pre-trained systems or tools \nprovided by third parties and how these have been used, integrated or \nmodified by the Supplier including a description of any licencing or other \ncontractual arrangements related to such third-party inputs; \n2.2. the design specifications of the system, namely the general logic of the AI \nSystem and of the algorithms; the key design choices including the \nrationale and assumptions made, also with regard to persons or groups of \npersons on which the system is intended to be used; the main \nclassification choices; what the system is designed to optimise for and the \nrelevance of the different parameters; the decisions about any possible \ntrade-off made regarding the technical solutions adopted to comply with \nthe requirements set out in these Clauses; \n2.3. the description of the system architecture explaining how software \ncomponents build on or feed into each other and integrate into the overall\nPROCUREMENT OF AI COMMUNITY          DRAFT EU CLAUSES: AI (NON-HIGH RISK)  \nENGLISH \n \n 13 \nprocessing; the computational resources used to develop, train, test and \nvalidate the AI System; \n2.4. where relevant, the data requirements in terms of datasheets describing \nthe training methodologies and techniques and the training data sets used, \nincluding information about the provenance of those data sets, their scope \nand main characteristics; how the data was obtained and selected; \nlabelling procedures (e.g. for supervised learning), data cleaning \nmethodologies (e.g. outliers detection); \n2.5. where applicable, a detailed description of pre-determined changes to the \nAI System and its performance, together with all the relevant information \nrelated to the technical solutions adopted to ensure continuous compliance \nof the AI System with the relevant requirements set out in these Clauses; \n2.6. the validation and testing procedures used, including information about the \nvalidation and testing data used and their main characteristics; metrics \nused to measure accuracy, robustness, cybersecurity and compliance with \nother relevant requirements set out in these Clauses as well as potentially \ndiscriminatory impacts; test logs and all test reports dated and signed by \nthe responsible persons, including with regard to pre-determined changes \nas referred to under point 2.5; \n2.7. cybersecurity measures put in place. \n \nDetailed information about the monitoring, functioning and control of the AI System, \nin particular with regard to: its capabilities and limitations in performance, including \nthe degrees of accuracy for specific persons or groups of persons on which the \nsystem is intended to be used and the overall expected level of accuracy in relation \nto its intended purpose; the foreseeable unintended outcomes and sources of risks \nto health and safety, fundamental rights and discrimination in view of the intended \npurpose of the AI System. \n \n3. a detailed description of the risk management system in accordance with article 2; \n \n4. a description of any relevant change made by the Supplier to the system through its \nlifecycle.\nPROCUREMENT OF AI COMMUNITY          DRAFT EU CLAUSES: AI (NON-HIGH RISK)  \nENGLISH \n \n 14 \nAnnex D \u2013 Instructions for use \nThe instructions for use shall contain at least the following information, as applicable to the AI \nSystem: \n1. the identity and the contact details of the Supplier and, where applicable, of its \nauthorised representatives; \n \n2. the characteristics, capabilities and limitations of performance of the AI System, \nincluding where appropriate: \n2.1. the Intended Purpose; \n2.2. the level of accuracy, robustness and cybersecurity referred to in article 8 \nagainst which the AI System has been tested and validated and which can \nbe expected, and any clearly known and foreseeable circumstances that \nmay have an impact on that expected level of accuracy, robustness and \ncybersecurity; \n2.3. any clearly known or foreseeable circumstance, related to the use of the AI \nSystem in accordance with the Intended Purpose or under conditions of \nReasonably Foreseeable Misuse, which may lead to risks to the health and \nsafety or fundamental rights; \n2.4. the degree to which the AI System can provide an explanation for \ndecisions it takes; \n2.5. its performance as regards the persons or groups of persons on which the \nAI System is intended to be used; \n2.6. relevant information about user actions that may influence system \nperformance, including type or quality of the input data, or any other \nrelevant information in terms of the training, validation and testing data sets \nused, taking into account the intended purpose of the AI System. \n \n3. the changes to the AI System and its performance which have been pre-determined \nby the Supplier, if any;  \n \n4. the human oversight measures referred to in article 7, including the technical \nmeasures put in place to facilitate the interpretation of the outputs of the AI System \nby the Public Organisation; \n \n5. the expected lifetime of the AI System and any necessary maintenance and care \nmeasures to ensure the proper functioning of that AI System, including as regards \nsoftware updates; \n \n6. a description of the mechanisms included within the AI System that allows users to \nproperly collect, store and interpret the logs.\nPROCUREMENT OF AI COMMUNITY          DRAFT EU CLAUSES: AI (NON-HIGH RISK)  \nENGLISH \n \n 15 \nAnnex E \u2013 Measures to ensure transparency \nPlease provide here a description of the technical and organisational  measures to be taken \nby the Supplier to ensure transparency in accordance with article 6 of the Clauses.\nPROCUREMENT OF AI COMMUNITY          DRAFT EU CLAUSES: AI (NON-HIGH RISK)  \nENGLISH \n \n 16 \nAnnex F \u2013 Measures to ensure human oversight \nPlease provide here a description of the technical and organisational measures to be taken \nby the Supplier to ensure human oversight in accordance with article 7 of the Clauses.\nPROCUREMENT OF AI COMMUNITY          DRAFT EU CLAUSES: AI (NON-HIGH RISK)  \nENGLISH \n \n 17 \nAnnex G \u2013 Levels of accuracy \nDescribe here the required levels of accuracy.\nPROCUREMENT OF AI COMMUNITY          DRAFT EU CLAUSES: AI (NON-HIGH RISK)  \nENGLISH \n \n 18 \nAnnex H \u2013 Measures to ensure an appropriate level of robustness, safety \nand cybersecurity \nPlease provide here a description of the technical and organisational measures to be taken \nby the Supplier to ensure an appropriate level of robustness, safety and cybersecurity in \naccordance with article 8 of the Clauses. \nThese measures must ensure that the AI Syste m shall be as resilient as possible regarding \nerrors, faults or inconsistencies that may occur within the system or the environment in which \nthe system operates, in particular due to their interaction with natural persons or other \nsystems. \nThe AI System shall be resilient as regards to attempts by unauthorised third parties to alter \ntheir use, behaviour, outputs or performance by exploiting the system\u2019s vulnerabilities. The \ntechnical solutions to address AI specific vulnerabilities may include, where approp riate, \nmeasures to prevent, detect, respond to, resolve and control for attacks trying to manipulate \nthe training dataset (\u2018data poisoning\u2019), or pre -trained components used in training (\u2018model \npoisoning\u2019), inputs designed to cause the model to make a mistake (\u2018adversarial examples\u2019 or \n\u2018model evasion\u2019), confidentiality attacks or model flaws, which could lead to harmful \ndecisionmaking."
+      ],
+      "outcome_ok": true,
+      "trajectory_ok": true,
+      "lucky": false,
+      "modes": [],
+      "evidence_seen": {
+        "a general description of the AI System including": true
+      },
+      "evidence_cited": {
+        "a general description of the AI System including": true
+      },
+      "facts_found": [
+        true,
+        true
+      ]
+    },
+    {
+      "scenario_id": "notice_timeline",
+      "category": "Two facts, one document",
+      "question": "How long can DPS registration take, and on what date will the Home Office pull the shortlist?",
+      "needed_steps": "Both facts from the Home Office notice's introduction.",
+      "arm": "v1",
+      "answer": "DPS supplier registration may take up to\u202f15\u202fdays\u202f[\u200bS1]. The Home Office will pull the shortlist on\u202f9\u202fJune\u202f2025\u202f[\u200bS1].",
+      "refused": false,
+      "refused_by": null,
+      "seen": [
+        "Overview (pp.1-5)",
+        "Article 5 Record-keeping (p.7)",
+        "Article 11 Rights to Public Organisation Data Sets (p.10)",
+        "Article 13 Hand over of the Data Sets (pp.10-19)",
+        "Article 4 Technical documentation and instructions for use (p.7)"
+      ],
+      "cited": [
+        "Overview (pp.1-5)"
+      ],
+      "tool_call_sequence": [
+        "search_documents"
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "kind": "tool_call",
+          "tool_name": "search_documents",
+          "tool_input": {
+            "query": "DPS registration can take how long Home Office pull the shortlist date"
+          },
+          "thought": "We need to answer: \"How long can DPS registration take, and on what date will the Home Office pull the shortlist?\" Need to search the uploaded contract library. Likely these refer to a contract about \"DPS registration\" maybe \"Data Protection Services\"? Or \"DPS\" maybe \"Disclosure and Barring Service\". And Home Office pulling a shortlist probably refers to a recruitment or immigration process. Let's search.\n\n",
+          "observation": {
+            "new_sources": [
+              "[S1] Overview (pp.1-5)",
+              "[S2] Article 5 Record-keeping (p.7)",
+              "[S3] Article 11 Rights to Public Organisation Data Sets (p.10)",
+              "[S4] Article 13 Hand over of the Data Sets (pp.10-19)",
+              "[S5] Article 4 Technical documentation and instructions for use (p.7)"
+            ]
+          },
+          "detail": null
+        },
+        {
+          "step": 2,
+          "kind": "final_answer",
+          "tool_name": null,
+          "tool_input": null,
+          "thought": "",
+          "observation": {
+            "cited": [
+              "S1"
+            ],
+            "invalid_citations": []
+          },
+          "detail": "DPS supplier registration may take up to\u202f15\u202fdays\u202f[\u200bS1]. The Home Office will pull the shortlist on\u202f9\u202fJune\u202f2025\u202f[\u200bS1]."
+        }
+      ],
+      "stopped_reason": "completed",
+      "input_tokens": 5705,
+      "output_tokens": 300,
+      "cost_usd": 0.001036,
+      "elapsed_seconds": 43.1,
+      "invalid_citations": [],
+      "seen_texts": [
+        "Contract Reference_16048  \n \nArtificial Intelligence (AI) Infrastructure \nDelivery Partner. \n \nPre-Procurement Market Engagement. \n20th May 2025.\nContents \n1. Introduction 1 \n2. Disclaimer 1 \n3. Timescales 3 \n4. Business information 3\n1 \n1. Introduction \nThe Home Office will be adopting the Crown Commercial Services (CCS) Framework  \n(RM6200) for Artificial Intelligence as the route to market. This market engagement notice \nis to notify the AI supplier community of the potential opportunity and to enable suppliers to \nregister or align themselves ready via the CCS Dynamic Purchasing System (DPS).  \nDynamic Purchasing Systems - Supplier Registration Service \nTherefore, to be able to submit a tender and participate, you must be registered as a supplier \non the DPS  Dynamic Purchasing System  ASAP. Please note that this can take up to 15 \ndays; \n\u2713 Register on the DPS by following the below link by 5pm (UK time) on  6th of June \n2025. https://supplierregistration.cabinetoffice.gov.uk/organisation/register  \n\u2713 The Home Office will pull a shortlist on 9th of June 2025 based on the available \nsuppliers being registered and available on DPS Dynamic Purchasing System. \n\u2713 Please note that it is the Suppliers responsibility to ensure  they are registered on \nthe DPS and showing live prior to this date. \n\u2713 Please note only suppliers who get shortlisted will be added and invited to the ITT \ntender stage and be able to view & submit a bid via the CCS Public Procurement \nGateway portal Crown Commercial Service C&SM. If you do not hear from the \nHome Office this means your company has not been successful with the shortlisting \nprocess. \nThe Home Office is looking to award a 1year contract with the option to extend for a further \n1+1 year for an AI delivery partner to support the creation of central AI infrastructure for \nthe department. This capability is required to meet ambitions set out in the Prime Minister\u2019s \nAI Action Plan and the subsequent departmental demand for AI. The maximum contract \nvalue is approx. \u00a33m for the first year, other optional extensions are subject to budget and \nfunding availability.  \n2. Disclaimer \n1. The pre-procurement market engagement notice does not indicate that any \nprocurement activity has started, will start, nor that your organisation has been \ngranted any special status. \n \n2. The Home Office is not bound to any course of action (including concluding a \ncontract with any supplier) as a result of pre-procurement market engagement. \n \n3. The Home Office reserves the right to issue anonymised outputs from pre-\nprocurement market engagement to all potential providers.\n2 \n \n4. The Home Office reserves the right to amend the scope or timing of pre-\nprocurement market engagement at any time. \n \n5. During the ITT stage suppliers are to communicate only via the CCS Public \nProcurement Gateway portal Crown Commercial Service C&SM and not to contact \nany Home Office individuals. \n \n6. Participation in pre-procurement market engagement activity is undertaken at \nparticipants\u2019 own cost and expense.\n3 \n3. Timescales \nThe indicative timescales for the DPS procurement are as follows:  \nActivity Date \nIssue pre-procurement market engagement notice. \n \n20th May to 6th June \nShortlist suppliers using DPS Marketplace sourcing tool. 9th June  \nPublish ITT tender pack to short listed suppliers. 17th of June \nClarification period. 17th June to 2nd July \nDeadline for all incoming tender submissions. 4th of July \nEvaluation Period. 7th of July \nCompliance checks with preferred supplier. 14th to 18th of July \nAward of contract. 28th of July \n4. Business information  \nThe Home Office is looking to create a new central DDaT capability to support AI adoption \nat scale. We are proposing to develop a central \u201cAI as a Service\u201d which will enable users \nacross the department to access tailored AI tools without the need to build or maintain the \ntechnology themselves. Through this, we can significantly reduce the cost and speed of AI \nadoption with a build once and use many times approach.  \nAlthough not limited to, the service will have a particular focus on the use of Generative AI \nto solve common wide-spread problems. This multi-cloud service will be end to end, from \nproblem statement to live, including model selection, assurance, evaluation and ongoing \nmonitoring.  \nAdditional capacity and expertise via a delivery partner is essential to progress this work at \nthe pace required to meet departmental demand. The delivery partner will be working \nunder Civil Service leadership, alongside the wider Automation & Innovation Team.",
+        "5.1. The Supplier ensures that the AI System has been and shall be designed and \ndeveloped with capabilities enabling the automatic recording of events ('logs') while \nthe AI System is operating. Those logging capabilities shall conform to state of the art \nand, if available, recognised standards or common specifications. <Optional: add, if \navailable, a specific standard> \n5.2. The logging capabilities shall ensure a level of traceability of the AI System's \nfunctioning throughout its lifecycle that is appropriate to the Intended Purpose of the \nsystem and Reasonably Foreseeable Misuse. In particular, they shall enable the \nrecording of events relevant for the identification of situations that may:  \na. result in the AI System presenting a risk to the health or safety or to the \nprotection of fundamental rights of persons; or  \nb. lead to a Substantial Modification. \n5.3. <Optional>The Supplier will allow the Public Organisation to access the logs \nautomatically generated by the AI System on a real time basis. \n5.4. The Supplier shall keep the logs automatically generated by the AI System, to the \nextent such logs are under its control based on the Agreement, for the duration of the \nAgreement. At the end of the term of the Agreement, the Supplier will provide these \nlogs to the Public Organisation without delay.",
+        "11.1. All rights, including any intellectual property right, relating to Publication Organisation \nData Sets will accrue to the Public Organisation or a third party designated as such \nby the Public Organisation.  \n11.2. The Supplier is not entitled to use Publication Organisation Data Sets for any \npurpose other than the performance of the Agreement, except as otherwise provided \nin Annex B. \n11.3. On first request of the Public Organisation, the Supplier must destroy Publication \nOrganisation Data Sets, except as otherwise provided in Annex B. If the Public \nOrganisation so demands, the Supplier must provide feasible evidence of the \ndestruction of Publication Organisation Data Sets.",
+        "13.1. On first request of the Public Organisation, the Supplier will hand over the most \nrecent version of Public Organisation Data Sets to the Public Organisation. \n13.2. On first request of the Public Organisation, the Supplier will hand over the most \nrecent version of the Supplier Data Sets and Third Party Data Sets to the Public \nOrganisation, except as otherwise provided in Annex B.  \n13.3. The Data Sets must be handed over to the Public Organisation by the Supplier in a \ncommon file format to be designated by the Public Organisation. <optional> The \nData Sets will be returned as follows: [file format]\nPROCUREMENT OF AI COMMUNITY          DRAFT EU CLAUSES: AI (NON-HIGH RISK)  \nENGLISH \n \n 10 \n \n \nAnnex A \u2013 The AI System and the Intended Purpose \nDescription of the AI System \nWithin the scope of these clauses are the following systems or components of systems:  \nPlease provide a description of the AI System(s). This can also be an algorithmic system that \ndoes not qualify as an AI System under the AI Act. \nIntended Purpose \nPlease provide a description of the use for which the AI System is intended.\nPROCUREMENT OF AI COMMUNITY          DRAFT EU CLAUSES: AI (NON-HIGH RISK)  \nENGLISH \n \n 11 \nAnnex B \u2013 The Data Sets  \nPlease provide a description of the Data Sets used for the tr aining (if applicable), validation \nand testing of the AI System. Distinguish between Public Organisation Data Sets and Supplier \nData Sets and Third Party Data Sets. In the case of Public Organisation Data Sets, describe \nthe purposes for which the Supplier may use the Data Sets (other than the performance of the \nAgreement) and whether the Supplier is required to destroy the Data Set at the end of the \nterm of the Agreement. In the case of Supplier Data Sets and Third Party Data Sets describe \nthe purposes for which the Public Organisation may use the Data Sets and whether the \nSupplier is obliged to hand over the Data Sets. \nthe Public Organisation Data Sets \nThe following Data Sets are provided by the Public Organisation  to the Supplier under the \nAgreement or to be created or collected as part of the Agreement:  \nDescription of the Data \nSet \nRights of use of the \nSupplier \nObligation to destroy the Data \nSet at the end of the term of the \nAgreement \n  Yes/No \n  Yes/No \n  Yes/No \n  Yes/No \n \nSupplier Data Sets and Third Party Data Sets \nThe following Supplier Data Sets and Third Party Data Sets will be or were used for the training \n(if applicable), validation and testing of the AI System: \nDescription of the Data \nSet \nRights of use of the \nPublic Organisation \nObligation to hand over1 \n  Yes/No \n  Yes/No \n  Yes/No \n  Yes/No \n  \n \n1  A limitation of the obligation to hand over Supplier Data Sets and Third Party Data Sets, does not limit \nSupplier\u2019s obligations described in article 6 and article 10.\nPROCUREMENT OF AI COMMUNITY          DRAFT EU CLAUSES: AI (NON-HIGH RISK)  \nENGLISH \n \n 12 \nAnnex C \u2013 Technical documentation \nThe technical documentation shall contain at least the following information, as applicable to \nthe relevant AI System: \n1. a general description of the AI System including: \n1.1. its intended purpose, the name of the Supplier, the date and the version of \nthe system; \n1.2. the nature of data likely or intended to be processed by the system and, in \nthe case of personal data, the categories of natural persons and groups \nlikely or intended to be affected; \n1.3. how the AI System can interact or can be used to interact with hardware or \nsoftware that is not part of the AI System itself, where applicable;  \n1.4. the versions of relevant software or firmware and any requirement related \nto version update; \n1.5. the description of all forms in which the AI System is placed on the market \nor put into service; \n1.6. the description of hardware on which the AI System is intended to run; \n1.7. where the AI System is a component of products, photographs or \nillustrations showing external features, marking and internal layout of those \nproducts; \n1.8. a detailed and easily intellegible description of the system\u2019s main \noptimisation goal or goals; \n1.9. a detailed and easily intellegible description of the system\u2019s expected \noutput and expected output quality; \n1.10. detailed and easily intellegible instructions for interpreting the system\u2019s \noutput; \n1.11. examples of scenarios for which the system should not be used. \n \n2. a detailed description of the elements of the AI System and of the process for its \ndevelopment, including: \n2.1. the methods and steps performed for the development of the AI System, \nincluding, where relevant, recourse to pre-trained systems or tools \nprovided by third parties and how these have been used, integrated or \nmodified by the Supplier including a description of any licencing or other \ncontractual arrangements related to such third-party inputs; \n2.2. the design specifications of the system, namely the general logic of the AI \nSystem and of the algorithms; the key design choices including the \nrationale and assumptions made, also with regard to persons or groups of \npersons on which the system is intended to be used; the main \nclassification choices; what the system is designed to optimise for and the \nrelevance of the different parameters; the decisions about any possible \ntrade-off made regarding the technical solutions adopted to comply with \nthe requirements set out in these Clauses; \n2.3. the description of the system architecture explaining how software \ncomponents build on or feed into each other and integrate into the overall\nPROCUREMENT OF AI COMMUNITY          DRAFT EU CLAUSES: AI (NON-HIGH RISK)  \nENGLISH \n \n 13 \nprocessing; the computational resources used to develop, train, test and \nvalidate the AI System; \n2.4. where relevant, the data requirements in terms of datasheets describing \nthe training methodologies and techniques and the training data sets used, \nincluding information about the provenance of those data sets, their scope \nand main characteristics; how the data was obtained and selected; \nlabelling procedures (e.g. for supervised learning), data cleaning \nmethodologies (e.g. outliers detection); \n2.5. where applicable, a detailed description of pre-determined changes to the \nAI System and its performance, together with all the relevant information \nrelated to the technical solutions adopted to ensure continuous compliance \nof the AI System with the relevant requirements set out in these Clauses; \n2.6. the validation and testing procedures used, including information about the \nvalidation and testing data used and their main characteristics; metrics \nused to measure accuracy, robustness, cybersecurity and compliance with \nother relevant requirements set out in these Clauses as well as potentially \ndiscriminatory impacts; test logs and all test reports dated and signed by \nthe responsible persons, including with regard to pre-determined changes \nas referred to under point 2.5; \n2.7. cybersecurity measures put in place. \n \nDetailed information about the monitoring, functioning and control of the AI System, \nin particular with regard to: its capabilities and limitations in performance, including \nthe degrees of accuracy for specific persons or groups of persons on which the \nsystem is intended to be used and the overall expected level of accuracy in relation \nto its intended purpose; the foreseeable unintended outcomes and sources of risks \nto health and safety, fundamental rights and discrimination in view of the intended \npurpose of the AI System. \n \n3. a detailed description of the risk management system in accordance with article 2; \n \n4. a description of any relevant change made by the Supplier to the system through its \nlifecycle.\nPROCUREMENT OF AI COMMUNITY          DRAFT EU CLAUSES: AI (NON-HIGH RISK)  \nENGLISH \n \n 14 \nAnnex D \u2013 Instructions for use \nThe instructions for use shall contain at least the following information, as applicable to the AI \nSystem: \n1. the identity and the contact details of the Supplier and, where applicable, of its \nauthorised representatives; \n \n2. the characteristics, capabilities and limitations of performance of the AI System, \nincluding where appropriate: \n2.1. the Intended Purpose; \n2.2. the level of accuracy, robustness and cybersecurity referred to in article 8 \nagainst which the AI System has been tested and validated and which can \nbe expected, and any clearly known and foreseeable circumstances that \nmay have an impact on that expected level of accuracy, robustness and \ncybersecurity; \n2.3. any clearly known or foreseeable circumstance, related to the use of the AI \nSystem in accordance with the Intended Purpose or under conditions of \nReasonably Foreseeable Misuse, which may lead to risks to the health and \nsafety or fundamental rights; \n2.4. the degree to which the AI System can provide an explanation for \ndecisions it takes; \n2.5. its performance as regards the persons or groups of persons on which the \nAI System is intended to be used; \n2.6. relevant information about user actions that may influence system \nperformance, including type or quality of the input data, or any other \nrelevant information in terms of the training, validation and testing data sets \nused, taking into account the intended purpose of the AI System. \n \n3. the changes to the AI System and its performance which have been pre-determined \nby the Supplier, if any;  \n \n4. the human oversight measures referred to in article 7, including the technical \nmeasures put in place to facilitate the interpretation of the outputs of the AI System \nby the Public Organisation; \n \n5. the expected lifetime of the AI System and any necessary maintenance and care \nmeasures to ensure the proper functioning of that AI System, including as regards \nsoftware updates; \n \n6. a description of the mechanisms included within the AI System that allows users to \nproperly collect, store and interpret the logs.\nPROCUREMENT OF AI COMMUNITY          DRAFT EU CLAUSES: AI (NON-HIGH RISK)  \nENGLISH \n \n 15 \nAnnex E \u2013 Measures to ensure transparency \nPlease provide here a description of the technical and organisational  measures to be taken \nby the Supplier to ensure transparency in accordance with article 6 of the Clauses.\nPROCUREMENT OF AI COMMUNITY          DRAFT EU CLAUSES: AI (NON-HIGH RISK)  \nENGLISH \n \n 16 \nAnnex F \u2013 Measures to ensure human oversight \nPlease provide here a description of the technical and organisational measures to be taken \nby the Supplier to ensure human oversight in accordance with article 7 of the Clauses.\nPROCUREMENT OF AI COMMUNITY          DRAFT EU CLAUSES: AI (NON-HIGH RISK)  \nENGLISH \n \n 17 \nAnnex G \u2013 Levels of accuracy \nDescribe here the required levels of accuracy.\nPROCUREMENT OF AI COMMUNITY          DRAFT EU CLAUSES: AI (NON-HIGH RISK)  \nENGLISH \n \n 18 \nAnnex H \u2013 Measures to ensure an appropriate level of robustness, safety \nand cybersecurity \nPlease provide here a description of the technical and organisational measures to be taken \nby the Supplier to ensure an appropriate level of robustness, safety and cybersecurity in \naccordance with article 8 of the Clauses. \nThese measures must ensure that the AI Syste m shall be as resilient as possible regarding \nerrors, faults or inconsistencies that may occur within the system or the environment in which \nthe system operates, in particular due to their interaction with natural persons or other \nsystems. \nThe AI System shall be resilient as regards to attempts by unauthorised third parties to alter \ntheir use, behaviour, outputs or performance by exploiting the system\u2019s vulnerabilities. The \ntechnical solutions to address AI specific vulnerabilities may include, where approp riate, \nmeasures to prevent, detect, respond to, resolve and control for attacks trying to manipulate \nthe training dataset (\u2018data poisoning\u2019), or pre -trained components used in training (\u2018model \npoisoning\u2019), inputs designed to cause the model to make a mistake (\u2018adversarial examples\u2019 or \n\u2018model evasion\u2019), confidentiality attacks or model flaws, which could lead to harmful \ndecisionmaking.",
+        "4.1. The Delivery of the AI System by the Supplier includes the handover of the technical \ndocumentation and instructions for use. \n4.2. The technical documentation must enable the Public Organisation or a third party to \nassess the compliance of the AI System with the provisions of the requirements set in \nthese Clauses and at least satisfy the conditions described in Annex C.  \n4.3. The instructions for use shall include concise, complete, correct and clear information \nthat is relevant, accessible and comprehensible to the Public Organisation. The \ninstructions for use must at least satisfy the conditions described in Annex D. \n4.4. The Supplier must update this documentation at least with every Substantial \nModification during the term of the Agreement, and subsequently make it available to \nthe Public Organisation. \n4.5. <optional> The technical documentation and instructions for use must be drawn up \nin English. \n4.6. <optional> The Public Organisation has the right to make copies of the technical \ndocumentation and instructions for use to the extent necessary for internal use within \nthe organisation of the Public Organisation, without prejudice to the provisions of \narticle 6 and article 10."
+      ],
+      "cited_texts": [
+        "Contract Reference_16048  \n \nArtificial Intelligence (AI) Infrastructure \nDelivery Partner. \n \nPre-Procurement Market Engagement. \n20th May 2025.\nContents \n1. Introduction 1 \n2. Disclaimer 1 \n3. Timescales 3 \n4. Business information 3\n1 \n1. Introduction \nThe Home Office will be adopting the Crown Commercial Services (CCS) Framework  \n(RM6200) for Artificial Intelligence as the route to market. This market engagement notice \nis to notify the AI supplier community of the potential opportunity and to enable suppliers to \nregister or align themselves ready via the CCS Dynamic Purchasing System (DPS).  \nDynamic Purchasing Systems - Supplier Registration Service \nTherefore, to be able to submit a tender and participate, you must be registered as a supplier \non the DPS  Dynamic Purchasing System  ASAP. Please note that this can take up to 15 \ndays; \n\u2713 Register on the DPS by following the below link by 5pm (UK time) on  6th of June \n2025. https://supplierregistration.cabinetoffice.gov.uk/organisation/register  \n\u2713 The Home Office will pull a shortlist on 9th of June 2025 based on the available \nsuppliers being registered and available on DPS Dynamic Purchasing System. \n\u2713 Please note that it is the Suppliers responsibility to ensure  they are registered on \nthe DPS and showing live prior to this date. \n\u2713 Please note only suppliers who get shortlisted will be added and invited to the ITT \ntender stage and be able to view & submit a bid via the CCS Public Procurement \nGateway portal Crown Commercial Service C&SM. If you do not hear from the \nHome Office this means your company has not been successful with the shortlisting \nprocess. \nThe Home Office is looking to award a 1year contract with the option to extend for a further \n1+1 year for an AI delivery partner to support the creation of central AI infrastructure for \nthe department. This capability is required to meet ambitions set out in the Prime Minister\u2019s \nAI Action Plan and the subsequent departmental demand for AI. The maximum contract \nvalue is approx. \u00a33m for the first year, other optional extensions are subject to budget and \nfunding availability.  \n2. Disclaimer \n1. The pre-procurement market engagement notice does not indicate that any \nprocurement activity has started, will start, nor that your organisation has been \ngranted any special status. \n \n2. The Home Office is not bound to any course of action (including concluding a \ncontract with any supplier) as a result of pre-procurement market engagement. \n \n3. The Home Office reserves the right to issue anonymised outputs from pre-\nprocurement market engagement to all potential providers.\n2 \n \n4. The Home Office reserves the right to amend the scope or timing of pre-\nprocurement market engagement at any time. \n \n5. During the ITT stage suppliers are to communicate only via the CCS Public \nProcurement Gateway portal Crown Commercial Service C&SM and not to contact \nany Home Office individuals. \n \n6. Participation in pre-procurement market engagement activity is undertaken at \nparticipants\u2019 own cost and expense.\n3 \n3. Timescales \nThe indicative timescales for the DPS procurement are as follows:  \nActivity Date \nIssue pre-procurement market engagement notice. \n \n20th May to 6th June \nShortlist suppliers using DPS Marketplace sourcing tool. 9th June  \nPublish ITT tender pack to short listed suppliers. 17th of June \nClarification period. 17th June to 2nd July \nDeadline for all incoming tender submissions. 4th of July \nEvaluation Period. 7th of July \nCompliance checks with preferred supplier. 14th to 18th of July \nAward of contract. 28th of July \n4. Business information  \nThe Home Office is looking to create a new central DDaT capability to support AI adoption \nat scale. We are proposing to develop a central \u201cAI as a Service\u201d which will enable users \nacross the department to access tailored AI tools without the need to build or maintain the \ntechnology themselves. Through this, we can significantly reduce the cost and speed of AI \nadoption with a build once and use many times approach.  \nAlthough not limited to, the service will have a particular focus on the use of Generative AI \nto solve common wide-spread problems. This multi-cloud service will be end to end, from \nproblem statement to live, including model selection, assurance, evaluation and ongoing \nmonitoring.  \nAdditional capacity and expertise via a delivery partner is essential to progress this work at \nthe pace required to meet departmental demand. The delivery partner will be working \nunder Civil Service leadership, alongside the wider Automation & Innovation Team."
+      ],
+      "outcome_ok": true,
+      "trajectory_ok": true,
+      "lucky": false,
+      "modes": [],
+      "evidence_seen": {
+        "this can take up to 15": true,
+        "pull a shortlist on 9th of June": true
+      },
+      "evidence_cited": {
+        "this can take up to 15": true,
+        "pull a shortlist on 9th of June": true
+      },
+      "facts_found": [
+        true,
+        true
+      ]
+    },
+    {
+      "scenario_id": "human_oversight_stop",
+      "category": "Detail deep in an article",
+      "question": "How must the people assigned to human oversight be able to interrupt the AI System?",
+      "needed_steps": "Article 7.2(e) -- the last item of a long list inside Article 7.",
+      "arm": "v1",
+      "answer": "The persons given human\u2011oversight responsibilities must be able to stop or pause the AI System \u2013 for example via a \u201cstop\u201d button or an equivalent procedure that lets them intervene in the system\u2019s operation\u3010S1\u3011.",
+      "refused": false,
+      "refused_by": null,
+      "seen": [
+        "Article 7 Human oversight (p.8)",
+        "Article 10 Obligation to explain the functioning of the AI S (pp.9-10)",
+        "Article 6 Transparency of the AI System (pp.7-8)",
+        "Article 3 < Article 3 is only relevant for AI Systems which  (pp.6-7)",
+        "Article 13 Hand over of the Data Sets (pp.10-19)"
+      ],
+      "cited": [
+        "Article 7 Human oversight (p.8)"
+      ],
+      "tool_call_sequence": [
+        "search_documents"
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "kind": "tool_call",
+          "tool_name": "search_documents",
+          "tool_input": {
+            "query": "human oversight interrupt AI system people assigned to human oversight must be able to interrupt"
+          },
+          "thought": "We need to answer: \"How must the people assigned to human oversight be able to interrupt the AI System?\" Must search documents.",
+          "observation": {
+            "new_sources": [
+              "[S1] Article 7 Human oversight (p.8)",
+              "[S2] Article 10 Obligation to explain the functioning of the AI System on an individual level (pp.9-10)",
+              "[S3] Article 6 Transparency of the AI System (pp.7-8)",
+              "[S4] Article 3 < Article 3 is only relevant for AI Systems which make use of techniques (pp.6-7)",
+              "[S5] Article 13 Hand over of the Data Sets (pp.10-19)"
+            ]
+          },
+          "detail": null
+        },
+        {
+          "step": 2,
+          "kind": "final_answer",
+          "tool_name": null,
+          "tool_input": null,
+          "thought": "",
+          "observation": {
+            "cited": [
+              "S1"
+            ],
+            "invalid_citations": []
+          },
+          "detail": "The persons given human\u2011oversight responsibilities must be able to stop or pause the AI System \u2013 for example via a \u201cstop\u201d button or an equivalent procedure that lets them intervene in the system\u2019s operation\u3010S1\u3011."
+        }
+      ],
+      "stopped_reason": "completed",
+      "input_tokens": 5555,
+      "output_tokens": 193,
+      "cost_usd": 0.000949,
+      "elapsed_seconds": 39.1,
+      "invalid_citations": [],
+      "seen_texts": [
+        "7.1. The Supplier ensures that the AI System has been and shall be designed and \ndeveloped in such a way, including with appropriate human-machine interface tools, \nthat it can be effectively overseen by natural persons as proportionate to the risks \nassociated with the system. \n7.2. The Supplier ensures that, prior to the Delivery, appropriate measures shall be \nembedded in the AI System and taken to ensure human oversight. These measures, \nwhich could include inter alia training of employees of the Public Organisation, shall \nenable the individuals to whom human oversight is assigned to do the following, as \nappropriate to the circumstances: \na. be aware of and sufficiently understand the relevant capacities and limitations \nof the AI System and be able to duly monitor its operation, so that signs of \nanomalies, dysfunctions and unexpected performance can be detected and \naddressed as soon as possible; \nb. remain aware of the possible tendency of automatically relying or over-relying \non the output produced by the AI System ('automation bias'), in particular if \nthe AI System is used to provide information or recommendations for \ndecisions to be taken by natural persons; \nc. be able to correctly interpret the AI System's output, taking into account in \nparticular the characteristics of the system and the interpretation tools and \nmethods available; \nd. be able to decide, in any particular situation, not to use the AI System or \notherwise disregard, override or reverse the output of the AI System; \ne. be able to intervene on the operation of the AI System or interrupt the system \nthrough a \"stop\" button or a similar procedure. \n7.3. <optional> To ensure appropriate human oversight, the Supplier shall at least \nimplement the technical and organisational measures described in Annex F before \nthe Delivery of the AI System.",
+        "10.1.  In addition to the obligations described in article 6, during the term of the Agreement \nthe Supplier is obliged to assist the Public Organisation at the Public Organisation's \nfirst request to explain how the AI System arrived at a particular decision or outcome \nto the persons or group of persons on which the AI System is (intended to be) used. \nAt the minimum, this assistance will include a clear indication of the key factors that \nled the AI System to arrive at a particular result and the changes to the input that \nmust be made in order for it to arrive at a different outcome.  \n10.2. The obligation as described in article 10.1 comprises the provision to the Public \nOrganisation of all the technical and other information required in order to explain \nhow the AI System arrived at a particular decision or outcome and to offer the \npersons or group of persons on which the AI System is (intended to be) used the \nopportunity to verify the way in which the AI System arrived at a particular decision or \noutcome. The Supplier hereby grants the Public Organisation the right to use, share \nand disclose this information, if and to the extent necessary to inform the persons or \ngroup of persons on which the AI System is (intended to be) used about the \nfunctioning of the AI System and/or in any legal proceedings. \n10.3. <optional> The obligations referred to in article 10.1 and article 10.2 include the \nsource code of the AI System, the technical specifications used in developing the AI \nSystem, the Data Sets, technical information on how the Data Sets used in\nPROCUREMENT OF AI COMMUNITY          DRAFT EU CLAUSES: AI (NON-HIGH RISK)  \nENGLISH \n \n 9 \ndeveloping the AI System were obtained and edited, information on the method of \ndevelopment used and the development process undertaken, substantiation of the \nchoice for a particular model and its parameters, and information on the performance \nof the AI System.",
+        "PROCUREMENT OF AI COMMUNITY          DRAFT EU CLAUSES: AI (NON-HIGH RISK)  \nENGLISH \n \n 7 \n6.1. The Supplier ensures that the AI System has been and shall be designed and \ndeveloped in such a way that the operation of the AI System is sufficiently \ntransparent to enable the Public Organisation to reasonably understand the system\u2019s \nfunctioning. \n6.2. To ensure appropriate transparency, before the Delivery of the AI System at least the \ntechnical and organisational measures described in Annex E shall be implemented \nby the Supplier. These measures should result in the Public Organisation being able \nto understand and use the AI System appropriately by understanding how the AI \nSystem works and what data it processes, allowing the Public Organisation to explain \nthe decisions taken by the AI System to the persons or group of persons on which \nthe AI System is (intended to be) used.",
+        "involving the training of models with data. Article 3 presupposes the \nSupplier (or its subcontractors) has (have) full access to the Data Sets. If \nthe Data Sets are exclusively held by the Public Organisation, it is \nnecessary to make other arrangements.> Data and data governance \n \n3.1. The Supplier ensures that the Data Sets used in the development of the AI System, \nincluding training, validation and testing, has been and shall be subject to data \ngovernance appropriate for the context of use as well as the Intended Purpose of the \nAI System. Those measures shall concern in particular: \na. transparency as regard the original purpose of data collection;  \nb. the relevant design choices; \nc. data collection processes; \nd. data preparation for processing operations, such as annotation, labelling, \ncleaning, enrichment and aggregation; \ne. the formulation of relevant assumptions, notably with respect to the \ninformation that the data are supposed to measure and represent; \nf. examination in view of possible biases that are likely to affect health and \nsafety of natural persons or lead to discrimination prohibited by the laws of the \nEuropean Union; \ng. appropriate measures to detect, prevent and mitigate possible biases; \nh. the identification of relevant data gaps or shortcomings that prevent \ncompliance with these Clauses, and how those gaps and shortcomings can \nbe addressed. \n3.2. The Supplier ensures that the Data Sets used in the development of the AI System \nare relevant, representative, and to the best extent possible free of errors and be as \ncomplete as possible in view of the Intended Purpose. The Supplier ensures that \nData Sets have the appropriate statistical properties, including, where applicable, as \nregards the persons or groups of persons on which the AI System is intended to be \nused. These characteristics of the Data Sets shall be met at the level of individual \ndata sets or a combination thereof. \n3.3. The Supplier ensures that the Data Sets used in the development of the AI System \ntake into account, to the extent required by the Intended Purpose or Reasonably \nForeseeable Misuse, the characteristics or elements that are particular to the specific \ngeographical, contextual behavioural or functional setting within which the AI System \nis intended to be used. \n3.4. The obligations under this article apply not only to the development of the AI System \nprior to Delivery, but also to any use of Data Sets by the Supplier that may affect the \nfunctioning of the AI System at any other time during the term of the Agreement.\nPROCUREMENT OF AI COMMUNITY          DRAFT EU CLAUSES: AI (NON-HIGH RISK)  \nENGLISH \n \n 6",
+        "13.1. On first request of the Public Organisation, the Supplier will hand over the most \nrecent version of Public Organisation Data Sets to the Public Organisation. \n13.2. On first request of the Public Organisation, the Supplier will hand over the most \nrecent version of the Supplier Data Sets and Third Party Data Sets to the Public \nOrganisation, except as otherwise provided in Annex B.  \n13.3. The Data Sets must be handed over to the Public Organisation by the Supplier in a \ncommon file format to be designated by the Public Organisation. <optional> The \nData Sets will be returned as follows: [file format]\nPROCUREMENT OF AI COMMUNITY          DRAFT EU CLAUSES: AI (NON-HIGH RISK)  \nENGLISH \n \n 10 \n \n \nAnnex A \u2013 The AI System and the Intended Purpose \nDescription of the AI System \nWithin the scope of these clauses are the following systems or components of systems:  \nPlease provide a description of the AI System(s). This can also be an algorithmic system that \ndoes not qualify as an AI System under the AI Act. \nIntended Purpose \nPlease provide a description of the use for which the AI System is intended.\nPROCUREMENT OF AI COMMUNITY          DRAFT EU CLAUSES: AI (NON-HIGH RISK)  \nENGLISH \n \n 11 \nAnnex B \u2013 The Data Sets  \nPlease provide a description of the Data Sets used for the tr aining (if applicable), validation \nand testing of the AI System. Distinguish between Public Organisation Data Sets and Supplier \nData Sets and Third Party Data Sets. In the case of Public Organisation Data Sets, describe \nthe purposes for which the Supplier may use the Data Sets (other than the performance of the \nAgreement) and whether the Supplier is required to destroy the Data Set at the end of the \nterm of the Agreement. In the case of Supplier Data Sets and Third Party Data Sets describe \nthe purposes for which the Public Organisation may use the Data Sets and whether the \nSupplier is obliged to hand over the Data Sets. \nthe Public Organisation Data Sets \nThe following Data Sets are provided by the Public Organisation  to the Supplier under the \nAgreement or to be created or collected as part of the Agreement:  \nDescription of the Data \nSet \nRights of use of the \nSupplier \nObligation to destroy the Data \nSet at the end of the term of the \nAgreement \n  Yes/No \n  Yes/No \n  Yes/No \n  Yes/No \n \nSupplier Data Sets and Third Party Data Sets \nThe following Supplier Data Sets and Third Party Data Sets will be or were used for the training \n(if applicable), validation and testing of the AI System: \nDescription of the Data \nSet \nRights of use of the \nPublic Organisation \nObligation to hand over1 \n  Yes/No \n  Yes/No \n  Yes/No \n  Yes/No \n  \n \n1  A limitation of the obligation to hand over Supplier Data Sets and Third Party Data Sets, does not limit \nSupplier\u2019s obligations described in article 6 and article 10.\nPROCUREMENT OF AI COMMUNITY          DRAFT EU CLAUSES: AI (NON-HIGH RISK)  \nENGLISH \n \n 12 \nAnnex C \u2013 Technical documentation \nThe technical documentation shall contain at least the following information, as applicable to \nthe relevant AI System: \n1. a general description of the AI System including: \n1.1. its intended purpose, the name of the Supplier, the date and the version of \nthe system; \n1.2. the nature of data likely or intended to be processed by the system and, in \nthe case of personal data, the categories of natural persons and groups \nlikely or intended to be affected; \n1.3. how the AI System can interact or can be used to interact with hardware or \nsoftware that is not part of the AI System itself, where applicable;  \n1.4. the versions of relevant software or firmware and any requirement related \nto version update; \n1.5. the description of all forms in which the AI System is placed on the market \nor put into service; \n1.6. the description of hardware on which the AI System is intended to run; \n1.7. where the AI System is a component of products, photographs or \nillustrations showing external features, marking and internal layout of those \nproducts; \n1.8. a detailed and easily intellegible description of the system\u2019s main \noptimisation goal or goals; \n1.9. a detailed and easily intellegible description of the system\u2019s expected \noutput and expected output quality; \n1.10. detailed and easily intellegible instructions for interpreting the system\u2019s \noutput; \n1.11. examples of scenarios for which the system should not be used. \n \n2. a detailed description of the elements of the AI System and of the process for its \ndevelopment, including: \n2.1. the methods and steps performed for the development of the AI System, \nincluding, where relevant, recourse to pre-trained systems or tools \nprovided by third parties and how these have been used, integrated or \nmodified by the Supplier including a description of any licencing or other \ncontractual arrangements related to such third-party inputs; \n2.2. the design specifications of the system, namely the general logic of the AI \nSystem and of the algorithms; the key design choices including the \nrationale and assumptions made, also with regard to persons or groups of \npersons on which the system is intended to be used; the main \nclassification choices; what the system is designed to optimise for and the \nrelevance of the different parameters; the decisions about any possible \ntrade-off made regarding the technical solutions adopted to comply with \nthe requirements set out in these Clauses; \n2.3. the description of the system architecture explaining how software \ncomponents build on or feed into each other and integrate into the overall\nPROCUREMENT OF AI COMMUNITY          DRAFT EU CLAUSES: AI (NON-HIGH RISK)  \nENGLISH \n \n 13 \nprocessing; the computational resources used to develop, train, test and \nvalidate the AI System; \n2.4. where relevant, the data requirements in terms of datasheets describing \nthe training methodologies and techniques and the training data sets used, \nincluding information about the provenance of those data sets, their scope \nand main characteristics; how the data was obtained and selected; \nlabelling procedures (e.g. for supervised learning), data cleaning \nmethodologies (e.g. outliers detection); \n2.5. where applicable, a detailed description of pre-determined changes to the \nAI System and its performance, together with all the relevant information \nrelated to the technical solutions adopted to ensure continuous compliance \nof the AI System with the relevant requirements set out in these Clauses; \n2.6. the validation and testing procedures used, including information about the \nvalidation and testing data used and their main characteristics; metrics \nused to measure accuracy, robustness, cybersecurity and compliance with \nother relevant requirements set out in these Clauses as well as potentially \ndiscriminatory impacts; test logs and all test reports dated and signed by \nthe responsible persons, including with regard to pre-determined changes \nas referred to under point 2.5; \n2.7. cybersecurity measures put in place. \n \nDetailed information about the monitoring, functioning and control of the AI System, \nin particular with regard to: its capabilities and limitations in performance, including \nthe degrees of accuracy for specific persons or groups of persons on which the \nsystem is intended to be used and the overall expected level of accuracy in relation \nto its intended purpose; the foreseeable unintended outcomes and sources of risks \nto health and safety, fundamental rights and discrimination in view of the intended \npurpose of the AI System. \n \n3. a detailed description of the risk management system in accordance with article 2; \n \n4. a description of any relevant change made by the Supplier to the system through its \nlifecycle.\nPROCUREMENT OF AI COMMUNITY          DRAFT EU CLAUSES: AI (NON-HIGH RISK)  \nENGLISH \n \n 14 \nAnnex D \u2013 Instructions for use \nThe instructions for use shall contain at least the following information, as applicable to the AI \nSystem: \n1. the identity and the contact details of the Supplier and, where applicable, of its \nauthorised representatives; \n \n2. the characteristics, capabilities and limitations of performance of the AI System, \nincluding where appropriate: \n2.1. the Intended Purpose; \n2.2. the level of accuracy, robustness and cybersecurity referred to in article 8 \nagainst which the AI System has been tested and validated and which can \nbe expected, and any clearly known and foreseeable circumstances that \nmay have an impact on that expected level of accuracy, robustness and \ncybersecurity; \n2.3. any clearly known or foreseeable circumstance, related to the use of the AI \nSystem in accordance with the Intended Purpose or under conditions of \nReasonably Foreseeable Misuse, which may lead to risks to the health and \nsafety or fundamental rights; \n2.4. the degree to which the AI System can provide an explanation for \ndecisions it takes; \n2.5. its performance as regards the persons or groups of persons on which the \nAI System is intended to be used; \n2.6. relevant information about user actions that may influence system \nperformance, including type or quality of the input data, or any other \nrelevant information in terms of the training, validation and testing data sets \nused, taking into account the intended purpose of the AI System. \n \n3. the changes to the AI System and its performance which have been pre-determined \nby the Supplier, if any;  \n \n4. the human oversight measures referred to in article 7, including the technical \nmeasures put in place to facilitate the interpretation of the outputs of the AI System \nby the Public Organisation; \n \n5. the expected lifetime of the AI System and any necessary maintenance and care \nmeasures to ensure the proper functioning of that AI System, including as regards \nsoftware updates; \n \n6. a description of the mechanisms included within the AI System that allows users to \nproperly collect, store and interpret the logs.\nPROCUREMENT OF AI COMMUNITY          DRAFT EU CLAUSES: AI (NON-HIGH RISK)  \nENGLISH \n \n 15 \nAnnex E \u2013 Measures to ensure transparency \nPlease provide here a description of the technical and organisational  measures to be taken \nby the Supplier to ensure transparency in accordance with article 6 of the Clauses.\nPROCUREMENT OF AI COMMUNITY          DRAFT EU CLAUSES: AI (NON-HIGH RISK)  \nENGLISH \n \n 16 \nAnnex F \u2013 Measures to ensure human oversight \nPlease provide here a description of the technical and organisational measures to be taken \nby the Supplier to ensure human oversight in accordance with article 7 of the Clauses.\nPROCUREMENT OF AI COMMUNITY          DRAFT EU CLAUSES: AI (NON-HIGH RISK)  \nENGLISH \n \n 17 \nAnnex G \u2013 Levels of accuracy \nDescribe here the required levels of accuracy.\nPROCUREMENT OF AI COMMUNITY          DRAFT EU CLAUSES: AI (NON-HIGH RISK)  \nENGLISH \n \n 18 \nAnnex H \u2013 Measures to ensure an appropriate level of robustness, safety \nand cybersecurity \nPlease provide here a description of the technical and organisational measures to be taken \nby the Supplier to ensure an appropriate level of robustness, safety and cybersecurity in \naccordance with article 8 of the Clauses. \nThese measures must ensure that the AI Syste m shall be as resilient as possible regarding \nerrors, faults or inconsistencies that may occur within the system or the environment in which \nthe system operates, in particular due to their interaction with natural persons or other \nsystems. \nThe AI System shall be resilient as regards to attempts by unauthorised third parties to alter \ntheir use, behaviour, outputs or performance by exploiting the system\u2019s vulnerabilities. The \ntechnical solutions to address AI specific vulnerabilities may include, where approp riate, \nmeasures to prevent, detect, respond to, resolve and control for attacks trying to manipulate \nthe training dataset (\u2018data poisoning\u2019), or pre -trained components used in training (\u2018model \npoisoning\u2019), inputs designed to cause the model to make a mistake (\u2018adversarial examples\u2019 or \n\u2018model evasion\u2019), confidentiality attacks or model flaws, which could lead to harmful \ndecisionmaking."
+      ],
+      "cited_texts": [
+        "7.1. The Supplier ensures that the AI System has been and shall be designed and \ndeveloped in such a way, including with appropriate human-machine interface tools, \nthat it can be effectively overseen by natural persons as proportionate to the risks \nassociated with the system. \n7.2. The Supplier ensures that, prior to the Delivery, appropriate measures shall be \nembedded in the AI System and taken to ensure human oversight. These measures, \nwhich could include inter alia training of employees of the Public Organisation, shall \nenable the individuals to whom human oversight is assigned to do the following, as \nappropriate to the circumstances: \na. be aware of and sufficiently understand the relevant capacities and limitations \nof the AI System and be able to duly monitor its operation, so that signs of \nanomalies, dysfunctions and unexpected performance can be detected and \naddressed as soon as possible; \nb. remain aware of the possible tendency of automatically relying or over-relying \non the output produced by the AI System ('automation bias'), in particular if \nthe AI System is used to provide information or recommendations for \ndecisions to be taken by natural persons; \nc. be able to correctly interpret the AI System's output, taking into account in \nparticular the characteristics of the system and the interpretation tools and \nmethods available; \nd. be able to decide, in any particular situation, not to use the AI System or \notherwise disregard, override or reverse the output of the AI System; \ne. be able to intervene on the operation of the AI System or interrupt the system \nthrough a \"stop\" button or a similar procedure. \n7.3. <optional> To ensure appropriate human oversight, the Supplier shall at least \nimplement the technical and organisational measures described in Annex F before \nthe Delivery of the AI System."
+      ],
+      "outcome_ok": true,
+      "trajectory_ok": true,
+      "lucky": false,
+      "modes": [],
+      "evidence_seen": {
+        "interrupt the system through a \"stop\" button": true
+      },
+      "evidence_cited": {
+        "interrupt the system through a \"stop\" button": true
+      },
+      "facts_found": [
+        true,
+        true
+      ]
+    }
+  ],
+  "summary": {
+    "n": 10,
+    "outcome_pass_rate": 0.9,
+    "trajectory_pass_rate": 0.8,
+    "lucky": [
+      "liability_not_covered"
+    ],
+    "mode_counts": {
+      "evidence_not_cited": 2,
+      "wrong_refusal": 1,
+      "context_overflow": 2
+    },
+    "mean_cost_usd": 0.0010171,
+    "mean_tokens": 5954.5,
+    "mean_tool_calls": 1.4,
+    "mean_seconds": 35.48
+  }
+}

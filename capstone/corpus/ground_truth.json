@@ -1,0 +1,2434 @@
+[
+ {
+  "id": "C001",
+  "name": "Quillfern Freight Ltd",
+  "msa_id": "MSA-2021-28001",
+  "annual_fees": 1240000,
+  "msa_effective": "2021-03-30",
+  "law": "England and Wales",
+  "venue": "the courts of England and Wales, sitting in London,",
+  "cap": {
+   "text": "the Fees paid or payable in the twelve (12) months preceding the claim",
+   "doc": "MSA",
+   "effective": "2021-03-30",
+   "key_terms": [
+    "twelve (12) months"
+   ]
+  },
+  "termination_convenience": {
+   "days": 90,
+   "doc": "MSA",
+   "clause": "13.2",
+   "effective": "2021-03-30"
+  },
+  "payment_terms": {
+   "days": 30,
+   "doc": "MSA",
+   "effective": "2021-03-30"
+  },
+  "affiliate": "schedule 1: controlled by the Customer AND named in Annex 1-A; parents and sister companies excluded",
+  "approved_affiliates": [
+   "Quillfern Freight Services Ltd",
+   "Quillfern Freight Holdings BV"
+  ],
+  "sow_conflict": null,
+  "sow_cap": null,
+  "amendment1": null,
+  "amendment2": null,
+  "scanned": [],
+  "superseded_clauses": []
+ },
+ {
+  "id": "C002",
+  "name": "Juniperhay Analytics Inc.",
+  "msa_id": "MSA-2021-89802",
+  "annual_fees": 395000,
+  "msa_effective": "2021-04-19",
+  "law": "New York",
+  "venue": "the state and federal courts located in New York County, New York",
+  "cap": {
+   "text": "the Fees paid or payable in the twelve (12) months preceding the claim",
+   "doc": "MSA",
+   "effective": "2021-04-19",
+   "key_terms": [
+    "twelve (12) months"
+   ]
+  },
+  "termination_convenience": {
+   "days": 60,
+   "doc": "MSA",
+   "clause": "13.2",
+   "effective": "2021-04-19"
+  },
+  "payment_terms": {
+   "days": 30,
+   "doc": "MSA",
+   "effective": "2021-04-19"
+  },
+  "affiliate": "schedule 1: controlled by the Customer AND named in Annex 1-A; parents and sister companies excluded",
+  "approved_affiliates": [
+   "Juniperhay Analytics Labs Inc.",
+   "Juniperhay Analytics Services Ltd"
+  ],
+  "sow_conflict": null,
+  "sow_cap": null,
+  "amendment1": null,
+  "amendment2": null,
+  "scanned": [],
+  "superseded_clauses": []
+ },
+ {
+  "id": "C003",
+  "name": "Corrivale Biologics LLC",
+  "msa_id": "MSA-2023-27503",
+  "annual_fees": 180000,
+  "msa_effective": "2023-04-22",
+  "law": "Delaware",
+  "venue": "the Court of Chancery of the State of Delaware",
+  "cap": {
+   "text": "the Fees paid or payable in the twelve (12) months preceding the claim",
+   "doc": "MSA",
+   "effective": "2023-04-22",
+   "key_terms": [
+    "twelve (12) months"
+   ]
+  },
+  "termination_convenience": {
+   "days": 90,
+   "doc": "MSA",
+   "clause": "13.2",
+   "effective": "2023-04-22"
+  },
+  "payment_terms": {
+   "days": 30,
+   "doc": "MSA",
+   "effective": "2023-04-22"
+  },
+  "affiliate": "schedule 1: controlled by the Customer AND named in Annex 1-A; parents and sister companies excluded",
+  "approved_affiliates": [
+   "Corrivale Biologics Logistics GmbH",
+   "Corrivale Biologics Holdings BV"
+  ],
+  "sow_conflict": null,
+  "sow_cap": null,
+  "amendment1": null,
+  "amendment2": null,
+  "scanned": [],
+  "superseded_clauses": []
+ },
+ {
+  "id": "C004",
+  "name": "Larchmere Telecom GmbH",
+  "msa_id": "MSA-2021-92404",
+  "annual_fees": 560000,
+  "msa_effective": "2021-07-19",
+  "law": "Germany",
+  "venue": "the courts of Frankfurt am Main",
+  "cap": {
+   "text": "the Fees paid or payable in the twelve (12) months preceding the claim",
+   "doc": "MSA",
+   "effective": "2021-07-19",
+   "key_terms": [
+    "twelve (12) months"
+   ]
+  },
+  "termination_convenience": {
+   "days": 90,
+   "doc": "MSA",
+   "clause": "13.2",
+   "effective": "2021-07-19"
+  },
+  "payment_terms": {
+   "days": 30,
+   "doc": "MSA",
+   "effective": "2021-07-19"
+  },
+  "affiliate": "schedule 1: controlled by the Customer AND named in Annex 1-A; parents and sister companies excluded",
+  "approved_affiliates": [
+   "Larchmere Telecom Logistics GmbH",
+   "Larchmere Telecom Services Ltd"
+  ],
+  "sow_conflict": null,
+  "sow_cap": null,
+  "amendment1": null,
+  "amendment2": null,
+  "scanned": [],
+  "superseded_clauses": []
+ },
+ {
+  "id": "C005",
+  "name": "Brackenfold Mutual Pte. Ltd.",
+  "msa_id": "MSA-2022-66005",
+  "annual_fees": 900000,
+  "msa_effective": "2022-06-10",
+  "law": "Singapore",
+  "venue": "arbitration administered by the SIAC, seated in Singapore",
+  "cap": {
+   "text": "the Fees paid or payable in the twelve (12) months preceding the claim",
+   "doc": "MSA",
+   "effective": "2022-06-10",
+   "key_terms": [
+    "twelve (12) months"
+   ]
+  },
+  "termination_convenience": {
+   "days": 30,
+   "doc": "Amendment No. 1",
+   "clause": "13.2",
+   "effective": "2023-03-30"
+  },
+  "payment_terms": {
+   "days": 30,
+   "doc": "MSA",
+   "effective": "2022-06-10"
+  },
+  "affiliate": "schedule 1: controlled by the Customer AND named in Annex 1-A; parents and sister companies excluded",
+  "approved_affiliates": [
+   "Brackenfold Mutual Logistics GmbH",
+   "Brackenfold Mutual Labs Inc."
+  ],
+  "sow_conflict": null,
+  "sow_cap": null,
+  "amendment1": "termination",
+  "amendment2": null,
+  "scanned": [],
+  "superseded_clauses": [
+   "13.2"
+  ]
+ },
+ {
+  "id": "C006",
+  "name": "Kilnsey Mutual Corp.",
+  "msa_id": "MSA-2021-23506",
+  "annual_fees": 515000,
+  "msa_effective": "2021-06-13",
+  "law": "Ontario",
+  "venue": "the courts of the Province of Ontario, sitting in Toronto,",
+  "cap": {
+   "text": "the Fees paid or payable in the twelve (12) months preceding the claim",
+   "doc": "MSA",
+   "effective": "2021-06-13",
+   "key_terms": [
+    "twelve (12) months"
+   ]
+  },
+  "termination_convenience": {
+   "days": 90,
+   "doc": "MSA",
+   "clause": "13.2",
+   "effective": "2021-06-13"
+  },
+  "payment_terms": {
+   "days": 30,
+   "doc": "MSA",
+   "effective": "2021-06-13"
+  },
+  "affiliate": "schedule 1: controlled by the Customer AND named in Annex 1-A; parents and sister companies excluded",
+  "approved_affiliates": [
+   "Kilnsey Mutual Logistics GmbH",
+   "Kilnsey Mutual Holdings BV"
+  ],
+  "sow_conflict": null,
+  "sow_cap": null,
+  "amendment1": null,
+  "amendment2": null,
+  "scanned": [
+   "MSA"
+  ],
+  "superseded_clauses": []
+ },
+ {
+  "id": "C007",
+  "name": "Corrivale Energy Ltd",
+  "msa_id": "MSA-2023-55107",
+  "annual_fees": 920000,
+  "msa_effective": "2023-01-19",
+  "law": "England and Wales",
+  "venue": "the courts of England and Wales, sitting in London,",
+  "cap": {
+   "text": "USD 5,000,000 in aggregate",
+   "doc": "Amendment No. 2",
+   "effective": "2024-11-11",
+   "key_terms": [
+    "5,000,000"
+   ]
+  },
+  "termination_convenience": {
+   "days": 90,
+   "doc": "MSA",
+   "clause": "13.2",
+   "effective": "2023-01-19"
+  },
+  "payment_terms": {
+   "days": 45,
+   "doc": "Amendment No. 1",
+   "effective": "2024-02-24"
+  },
+  "affiliate": "schedule 1: controlled by the Customer AND named in Annex 1-A; parents and sister companies excluded",
+  "approved_affiliates": [
+   "Corrivale Energy Services Ltd",
+   "Corrivale Energy Holdings BV"
+  ],
+  "sow_conflict": null,
+  "sow_cap": null,
+  "amendment1": "payment",
+  "amendment2": "B",
+  "scanned": [
+   "AMD2"
+  ],
+  "superseded_clauses": [
+   "11.3",
+   "5.2"
+  ]
+ },
+ {
+  "id": "C008",
+  "name": "Larchmere Robotics Inc.",
+  "msa_id": "MSA-2022-86208",
+  "annual_fees": 595000,
+  "msa_effective": "2022-09-04",
+  "law": "New York",
+  "venue": "the state and federal courts located in New York County, New York",
+  "cap": {
+   "text": "the Fees paid or payable in the twelve (12) months preceding the claim",
+   "doc": "MSA",
+   "effective": "2022-09-04",
+   "key_terms": [
+    "twelve (12) months"
+   ]
+  },
+  "termination_convenience": {
+   "days": 90,
+   "doc": "MSA",
+   "clause": "13.2",
+   "effective": "2022-09-04"
+  },
+  "payment_terms": {
+   "days": 30,
+   "doc": "MSA",
+   "effective": "2022-09-04"
+  },
+  "affiliate": "schedule 1: controlled by the Customer AND named in Annex 1-A; parents and sister companies excluded",
+  "approved_affiliates": [
+   "Larchmere Robotics Logistics GmbH",
+   "Larchmere Robotics Holdings BV"
+  ],
+  "sow_conflict": null,
+  "sow_cap": null,
+  "amendment1": null,
+  "amendment2": null,
+  "scanned": [],
+  "superseded_clauses": []
+ },
+ {
+  "id": "C009",
+  "name": "Juniperhay Foods LLC",
+  "msa_id": "MSA-2023-28209",
+  "annual_fees": 1100000,
+  "msa_effective": "2023-03-22",
+  "law": "Delaware",
+  "venue": "the Court of Chancery of the State of Delaware",
+  "cap": {
+   "text": "the Fees paid or payable in the twelve (12) months preceding the claim",
+   "doc": "MSA",
+   "effective": "2023-03-22",
+   "key_terms": [
+    "twelve (12) months"
+   ]
+  },
+  "termination_convenience": {
+   "days": 90,
+   "doc": "MSA",
+   "clause": "13.2",
+   "effective": "2023-03-22"
+  },
+  "payment_terms": {
+   "days": 30,
+   "doc": "MSA",
+   "effective": "2023-03-22"
+  },
+  "affiliate": "schedule 1: controlled by the Customer AND named in Annex 1-A; parents and sister companies excluded",
+  "approved_affiliates": [
+   "Juniperhay Foods Services Ltd",
+   "Juniperhay Foods Holdings BV"
+  ],
+  "sow_conflict": null,
+  "sow_cap": null,
+  "amendment1": null,
+  "amendment2": null,
+  "scanned": [],
+  "superseded_clauses": []
+ },
+ {
+  "id": "C010",
+  "name": "Corrivale Telecom GmbH",
+  "msa_id": "MSA-2023-78510",
+  "annual_fees": 1545000,
+  "msa_effective": "2023-06-09",
+  "law": "Germany",
+  "venue": "the courts of Frankfurt am Main",
+  "cap": {
+   "text": "the Fees paid or payable in the twelve (12) months preceding the claim",
+   "doc": "MSA",
+   "effective": "2023-06-09",
+   "key_terms": [
+    "twelve (12) months"
+   ]
+  },
+  "termination_convenience": {
+   "days": 90,
+   "doc": "MSA",
+   "clause": "13.2",
+   "effective": "2023-06-09"
+  },
+  "payment_terms": {
+   "days": 45,
+   "doc": "Amendment No. 1",
+   "effective": "2024-05-12"
+  },
+  "affiliate": "schedule 1: controlled by the Customer AND named in Annex 1-A; parents and sister companies excluded",
+  "approved_affiliates": [
+   "Corrivale Telecom Services Ltd",
+   "Corrivale Telecom Holdings BV"
+  ],
+  "sow_conflict": null,
+  "sow_cap": null,
+  "amendment1": "payment",
+  "amendment2": null,
+  "scanned": [],
+  "superseded_clauses": [
+   "5.2"
+  ]
+ },
+ {
+  "id": "C011",
+  "name": "Elderwick Mutual Pte. Ltd.",
+  "msa_id": "MSA-2023-73011",
+  "annual_fees": 1100000,
+  "msa_effective": "2023-01-03",
+  "law": "Singapore",
+  "venue": "arbitration administered by the SIAC, seated in Singapore",
+  "cap": {
+   "text": "the Fees paid or payable in the twelve (12) months preceding the claim",
+   "doc": "MSA",
+   "effective": "2023-01-03",
+   "key_terms": [
+    "twelve (12) months"
+   ]
+  },
+  "termination_convenience": {
+   "days": 90,
+   "doc": "MSA",
+   "clause": "13.2",
+   "effective": "2023-01-03"
+  },
+  "payment_terms": {
+   "days": 30,
+   "doc": "MSA",
+   "effective": "2023-01-03"
+  },
+  "affiliate": "schedule 1: controlled by the Customer AND named in Annex 1-A; parents and sister companies excluded",
+  "approved_affiliates": [
+   "Elderwick Mutual Holdings BV",
+   "Elderwick Mutual Digital SAS"
+  ],
+  "sow_conflict": null,
+  "sow_cap": null,
+  "amendment1": null,
+  "amendment2": null,
+  "scanned": [],
+  "superseded_clauses": []
+ },
+ {
+  "id": "C012",
+  "name": "Quillfern Mutual Corp.",
+  "msa_id": "MSA-2023-43712",
+  "annual_fees": 195000,
+  "msa_effective": "2023-04-01",
+  "law": "Ontario",
+  "venue": "the courts of the Province of Ontario, sitting in Toronto,",
+  "cap": {
+   "text": "the Fees paid or payable in the twelve (12) months preceding the claim",
+   "doc": "MSA",
+   "effective": "2023-04-01",
+   "key_terms": [
+    "twelve (12) months"
+   ]
+  },
+  "termination_convenience": {
+   "days": 90,
+   "doc": "MSA",
+   "clause": "13.2",
+   "effective": "2023-04-01"
+  },
+  "payment_terms": {
+   "days": 30,
+   "doc": "MSA",
+   "effective": "2023-04-01"
+  },
+  "affiliate": "schedule 1: controlled by the Customer AND named in Annex 1-A; parents and sister companies excluded",
+  "approved_affiliates": [
+   "Quillfern Mutual Logistics GmbH",
+   "Quillfern Mutual Services Ltd"
+  ],
+  "sow_conflict": null,
+  "sow_cap": null,
+  "amendment1": null,
+  "amendment2": null,
+  "scanned": [
+   "MSA"
+  ],
+  "superseded_clauses": []
+ },
+ {
+  "id": "C013",
+  "name": "Rookhaven Energy Ltd",
+  "msa_id": "MSA-2021-20313",
+  "annual_fees": 2130000,
+  "msa_effective": "2021-03-05",
+  "law": "England and Wales",
+  "venue": "the courts of England and Wales, sitting in London,",
+  "cap": {
+   "text": "the Fees paid or payable in the twelve (12) months preceding the claim",
+   "doc": "MSA",
+   "effective": "2021-03-05",
+   "key_terms": [
+    "twelve (12) months"
+   ]
+  },
+  "termination_convenience": {
+   "days": 90,
+   "doc": "MSA",
+   "clause": "13.2",
+   "effective": "2021-03-05"
+  },
+  "payment_terms": {
+   "days": 30,
+   "doc": "MSA",
+   "effective": "2021-03-05"
+  },
+  "affiliate": "schedule 1: controlled by the Customer AND named in Annex 1-A; parents and sister companies excluded",
+  "approved_affiliates": [
+   "Rookhaven Energy Digital SAS",
+   "Rookhaven Energy Logistics GmbH"
+  ],
+  "sow_conflict": null,
+  "sow_cap": null,
+  "amendment1": null,
+  "amendment2": null,
+  "scanned": [],
+  "superseded_clauses": []
+ },
+ {
+  "id": "C014",
+  "name": "Kilnsey Telecom Inc.",
+  "msa_id": "MSA-2021-14214",
+  "annual_fees": 585000,
+  "msa_effective": "2021-09-30",
+  "law": "New York",
+  "venue": "the state and federal courts located in New York County, New York",
+  "cap": {
+   "text": "the Fees paid or payable in the twelve (12) months preceding the claim",
+   "doc": "MSA",
+   "effective": "2021-09-30",
+   "key_terms": [
+    "twelve (12) months"
+   ]
+  },
+  "termination_convenience": {
+   "days": 90,
+   "doc": "MSA",
+   "clause": "13.2",
+   "effective": "2021-09-30"
+  },
+  "payment_terms": {
+   "days": 30,
+   "doc": "MSA",
+   "effective": "2021-09-30"
+  },
+  "affiliate": "schedule 1: controlled by the Customer AND named in Annex 1-A; parents and sister companies excluded",
+  "approved_affiliates": [
+   "Kilnsey Telecom Services Ltd",
+   "Kilnsey Telecom Digital SAS"
+  ],
+  "sow_conflict": null,
+  "sow_cap": null,
+  "amendment1": null,
+  "amendment2": null,
+  "scanned": [],
+  "superseded_clauses": []
+ },
+ {
+  "id": "C015",
+  "name": "Rookhaven Analytics LLC",
+  "msa_id": "MSA-2021-56715",
+  "annual_fees": 810000,
+  "msa_effective": "2021-10-26",
+  "law": "Delaware",
+  "venue": "the Court of Chancery of the State of Delaware",
+  "cap": {
+   "text": "the Fees paid or payable in the twelve (12) months preceding the claim",
+   "doc": "MSA",
+   "effective": "2021-10-26",
+   "key_terms": [
+    "twelve (12) months"
+   ]
+  },
+  "termination_convenience": {
+   "days": 90,
+   "doc": "MSA",
+   "clause": "13.2",
+   "effective": "2021-10-26"
+  },
+  "payment_terms": {
+   "days": 30,
+   "doc": "MSA",
+   "effective": "2021-10-26"
+  },
+  "affiliate": "schedule 1: controlled by the Customer AND named in Annex 1-A; parents and sister companies excluded",
+  "approved_affiliates": [
+   "Rookhaven Analytics Holdings BV",
+   "Rookhaven Analytics Services Ltd"
+  ],
+  "sow_conflict": null,
+  "sow_cap": null,
+  "amendment1": null,
+  "amendment2": null,
+  "scanned": [],
+  "superseded_clauses": []
+ },
+ {
+  "id": "C016",
+  "name": "Nethercote Biologics GmbH",
+  "msa_id": "MSA-2022-62816",
+  "annual_fees": 825000,
+  "msa_effective": "2022-08-30",
+  "law": "Germany",
+  "venue": "the courts of Frankfurt am Main",
+  "cap": {
+   "text": "the Fees paid or payable in the twelve (12) months preceding the claim",
+   "doc": "MSA",
+   "effective": "2022-08-30",
+   "key_terms": [
+    "twelve (12) months"
+   ]
+  },
+  "termination_convenience": {
+   "days": 60,
+   "doc": "MSA",
+   "clause": "13.2",
+   "effective": "2022-08-30"
+  },
+  "payment_terms": {
+   "days": 30,
+   "doc": "MSA",
+   "effective": "2022-08-30"
+  },
+  "affiliate": "schedule 1: controlled by the Customer AND named in Annex 1-A; parents and sister companies excluded",
+  "approved_affiliates": [
+   "Nethercote Biologics Digital SAS",
+   "Nethercote Biologics Holdings BV"
+  ],
+  "sow_conflict": null,
+  "sow_cap": null,
+  "amendment1": null,
+  "amendment2": null,
+  "scanned": [
+   "MSA"
+  ],
+  "superseded_clauses": []
+ },
+ {
+  "id": "C017",
+  "name": "Juniperhay Freight Pte. Ltd.",
+  "msa_id": "MSA-2023-50817",
+  "annual_fees": 525000,
+  "msa_effective": "2023-05-05",
+  "law": "Singapore",
+  "venue": "arbitration administered by the SIAC, seated in Singapore",
+  "cap": {
+   "text": "the Fees paid or payable in the twelve (12) months preceding the claim",
+   "doc": "MSA",
+   "effective": "2023-05-05",
+   "key_terms": [
+    "twelve (12) months"
+   ]
+  },
+  "termination_convenience": {
+   "days": 30,
+   "doc": "Amendment No. 1",
+   "clause": "13.2",
+   "effective": "2024-03-23"
+  },
+  "payment_terms": {
+   "days": 30,
+   "doc": "MSA",
+   "effective": "2023-05-05"
+  },
+  "affiliate": "schedule 1: controlled by the Customer AND named in Annex 1-A; parents and sister companies excluded",
+  "approved_affiliates": [
+   "Juniperhay Freight Holdings BV",
+   "Juniperhay Freight Labs Inc."
+  ],
+  "sow_conflict": null,
+  "sow_cap": null,
+  "amendment1": "termination",
+  "amendment2": null,
+  "scanned": [],
+  "superseded_clauses": [
+   "13.2"
+  ]
+ },
+ {
+  "id": "C018",
+  "name": "Pellbridge Robotics Corp.",
+  "msa_id": "MSA-2023-73518",
+  "annual_fees": 1670000,
+  "msa_effective": "2023-01-20",
+  "law": "Ontario",
+  "venue": "the courts of the Province of Ontario, sitting in Toronto,",
+  "cap": {
+   "text": "the Fees paid or payable in the twelve (12) months preceding the claim",
+   "doc": "MSA",
+   "effective": "2023-01-20",
+   "key_terms": [
+    "twelve (12) months"
+   ]
+  },
+  "termination_convenience": {
+   "days": 90,
+   "doc": "MSA",
+   "clause": "13.2",
+   "effective": "2023-01-20"
+  },
+  "payment_terms": {
+   "days": 30,
+   "doc": "MSA",
+   "effective": "2023-01-20"
+  },
+  "affiliate": "schedule 1: controlled by the Customer AND named in Annex 1-A; parents and sister companies excluded",
+  "approved_affiliates": [
+   "Pellbridge Robotics Holdings BV",
+   "Pellbridge Robotics Labs Inc."
+  ],
+  "sow_conflict": null,
+  "sow_cap": null,
+  "amendment1": null,
+  "amendment2": null,
+  "scanned": [
+   "MSA"
+  ],
+  "superseded_clauses": []
+ },
+ {
+  "id": "C019",
+  "name": "Fenmarsh Aerostructures Ltd",
+  "msa_id": "MSA-2022-61319",
+  "annual_fees": 1610000,
+  "msa_effective": "2022-12-11",
+  "law": "England and Wales",
+  "venue": "the courts of England and Wales, sitting in London,",
+  "cap": {
+   "text": "the Fees paid or payable in the twelve (12) months preceding the claim",
+   "doc": "MSA",
+   "effective": "2022-12-11",
+   "key_terms": [
+    "twelve (12) months"
+   ]
+  },
+  "termination_convenience": {
+   "days": 90,
+   "doc": "MSA",
+   "clause": "13.2",
+   "effective": "2022-12-11"
+  },
+  "payment_terms": {
+   "days": 30,
+   "doc": "MSA",
+   "effective": "2022-12-11"
+  },
+  "affiliate": "schedule 1: controlled by the Customer AND named in Annex 1-A; parents and sister companies excluded",
+  "approved_affiliates": [
+   "Fenmarsh Aerostructures Services Ltd",
+   "Fenmarsh Aerostructures Digital SAS"
+  ],
+  "sow_conflict": null,
+  "sow_cap": null,
+  "amendment1": null,
+  "amendment2": null,
+  "scanned": [
+   "MSA"
+  ],
+  "superseded_clauses": []
+ },
+ {
+  "id": "C020",
+  "name": "Harrowdene Energy Inc.",
+  "msa_id": "MSA-2021-91920",
+  "annual_fees": 430000,
+  "msa_effective": "2021-12-25",
+  "law": "New York",
+  "venue": "the state and federal courts located in New York County, New York",
+  "cap": {
+   "text": "USD 5,000,000 in aggregate",
+   "doc": "Amendment No. 2",
+   "effective": "2022-08-15",
+   "key_terms": [
+    "5,000,000"
+   ]
+  },
+  "termination_convenience": {
+   "days": 30,
+   "doc": "Amendment No. 1",
+   "clause": "13.2",
+   "effective": "2022-05-09"
+  },
+  "payment_terms": {
+   "days": 30,
+   "doc": "MSA",
+   "effective": "2021-12-25"
+  },
+  "affiliate": "schedule 1: controlled by the Customer AND named in Annex 1-A; parents and sister companies excluded",
+  "approved_affiliates": [
+   "Harrowdene Energy Holdings BV",
+   "Harrowdene Energy Logistics GmbH"
+  ],
+  "sow_conflict": null,
+  "sow_cap": null,
+  "amendment1": "termination",
+  "amendment2": "B",
+  "scanned": [
+   "MSA"
+  ],
+  "superseded_clauses": [
+   "11.3",
+   "13.2"
+  ]
+ },
+ {
+  "id": "C021",
+  "name": "Elderwick Freight LLC",
+  "msa_id": "MSA-2022-80421",
+  "annual_fees": 1805000,
+  "msa_effective": "2022-01-18",
+  "law": "Delaware",
+  "venue": "the Court of Chancery of the State of Delaware",
+  "cap": {
+   "text": "the Fees paid or payable in the twelve (12) months preceding the claim",
+   "doc": "MSA",
+   "effective": "2022-01-18",
+   "key_terms": [
+    "twelve (12) months"
+   ]
+  },
+  "termination_convenience": {
+   "days": 90,
+   "doc": "MSA",
+   "clause": "13.2",
+   "effective": "2022-01-18"
+  },
+  "payment_terms": {
+   "days": 30,
+   "doc": "MSA",
+   "effective": "2022-01-18"
+  },
+  "affiliate": "schedule 1: controlled by the Customer AND named in Annex 1-A; parents and sister companies excluded",
+  "approved_affiliates": [
+   "Elderwick Freight Holdings BV",
+   "Elderwick Freight Labs Inc."
+  ],
+  "sow_conflict": null,
+  "sow_cap": null,
+  "amendment1": null,
+  "amendment2": null,
+  "scanned": [],
+  "superseded_clauses": []
+ },
+ {
+  "id": "C022",
+  "name": "Corrivale Analytics GmbH",
+  "msa_id": "MSA-2023-50322",
+  "annual_fees": 955000,
+  "msa_effective": "2023-06-16",
+  "law": "Germany",
+  "venue": "the courts of Frankfurt am Main",
+  "cap": {
+   "text": "the Fees paid or payable in the twelve (12) months preceding the claim",
+   "doc": "MSA",
+   "effective": "2023-06-16",
+   "key_terms": [
+    "twelve (12) months"
+   ]
+  },
+  "termination_convenience": {
+   "days": 90,
+   "doc": "MSA",
+   "clause": "13.2",
+   "effective": "2023-06-16"
+  },
+  "payment_terms": {
+   "days": 30,
+   "doc": "MSA",
+   "effective": "2023-06-16"
+  },
+  "affiliate": "schedule 1: controlled by the Customer AND named in Annex 1-A; parents and sister companies excluded",
+  "approved_affiliates": [
+   "Corrivale Analytics Services Ltd",
+   "Corrivale Analytics Labs Inc."
+  ],
+  "sow_conflict": null,
+  "sow_cap": null,
+  "amendment1": null,
+  "amendment2": null,
+  "scanned": [
+   "MSA"
+  ],
+  "superseded_clauses": []
+ },
+ {
+  "id": "C023",
+  "name": "Pellbridge Freight Pte. Ltd.",
+  "msa_id": "MSA-2022-89323",
+  "annual_fees": 565000,
+  "msa_effective": "2022-02-19",
+  "law": "Singapore",
+  "venue": "arbitration administered by the SIAC, seated in Singapore",
+  "cap": {
+   "text": "USD 5,000,000 in aggregate",
+   "doc": "Amendment No. 2",
+   "effective": "2022-12-26",
+   "key_terms": [
+    "5,000,000"
+   ]
+  },
+  "termination_convenience": {
+   "days": 30,
+   "doc": "Amendment No. 1",
+   "clause": "13.2",
+   "effective": "2022-09-20"
+  },
+  "payment_terms": {
+   "days": 30,
+   "doc": "MSA",
+   "effective": "2022-02-19"
+  },
+  "affiliate": "schedule 1: controlled by the Customer AND named in Annex 1-A; parents and sister companies excluded",
+  "approved_affiliates": [
+   "Pellbridge Freight Holdings BV",
+   "Pellbridge Freight Logistics GmbH"
+  ],
+  "sow_conflict": "express_override",
+  "sow_cap": 750000,
+  "amendment1": "termination",
+  "amendment2": "B",
+  "scanned": [],
+  "superseded_clauses": [
+   "11.3",
+   "13.2"
+  ]
+ },
+ {
+  "id": "C024",
+  "name": "Ivelstone Biologics Corp.",
+  "msa_id": "MSA-2021-65024",
+  "annual_fees": 1750000,
+  "msa_effective": "2021-04-26",
+  "law": "Ontario",
+  "venue": "the courts of the Province of Ontario, sitting in Toronto,",
+  "cap": {
+   "text": "USD 5,000,000 in aggregate",
+   "doc": "Amendment No. 2",
+   "effective": "2022-03-27",
+   "key_terms": [
+    "5,000,000"
+   ]
+  },
+  "termination_convenience": {
+   "days": 90,
+   "doc": "MSA",
+   "clause": "13.2",
+   "effective": "2021-04-26"
+  },
+  "payment_terms": {
+   "days": 45,
+   "doc": "Amendment No. 1",
+   "effective": "2021-10-24"
+  },
+  "affiliate": "schedule 1: controlled by the Customer AND named in Annex 1-A; parents and sister companies excluded",
+  "approved_affiliates": [
+   "Ivelstone Biologics Digital SAS",
+   "Ivelstone Biologics Logistics GmbH"
+  ],
+  "sow_conflict": null,
+  "sow_cap": null,
+  "amendment1": "payment",
+  "amendment2": "B",
+  "scanned": [],
+  "superseded_clauses": [
+   "11.3",
+   "5.2"
+  ]
+ },
+ {
+  "id": "C025",
+  "name": "Thistlecombe Foods Ltd",
+  "msa_id": "MSA-2022-91225",
+  "annual_fees": 1890000,
+  "msa_effective": "2022-07-27",
+  "law": "England and Wales",
+  "venue": "the courts of England and Wales, sitting in London,",
+  "cap": {
+   "text": "USD 5,000,000 in aggregate",
+   "doc": "Amendment No. 2",
+   "effective": "2023-10-20",
+   "key_terms": [
+    "5,000,000"
+   ]
+  },
+  "termination_convenience": {
+   "days": 90,
+   "doc": "MSA",
+   "clause": "13.2",
+   "effective": "2022-07-27"
+  },
+  "payment_terms": {
+   "days": 30,
+   "doc": "MSA",
+   "effective": "2022-07-27"
+  },
+  "affiliate": "amended: controls, controlled by, or under common control",
+  "approved_affiliates": [
+   "Thistlecombe Foods Logistics GmbH",
+   "Thistlecombe Foods Labs Inc."
+  ],
+  "sow_conflict": null,
+  "sow_cap": null,
+  "amendment1": "affiliate",
+  "amendment2": "B",
+  "scanned": [],
+  "superseded_clauses": [
+   "11.3"
+  ]
+ },
+ {
+  "id": "C026",
+  "name": "Kilnsey Robotics Inc.",
+  "msa_id": "MSA-2023-90926",
+  "annual_fees": 935000,
+  "msa_effective": "2023-01-13",
+  "law": "New York",
+  "venue": "the state and federal courts located in New York County, New York",
+  "cap": {
+   "text": "the Fees paid or payable in the twelve (12) months preceding the claim",
+   "doc": "MSA",
+   "effective": "2023-01-13",
+   "key_terms": [
+    "twelve (12) months"
+   ]
+  },
+  "termination_convenience": {
+   "days": 90,
+   "doc": "MSA",
+   "clause": "13.2",
+   "effective": "2023-01-13"
+  },
+  "payment_terms": {
+   "days": 30,
+   "doc": "MSA",
+   "effective": "2023-01-13"
+  },
+  "affiliate": "schedule 1: controlled by the Customer AND named in Annex 1-A; parents and sister companies excluded",
+  "approved_affiliates": [
+   "Kilnsey Robotics Services Ltd",
+   "Kilnsey Robotics Holdings BV"
+  ],
+  "sow_conflict": null,
+  "sow_cap": null,
+  "amendment1": null,
+  "amendment2": null,
+  "scanned": [
+   "MSA"
+  ],
+  "superseded_clauses": []
+ },
+ {
+  "id": "C027",
+  "name": "Glaswick Retail Group LLC",
+  "msa_id": "MSA-2021-43627",
+  "annual_fees": 830000,
+  "msa_effective": "2021-09-17",
+  "law": "Delaware",
+  "venue": "the Court of Chancery of the State of Delaware",
+  "cap": {
+   "text": "the Fees paid or payable in the twelve (12) months preceding the claim",
+   "doc": "MSA",
+   "effective": "2021-09-17",
+   "key_terms": [
+    "twelve (12) months"
+   ]
+  },
+  "termination_convenience": {
+   "days": 90,
+   "doc": "MSA",
+   "clause": "13.2",
+   "effective": "2021-09-17"
+  },
+  "payment_terms": {
+   "days": 30,
+   "doc": "MSA",
+   "effective": "2021-09-17"
+  },
+  "affiliate": "schedule 1: controlled by the Customer AND named in Annex 1-A; parents and sister companies excluded",
+  "approved_affiliates": [
+   "Glaswick Retail Group Services Ltd",
+   "Glaswick Retail Group Digital SAS"
+  ],
+  "sow_conflict": null,
+  "sow_cap": null,
+  "amendment1": null,
+  "amendment2": null,
+  "scanned": [],
+  "superseded_clauses": []
+ },
+ {
+  "id": "C028",
+  "name": "Thistlecombe Robotics GmbH",
+  "msa_id": "MSA-2022-11028",
+  "annual_fees": 2345000,
+  "msa_effective": "2022-03-21",
+  "law": "Germany",
+  "venue": "the courts of Frankfurt am Main",
+  "cap": {
+   "text": "the Fees paid or payable in the twelve (12) months preceding the claim",
+   "doc": "MSA",
+   "effective": "2022-03-21",
+   "key_terms": [
+    "twelve (12) months"
+   ]
+  },
+  "termination_convenience": {
+   "days": 90,
+   "doc": "MSA",
+   "clause": "13.2",
+   "effective": "2022-03-21"
+  },
+  "payment_terms": {
+   "days": 30,
+   "doc": "MSA",
+   "effective": "2022-03-21"
+  },
+  "affiliate": "schedule 1: controlled by the Customer AND named in Annex 1-A; parents and sister companies excluded",
+  "approved_affiliates": [
+   "Thistlecombe Robotics Digital SAS",
+   "Thistlecombe Robotics Services Ltd"
+  ],
+  "sow_conflict": null,
+  "sow_cap": null,
+  "amendment1": null,
+  "amendment2": null,
+  "scanned": [],
+  "superseded_clauses": []
+ },
+ {
+  "id": "C029",
+  "name": "Nethercote Freight Pte. Ltd.",
+  "msa_id": "MSA-2022-52329",
+  "annual_fees": 1040000,
+  "msa_effective": "2022-08-01",
+  "law": "Singapore",
+  "venue": "arbitration administered by the SIAC, seated in Singapore",
+  "cap": {
+   "text": "the Fees paid or payable in the twelve (12) months preceding the claim",
+   "doc": "MSA",
+   "effective": "2022-08-01",
+   "key_terms": [
+    "twelve (12) months"
+   ]
+  },
+  "termination_convenience": {
+   "days": 30,
+   "doc": "Amendment No. 1",
+   "clause": "13.2",
+   "effective": "2023-04-23"
+  },
+  "payment_terms": {
+   "days": 30,
+   "doc": "MSA",
+   "effective": "2022-08-01"
+  },
+  "affiliate": "schedule 1: controlled by the Customer AND named in Annex 1-A; parents and sister companies excluded",
+  "approved_affiliates": [
+   "Nethercote Freight Logistics GmbH",
+   "Nethercote Freight Holdings BV"
+  ],
+  "sow_conflict": null,
+  "sow_cap": null,
+  "amendment1": "termination",
+  "amendment2": null,
+  "scanned": [],
+  "superseded_clauses": [
+   "13.2"
+  ]
+ },
+ {
+  "id": "C030",
+  "name": "Quillfern Aerostructures Corp.",
+  "msa_id": "MSA-2022-88730",
+  "annual_fees": 2315000,
+  "msa_effective": "2022-08-14",
+  "law": "Ontario",
+  "venue": "the courts of the Province of Ontario, sitting in Toronto,",
+  "cap": {
+   "text": "the Fees paid or payable in the twelve (12) months preceding the claim",
+   "doc": "MSA",
+   "effective": "2022-08-14",
+   "key_terms": [
+    "twelve (12) months"
+   ]
+  },
+  "termination_convenience": {
+   "days": 90,
+   "doc": "MSA",
+   "clause": "13.2",
+   "effective": "2022-08-14"
+  },
+  "payment_terms": {
+   "days": 30,
+   "doc": "MSA",
+   "effective": "2022-08-14"
+  },
+  "affiliate": "schedule 1: controlled by the Customer AND named in Annex 1-A; parents and sister companies excluded",
+  "approved_affiliates": [
+   "Quillfern Aerostructures Holdings BV",
+   "Quillfern Aerostructures Logistics GmbH"
+  ],
+  "sow_conflict": null,
+  "sow_cap": null,
+  "amendment1": null,
+  "amendment2": null,
+  "scanned": [],
+  "superseded_clauses": []
+ },
+ {
+  "id": "C031",
+  "name": "Larchmere Retail Group Ltd",
+  "msa_id": "MSA-2023-16131",
+  "annual_fees": 1570000,
+  "msa_effective": "2023-04-22",
+  "law": "England and Wales",
+  "venue": "the courts of England and Wales, sitting in London,",
+  "cap": {
+   "text": "the Fees paid or payable in the twelve (12) months preceding the claim",
+   "doc": "MSA",
+   "effective": "2023-04-22",
+   "key_terms": [
+    "twelve (12) months"
+   ]
+  },
+  "termination_convenience": {
+   "days": 90,
+   "doc": "MSA",
+   "clause": "13.2",
+   "effective": "2023-04-22"
+  },
+  "payment_terms": {
+   "days": 30,
+   "doc": "MSA",
+   "effective": "2023-04-22"
+  },
+  "affiliate": "schedule 1: controlled by the Customer AND named in Annex 1-A; parents and sister companies excluded",
+  "approved_affiliates": [
+   "Larchmere Retail Group Digital SAS",
+   "Larchmere Retail Group Labs Inc."
+  ],
+  "sow_conflict": null,
+  "sow_cap": null,
+  "amendment1": null,
+  "amendment2": null,
+  "scanned": [],
+  "superseded_clauses": []
+ },
+ {
+  "id": "C032",
+  "name": "Saltmarsh Retail Group Inc.",
+  "msa_id": "MSA-2022-51732",
+  "annual_fees": 2050000,
+  "msa_effective": "2022-10-17",
+  "law": "New York",
+  "venue": "the state and federal courts located in New York County, New York",
+  "cap": {
+   "text": "two times (2x) the Fees paid or payable in the twelve (12) months preceding the claim",
+   "doc": "Amendment No. 2",
+   "effective": "2024-05-17",
+   "key_terms": [
+    "2x"
+   ]
+  },
+  "termination_convenience": {
+   "days": 30,
+   "doc": "Amendment No. 1",
+   "clause": "13.2",
+   "effective": "2023-09-25"
+  },
+  "payment_terms": {
+   "days": 30,
+   "doc": "MSA",
+   "effective": "2022-10-17"
+  },
+  "affiliate": "schedule 1: controlled by the Customer AND named in Annex 1-A; parents and sister companies excluded",
+  "approved_affiliates": [
+   "Saltmarsh Retail Group Digital SAS",
+   "Saltmarsh Retail Group Services Ltd"
+  ],
+  "sow_conflict": null,
+  "sow_cap": null,
+  "amendment1": "termination",
+  "amendment2": "A",
+  "scanned": [
+   "MSA"
+  ],
+  "superseded_clauses": [
+   "11.3",
+   "13.2"
+  ]
+ },
+ {
+  "id": "C033",
+  "name": "Saltmarsh Telecom LLC",
+  "msa_id": "MSA-2021-94033",
+  "annual_fees": 2020000,
+  "msa_effective": "2021-05-26",
+  "law": "Delaware",
+  "venue": "the Court of Chancery of the State of Delaware",
+  "cap": {
+   "text": "the Fees paid or payable in the twelve (12) months preceding the claim",
+   "doc": "MSA",
+   "effective": "2021-05-26",
+   "key_terms": [
+    "twelve (12) months"
+   ]
+  },
+  "termination_convenience": {
+   "days": 90,
+   "doc": "MSA",
+   "clause": "13.2",
+   "effective": "2021-05-26"
+  },
+  "payment_terms": {
+   "days": 30,
+   "doc": "MSA",
+   "effective": "2021-05-26"
+  },
+  "affiliate": "schedule 1: controlled by the Customer AND named in Annex 1-A; parents and sister companies excluded",
+  "approved_affiliates": [
+   "Saltmarsh Telecom Labs Inc.",
+   "Saltmarsh Telecom Logistics GmbH"
+  ],
+  "sow_conflict": null,
+  "sow_cap": null,
+  "amendment1": null,
+  "amendment2": null,
+  "scanned": [
+   "MSA"
+  ],
+  "superseded_clauses": []
+ },
+ {
+  "id": "C034",
+  "name": "Ivelstone Analytics GmbH",
+  "msa_id": "MSA-2021-94134",
+  "annual_fees": 1150000,
+  "msa_effective": "2021-08-10",
+  "law": "Germany",
+  "venue": "the courts of Frankfurt am Main",
+  "cap": {
+   "text": "two times (2x) the Fees paid or payable in the twelve (12) months preceding the claim",
+   "doc": "Amendment No. 2",
+   "effective": "2022-10-25",
+   "key_terms": [
+    "2x"
+   ]
+  },
+  "termination_convenience": {
+   "days": 90,
+   "doc": "MSA",
+   "clause": "13.2",
+   "effective": "2021-08-10"
+  },
+  "payment_terms": {
+   "days": 30,
+   "doc": "MSA",
+   "effective": "2021-08-10"
+  },
+  "affiliate": "amended: controls, controlled by, or under common control",
+  "approved_affiliates": [
+   "Ivelstone Analytics Holdings BV",
+   "Ivelstone Analytics Services Ltd"
+  ],
+  "sow_conflict": null,
+  "sow_cap": null,
+  "amendment1": "affiliate",
+  "amendment2": "A",
+  "scanned": [],
+  "superseded_clauses": [
+   "11.3"
+  ]
+ },
+ {
+  "id": "C035",
+  "name": "Kilnsey Biologics Pte. Ltd.",
+  "msa_id": "MSA-2022-52935",
+  "annual_fees": 2195000,
+  "msa_effective": "2022-06-27",
+  "law": "Singapore",
+  "venue": "arbitration administered by the SIAC, seated in Singapore",
+  "cap": {
+   "text": "the Fees paid or payable in the twelve (12) months preceding the claim",
+   "doc": "MSA",
+   "effective": "2022-06-27",
+   "key_terms": [
+    "twelve (12) months"
+   ]
+  },
+  "termination_convenience": {
+   "days": 90,
+   "doc": "MSA",
+   "clause": "13.2",
+   "effective": "2022-06-27"
+  },
+  "payment_terms": {
+   "days": 30,
+   "doc": "MSA",
+   "effective": "2022-06-27"
+  },
+  "affiliate": "schedule 1: controlled by the Customer AND named in Annex 1-A; parents and sister companies excluded",
+  "approved_affiliates": [
+   "Kilnsey Biologics Services Ltd",
+   "Kilnsey Biologics Digital SAS"
+  ],
+  "sow_conflict": "no_override",
+  "sow_cap": 400000,
+  "amendment1": null,
+  "amendment2": null,
+  "scanned": [
+   "MSA"
+  ],
+  "superseded_clauses": []
+ },
+ {
+  "id": "C036",
+  "name": "Thistlecombe Freight Corp.",
+  "msa_id": "MSA-2021-11236",
+  "annual_fees": 445000,
+  "msa_effective": "2021-11-15",
+  "law": "Ontario",
+  "venue": "the courts of the Province of Ontario, sitting in Toronto,",
+  "cap": {
+   "text": "the Fees paid or payable in the twelve (12) months preceding the claim",
+   "doc": "MSA",
+   "effective": "2021-11-15",
+   "key_terms": [
+    "twelve (12) months"
+   ]
+  },
+  "termination_convenience": {
+   "days": 90,
+   "doc": "MSA",
+   "clause": "13.2",
+   "effective": "2021-11-15"
+  },
+  "payment_terms": {
+   "days": 30,
+   "doc": "MSA",
+   "effective": "2021-11-15"
+  },
+  "affiliate": "schedule 1: controlled by the Customer AND named in Annex 1-A; parents and sister companies excluded",
+  "approved_affiliates": [
+   "Thistlecombe Freight Holdings BV",
+   "Thistlecombe Freight Logistics GmbH"
+  ],
+  "sow_conflict": null,
+  "sow_cap": null,
+  "amendment1": null,
+  "amendment2": null,
+  "scanned": [],
+  "superseded_clauses": []
+ },
+ {
+  "id": "C037",
+  "name": "Aldermoor Analytics Ltd",
+  "msa_id": "MSA-2022-91337",
+  "annual_fees": 2280000,
+  "msa_effective": "2022-04-04",
+  "law": "England and Wales",
+  "venue": "the courts of England and Wales, sitting in London,",
+  "cap": {
+   "text": "two times (2x) the Fees paid or payable in the twelve (12) months preceding the claim",
+   "doc": "Amendment No. 2",
+   "effective": "2023-04-07",
+   "key_terms": [
+    "2x"
+   ]
+  },
+  "termination_convenience": {
+   "days": 30,
+   "doc": "Amendment No. 1",
+   "clause": "13.2",
+   "effective": "2022-10-15"
+  },
+  "payment_terms": {
+   "days": 30,
+   "doc": "MSA",
+   "effective": "2022-04-04"
+  },
+  "affiliate": "schedule 1: controlled by the Customer AND named in Annex 1-A; parents and sister companies excluded",
+  "approved_affiliates": [
+   "Aldermoor Analytics Services Ltd",
+   "Aldermoor Analytics Digital SAS"
+  ],
+  "sow_conflict": "no_override",
+  "sow_cap": 250000,
+  "amendment1": "termination",
+  "amendment2": "A",
+  "scanned": [],
+  "superseded_clauses": [
+   "11.3",
+   "13.2"
+  ]
+ },
+ {
+  "id": "C038",
+  "name": "Oakenshaw Biologics Inc.",
+  "msa_id": "MSA-2023-18338",
+  "annual_fees": 2035000,
+  "msa_effective": "2023-06-22",
+  "law": "New York",
+  "venue": "the state and federal courts located in New York County, New York",
+  "cap": {
+   "text": "the Fees paid or payable in the twelve (12) months preceding the claim",
+   "doc": "MSA",
+   "effective": "2023-06-22",
+   "key_terms": [
+    "twelve (12) months"
+   ]
+  },
+  "termination_convenience": {
+   "days": 90,
+   "doc": "MSA",
+   "clause": "13.2",
+   "effective": "2023-06-22"
+  },
+  "payment_terms": {
+   "days": 30,
+   "doc": "MSA",
+   "effective": "2023-06-22"
+  },
+  "affiliate": "schedule 1: controlled by the Customer AND named in Annex 1-A; parents and sister companies excluded",
+  "approved_affiliates": [
+   "Oakenshaw Biologics Logistics GmbH",
+   "Oakenshaw Biologics Digital SAS"
+  ],
+  "sow_conflict": null,
+  "sow_cap": null,
+  "amendment1": null,
+  "amendment2": null,
+  "scanned": [],
+  "superseded_clauses": []
+ },
+ {
+  "id": "C039",
+  "name": "Oakenshaw Foods LLC",
+  "msa_id": "MSA-2021-73139",
+  "annual_fees": 245000,
+  "msa_effective": "2021-09-17",
+  "law": "Delaware",
+  "venue": "the Court of Chancery of the State of Delaware",
+  "cap": {
+   "text": "the Fees paid or payable in the twelve (12) months preceding the claim",
+   "doc": "MSA",
+   "effective": "2021-09-17",
+   "key_terms": [
+    "twelve (12) months"
+   ]
+  },
+  "termination_convenience": {
+   "days": 60,
+   "doc": "MSA",
+   "clause": "13.2",
+   "effective": "2021-09-17"
+  },
+  "payment_terms": {
+   "days": 30,
+   "doc": "MSA",
+   "effective": "2021-09-17"
+  },
+  "affiliate": "schedule 1: controlled by the Customer AND named in Annex 1-A; parents and sister companies excluded",
+  "approved_affiliates": [
+   "Oakenshaw Foods Logistics GmbH",
+   "Oakenshaw Foods Digital SAS"
+  ],
+  "sow_conflict": null,
+  "sow_cap": null,
+  "amendment1": null,
+  "amendment2": null,
+  "scanned": [],
+  "superseded_clauses": []
+ },
+ {
+  "id": "C040",
+  "name": "Kilnsey Foods GmbH",
+  "msa_id": "MSA-2021-61140",
+  "annual_fees": 1810000,
+  "msa_effective": "2021-03-17",
+  "law": "Germany",
+  "venue": "the courts of Frankfurt am Main",
+  "cap": {
+   "text": "the Fees paid or payable in the twelve (12) months preceding the claim",
+   "doc": "MSA",
+   "effective": "2021-03-17",
+   "key_terms": [
+    "twelve (12) months"
+   ]
+  },
+  "termination_convenience": {
+   "days": 90,
+   "doc": "MSA",
+   "clause": "13.2",
+   "effective": "2021-03-17"
+  },
+  "payment_terms": {
+   "days": 30,
+   "doc": "MSA",
+   "effective": "2021-03-17"
+  },
+  "affiliate": "schedule 1: controlled by the Customer AND named in Annex 1-A; parents and sister companies excluded",
+  "approved_affiliates": [
+   "Kilnsey Foods Logistics GmbH",
+   "Kilnsey Foods Digital SAS"
+  ],
+  "sow_conflict": null,
+  "sow_cap": null,
+  "amendment1": null,
+  "amendment2": null,
+  "scanned": [],
+  "superseded_clauses": []
+ },
+ {
+  "id": "C041",
+  "name": "Quillfern Analytics Pte. Ltd.",
+  "msa_id": "MSA-2021-23541",
+  "annual_fees": 1800000,
+  "msa_effective": "2021-05-03",
+  "law": "Singapore",
+  "venue": "arbitration administered by the SIAC, seated in Singapore",
+  "cap": {
+   "text": "the Fees paid or payable in the twelve (12) months preceding the claim",
+   "doc": "MSA",
+   "effective": "2021-05-03",
+   "key_terms": [
+    "twelve (12) months"
+   ]
+  },
+  "termination_convenience": {
+   "days": 90,
+   "doc": "MSA",
+   "clause": "13.2",
+   "effective": "2021-05-03"
+  },
+  "payment_terms": {
+   "days": 30,
+   "doc": "MSA",
+   "effective": "2021-05-03"
+  },
+  "affiliate": "schedule 1: controlled by the Customer AND named in Annex 1-A; parents and sister companies excluded",
+  "approved_affiliates": [
+   "Quillfern Analytics Logistics GmbH",
+   "Quillfern Analytics Holdings BV"
+  ],
+  "sow_conflict": null,
+  "sow_cap": null,
+  "amendment1": null,
+  "amendment2": null,
+  "scanned": [],
+  "superseded_clauses": []
+ },
+ {
+  "id": "C042",
+  "name": "Saltmarsh Robotics Corp.",
+  "msa_id": "MSA-2022-87642",
+  "annual_fees": 785000,
+  "msa_effective": "2022-10-04",
+  "law": "Ontario",
+  "venue": "the courts of the Province of Ontario, sitting in Toronto,",
+  "cap": {
+   "text": "the Fees paid or payable in the twelve (12) months preceding the claim",
+   "doc": "MSA",
+   "effective": "2022-10-04",
+   "key_terms": [
+    "twelve (12) months"
+   ]
+  },
+  "termination_convenience": {
+   "days": 90,
+   "doc": "MSA",
+   "clause": "13.2",
+   "effective": "2022-10-04"
+  },
+  "payment_terms": {
+   "days": 30,
+   "doc": "MSA",
+   "effective": "2022-10-04"
+  },
+  "affiliate": "schedule 1: controlled by the Customer AND named in Annex 1-A; parents and sister companies excluded",
+  "approved_affiliates": [
+   "Saltmarsh Robotics Services Ltd",
+   "Saltmarsh Robotics Labs Inc."
+  ],
+  "sow_conflict": null,
+  "sow_cap": null,
+  "amendment1": null,
+  "amendment2": null,
+  "scanned": [
+   "MSA"
+  ],
+  "superseded_clauses": []
+ },
+ {
+  "id": "C043",
+  "name": "Larchmere Aerostructures Ltd",
+  "msa_id": "MSA-2023-18043",
+  "annual_fees": 1195000,
+  "msa_effective": "2023-06-17",
+  "law": "England and Wales",
+  "venue": "the courts of England and Wales, sitting in London,",
+  "cap": {
+   "text": "the Fees paid or payable in the twelve (12) months preceding the claim",
+   "doc": "MSA",
+   "effective": "2023-06-17",
+   "key_terms": [
+    "twelve (12) months"
+   ]
+  },
+  "termination_convenience": {
+   "days": 90,
+   "doc": "MSA",
+   "clause": "13.2",
+   "effective": "2023-06-17"
+  },
+  "payment_terms": {
+   "days": 45,
+   "doc": "Amendment No. 1",
+   "effective": "2023-12-21"
+  },
+  "affiliate": "schedule 1: controlled by the Customer AND named in Annex 1-A; parents and sister companies excluded",
+  "approved_affiliates": [
+   "Larchmere Aerostructures Logistics GmbH",
+   "Larchmere Aerostructures Services Ltd"
+  ],
+  "sow_conflict": null,
+  "sow_cap": null,
+  "amendment1": "payment",
+  "amendment2": null,
+  "scanned": [],
+  "superseded_clauses": [
+   "5.2"
+  ]
+ },
+ {
+  "id": "C044",
+  "name": "Elderwick Foods Inc.",
+  "msa_id": "MSA-2023-73344",
+  "annual_fees": 200000,
+  "msa_effective": "2023-03-20",
+  "law": "New York",
+  "venue": "the state and federal courts located in New York County, New York",
+  "cap": {
+   "text": "the Fees paid or payable in the twelve (12) months preceding the claim",
+   "doc": "MSA",
+   "effective": "2023-03-20",
+   "key_terms": [
+    "twelve (12) months"
+   ]
+  },
+  "termination_convenience": {
+   "days": 90,
+   "doc": "MSA",
+   "clause": "13.2",
+   "effective": "2023-03-20"
+  },
+  "payment_terms": {
+   "days": 30,
+   "doc": "MSA",
+   "effective": "2023-03-20"
+  },
+  "affiliate": "schedule 1: controlled by the Customer AND named in Annex 1-A; parents and sister companies excluded",
+  "approved_affiliates": [
+   "Elderwick Foods Holdings BV",
+   "Elderwick Foods Logistics GmbH"
+  ],
+  "sow_conflict": null,
+  "sow_cap": null,
+  "amendment1": null,
+  "amendment2": null,
+  "scanned": [
+   "MSA"
+  ],
+  "superseded_clauses": []
+ },
+ {
+  "id": "C045",
+  "name": "Saltmarsh Foods LLC",
+  "msa_id": "MSA-2021-52945",
+  "annual_fees": 2185000,
+  "msa_effective": "2021-06-03",
+  "law": "Delaware",
+  "venue": "the Court of Chancery of the State of Delaware",
+  "cap": {
+   "text": "two times (2x) the Fees paid or payable in the twelve (12) months preceding the claim",
+   "doc": "Amendment No. 2",
+   "effective": "2022-11-06",
+   "key_terms": [
+    "2x"
+   ]
+  },
+  "termination_convenience": {
+   "days": 30,
+   "doc": "Amendment No. 1",
+   "clause": "13.2",
+   "effective": "2022-01-27"
+  },
+  "payment_terms": {
+   "days": 30,
+   "doc": "MSA",
+   "effective": "2021-06-03"
+  },
+  "affiliate": "schedule 1: controlled by the Customer AND named in Annex 1-A; parents and sister companies excluded",
+  "approved_affiliates": [
+   "Saltmarsh Foods Labs Inc.",
+   "Saltmarsh Foods Digital SAS"
+  ],
+  "sow_conflict": null,
+  "sow_cap": null,
+  "amendment1": "termination",
+  "amendment2": "A",
+  "scanned": [],
+  "superseded_clauses": [
+   "11.3",
+   "13.2"
+  ]
+ },
+ {
+  "id": "C046",
+  "name": "Quillfern Foods GmbH",
+  "msa_id": "MSA-2022-21146",
+  "annual_fees": 275000,
+  "msa_effective": "2022-10-04",
+  "law": "Germany",
+  "venue": "the courts of Frankfurt am Main",
+  "cap": {
+   "text": "the Fees paid or payable in the twelve (12) months preceding the claim",
+   "doc": "MSA",
+   "effective": "2022-10-04",
+   "key_terms": [
+    "twelve (12) months"
+   ]
+  },
+  "termination_convenience": {
+   "days": 90,
+   "doc": "MSA",
+   "clause": "13.2",
+   "effective": "2022-10-04"
+  },
+  "payment_terms": {
+   "days": 30,
+   "doc": "MSA",
+   "effective": "2022-10-04"
+  },
+  "affiliate": "schedule 1: controlled by the Customer AND named in Annex 1-A; parents and sister companies excluded",
+  "approved_affiliates": [
+   "Quillfern Foods Services Ltd",
+   "Quillfern Foods Holdings BV"
+  ],
+  "sow_conflict": null,
+  "sow_cap": null,
+  "amendment1": null,
+  "amendment2": null,
+  "scanned": [],
+  "superseded_clauses": []
+ },
+ {
+  "id": "C047",
+  "name": "Corrivale Retail Group Pte. Ltd.",
+  "msa_id": "MSA-2021-72247",
+  "annual_fees": 1120000,
+  "msa_effective": "2021-10-07",
+  "law": "Singapore",
+  "venue": "arbitration administered by the SIAC, seated in Singapore",
+  "cap": {
+   "text": "two times (2x) the Fees paid or payable in the twelve (12) months preceding the claim",
+   "doc": "Amendment No. 2",
+   "effective": "2023-05-04",
+   "key_terms": [
+    "2x"
+   ]
+  },
+  "termination_convenience": {
+   "days": 90,
+   "doc": "MSA",
+   "clause": "13.2",
+   "effective": "2021-10-07"
+  },
+  "payment_terms": {
+   "days": 45,
+   "doc": "Amendment No. 1",
+   "effective": "2022-11-14"
+  },
+  "affiliate": "schedule 1: controlled by the Customer AND named in Annex 1-A; parents and sister companies excluded",
+  "approved_affiliates": [
+   "Corrivale Retail Group Services Ltd",
+   "Corrivale Retail Group Digital SAS"
+  ],
+  "sow_conflict": null,
+  "sow_cap": null,
+  "amendment1": "payment",
+  "amendment2": "A",
+  "scanned": [
+   "AMD2"
+  ],
+  "superseded_clauses": [
+   "11.3",
+   "5.2"
+  ]
+ },
+ {
+  "id": "C048",
+  "name": "Marrowby Biologics Corp.",
+  "msa_id": "MSA-2023-53948",
+  "annual_fees": 1495000,
+  "msa_effective": "2023-01-07",
+  "law": "Ontario",
+  "venue": "the courts of the Province of Ontario, sitting in Toronto,",
+  "cap": {
+   "text": "the Fees paid or payable in the twelve (12) months preceding the claim",
+   "doc": "MSA",
+   "effective": "2023-01-07",
+   "key_terms": [
+    "twelve (12) months"
+   ]
+  },
+  "termination_convenience": {
+   "days": 60,
+   "doc": "MSA",
+   "clause": "13.2",
+   "effective": "2023-01-07"
+  },
+  "payment_terms": {
+   "days": 30,
+   "doc": "MSA",
+   "effective": "2023-01-07"
+  },
+  "affiliate": "schedule 1: controlled by the Customer AND named in Annex 1-A; parents and sister companies excluded",
+  "approved_affiliates": [
+   "Marrowby Biologics Labs Inc.",
+   "Marrowby Biologics Holdings BV"
+  ],
+  "sow_conflict": null,
+  "sow_cap": null,
+  "amendment1": null,
+  "amendment2": null,
+  "scanned": [
+   "MSA"
+  ],
+  "superseded_clauses": []
+ },
+ {
+  "id": "C049",
+  "name": "Saltmarsh Energy Ltd",
+  "msa_id": "MSA-2022-35249",
+  "annual_fees": 520000,
+  "msa_effective": "2022-11-26",
+  "law": "England and Wales",
+  "venue": "the courts of England and Wales, sitting in London,",
+  "cap": {
+   "text": "the Fees paid or payable in the twelve (12) months preceding the claim",
+   "doc": "MSA",
+   "effective": "2022-11-26",
+   "key_terms": [
+    "twelve (12) months"
+   ]
+  },
+  "termination_convenience": {
+   "days": 90,
+   "doc": "MSA",
+   "clause": "13.2",
+   "effective": "2022-11-26"
+  },
+  "payment_terms": {
+   "days": 30,
+   "doc": "MSA",
+   "effective": "2022-11-26"
+  },
+  "affiliate": "schedule 1: controlled by the Customer AND named in Annex 1-A; parents and sister companies excluded",
+  "approved_affiliates": [
+   "Saltmarsh Energy Services Ltd",
+   "Saltmarsh Energy Logistics GmbH"
+  ],
+  "sow_conflict": null,
+  "sow_cap": null,
+  "amendment1": null,
+  "amendment2": null,
+  "scanned": [],
+  "superseded_clauses": []
+ },
+ {
+  "id": "C050",
+  "name": "Aldermoor Aerostructures Inc.",
+  "msa_id": "MSA-2022-53950",
+  "annual_fees": 580000,
+  "msa_effective": "2022-05-04",
+  "law": "New York",
+  "venue": "the state and federal courts located in New York County, New York",
+  "cap": {
+   "text": "the Fees paid or payable in the twelve (12) months preceding the claim",
+   "doc": "MSA",
+   "effective": "2022-05-04",
+   "key_terms": [
+    "twelve (12) months"
+   ]
+  },
+  "termination_convenience": {
+   "days": 90,
+   "doc": "MSA",
+   "clause": "13.2",
+   "effective": "2022-05-04"
+  },
+  "payment_terms": {
+   "days": 30,
+   "doc": "MSA",
+   "effective": "2022-05-04"
+  },
+  "affiliate": "schedule 1: controlled by the Customer AND named in Annex 1-A; parents and sister companies excluded",
+  "approved_affiliates": [
+   "Aldermoor Aerostructures Holdings BV",
+   "Aldermoor Aerostructures Labs Inc."
+  ],
+  "sow_conflict": null,
+  "sow_cap": null,
+  "amendment1": null,
+  "amendment2": null,
+  "scanned": [],
+  "superseded_clauses": []
+ },
+ {
+  "id": "C051",
+  "name": "Kilnsey Aerostructures LLC",
+  "msa_id": "MSA-2022-79151",
+  "annual_fees": 950000,
+  "msa_effective": "2022-04-16",
+  "law": "Delaware",
+  "venue": "the Court of Chancery of the State of Delaware",
+  "cap": {
+   "text": "the Fees paid or payable in the twelve (12) months preceding the claim",
+   "doc": "MSA",
+   "effective": "2022-04-16",
+   "key_terms": [
+    "twelve (12) months"
+   ]
+  },
+  "termination_convenience": {
+   "days": 60,
+   "doc": "MSA",
+   "clause": "13.2",
+   "effective": "2022-04-16"
+  },
+  "payment_terms": {
+   "days": 30,
+   "doc": "MSA",
+   "effective": "2022-04-16"
+  },
+  "affiliate": "schedule 1: controlled by the Customer AND named in Annex 1-A; parents and sister companies excluded",
+  "approved_affiliates": [
+   "Kilnsey Aerostructures Labs Inc.",
+   "Kilnsey Aerostructures Logistics GmbH"
+  ],
+  "sow_conflict": null,
+  "sow_cap": null,
+  "amendment1": null,
+  "amendment2": null,
+  "scanned": [
+   "MSA"
+  ],
+  "superseded_clauses": []
+ },
+ {
+  "id": "C052",
+  "name": "Pellbridge Foods GmbH",
+  "msa_id": "MSA-2021-63452",
+  "annual_fees": 2295000,
+  "msa_effective": "2021-08-17",
+  "law": "Germany",
+  "venue": "the courts of Frankfurt am Main",
+  "cap": {
+   "text": "the Fees paid or payable in the twelve (12) months preceding the claim",
+   "doc": "MSA",
+   "effective": "2021-08-17",
+   "key_terms": [
+    "twelve (12) months"
+   ]
+  },
+  "termination_convenience": {
+   "days": 30,
+   "doc": "Amendment No. 1",
+   "clause": "13.2",
+   "effective": "2022-07-23"
+  },
+  "payment_terms": {
+   "days": 30,
+   "doc": "MSA",
+   "effective": "2021-08-17"
+  },
+  "affiliate": "schedule 1: controlled by the Customer AND named in Annex 1-A; parents and sister companies excluded",
+  "approved_affiliates": [
+   "Pellbridge Foods Labs Inc.",
+   "Pellbridge Foods Holdings BV"
+  ],
+  "sow_conflict": null,
+  "sow_cap": null,
+  "amendment1": "termination",
+  "amendment2": null,
+  "scanned": [
+   "AMD1"
+  ],
+  "superseded_clauses": [
+   "13.2"
+  ]
+ },
+ {
+  "id": "C053",
+  "name": "Harrowdene Telecom Pte. Ltd.",
+  "msa_id": "MSA-2022-31053",
+  "annual_fees": 1075000,
+  "msa_effective": "2022-04-15",
+  "law": "Singapore",
+  "venue": "arbitration administered by the SIAC, seated in Singapore",
+  "cap": {
+   "text": "the Fees paid or payable in the twelve (12) months preceding the claim",
+   "doc": "MSA",
+   "effective": "2022-04-15",
+   "key_terms": [
+    "twelve (12) months"
+   ]
+  },
+  "termination_convenience": {
+   "days": 90,
+   "doc": "MSA",
+   "clause": "13.2",
+   "effective": "2022-04-15"
+  },
+  "payment_terms": {
+   "days": 30,
+   "doc": "MSA",
+   "effective": "2022-04-15"
+  },
+  "affiliate": "schedule 1: controlled by the Customer AND named in Annex 1-A; parents and sister companies excluded",
+  "approved_affiliates": [
+   "Harrowdene Telecom Logistics GmbH",
+   "Harrowdene Telecom Holdings BV"
+  ],
+  "sow_conflict": null,
+  "sow_cap": null,
+  "amendment1": null,
+  "amendment2": null,
+  "scanned": [],
+  "superseded_clauses": []
+ },
+ {
+  "id": "C054",
+  "name": "Fenmarsh Foods Corp.",
+  "msa_id": "MSA-2022-64854",
+  "annual_fees": 855000,
+  "msa_effective": "2022-03-10",
+  "law": "Ontario",
+  "venue": "the courts of the Province of Ontario, sitting in Toronto,",
+  "cap": {
+   "text": "the Fees paid or payable in the twelve (12) months preceding the claim",
+   "doc": "MSA",
+   "effective": "2022-03-10",
+   "key_terms": [
+    "twelve (12) months"
+   ]
+  },
+  "termination_convenience": {
+   "days": 60,
+   "doc": "MSA",
+   "clause": "13.2",
+   "effective": "2022-03-10"
+  },
+  "payment_terms": {
+   "days": 30,
+   "doc": "MSA",
+   "effective": "2022-03-10"
+  },
+  "affiliate": "schedule 1: controlled by the Customer AND named in Annex 1-A; parents and sister companies excluded",
+  "approved_affiliates": [
+   "Fenmarsh Foods Digital SAS",
+   "Fenmarsh Foods Holdings BV"
+  ],
+  "sow_conflict": null,
+  "sow_cap": null,
+  "amendment1": null,
+  "amendment2": null,
+  "scanned": [],
+  "superseded_clauses": []
+ },
+ {
+  "id": "C055",
+  "name": "Quillfern Biologics Ltd",
+  "msa_id": "MSA-2022-31055",
+  "annual_fees": 1235000,
+  "msa_effective": "2022-08-23",
+  "law": "England and Wales",
+  "venue": "the courts of England and Wales, sitting in London,",
+  "cap": {
+   "text": "the Fees paid or payable in the twelve (12) months preceding the claim",
+   "doc": "MSA",
+   "effective": "2022-08-23",
+   "key_terms": [
+    "twelve (12) months"
+   ]
+  },
+  "termination_convenience": {
+   "days": 90,
+   "doc": "MSA",
+   "clause": "13.2",
+   "effective": "2022-08-23"
+  },
+  "payment_terms": {
+   "days": 30,
+   "doc": "MSA",
+   "effective": "2022-08-23"
+  },
+  "affiliate": "schedule 1: controlled by the Customer AND named in Annex 1-A; parents and sister companies excluded",
+  "approved_affiliates": [
+   "Quillfern Biologics Digital SAS",
+   "Quillfern Biologics Services Ltd"
+  ],
+  "sow_conflict": null,
+  "sow_cap": null,
+  "amendment1": null,
+  "amendment2": null,
+  "scanned": [],
+  "superseded_clauses": []
+ },
+ {
+  "id": "C056",
+  "name": "Pellbridge Biologics Inc.",
+  "msa_id": "MSA-2023-89856",
+  "annual_fees": 660000,
+  "msa_effective": "2023-03-05",
+  "law": "New York",
+  "venue": "the state and federal courts located in New York County, New York",
+  "cap": {
+   "text": "the Fees paid or payable in the twelve (12) months preceding the claim",
+   "doc": "MSA",
+   "effective": "2023-03-05",
+   "key_terms": [
+    "twelve (12) months"
+   ]
+  },
+  "termination_convenience": {
+   "days": 90,
+   "doc": "MSA",
+   "clause": "13.2",
+   "effective": "2023-03-05"
+  },
+  "payment_terms": {
+   "days": 30,
+   "doc": "MSA",
+   "effective": "2023-03-05"
+  },
+  "affiliate": "schedule 1: controlled by the Customer AND named in Annex 1-A; parents and sister companies excluded",
+  "approved_affiliates": [
+   "Pellbridge Biologics Logistics GmbH",
+   "Pellbridge Biologics Digital SAS"
+  ],
+  "sow_conflict": null,
+  "sow_cap": null,
+  "amendment1": null,
+  "amendment2": null,
+  "scanned": [
+   "MSA"
+  ],
+  "superseded_clauses": []
+ },
+ {
+  "id": "C057",
+  "name": "Oakenshaw Retail Group LLC",
+  "msa_id": "MSA-2021-71457",
+  "annual_fees": 1210000,
+  "msa_effective": "2021-08-04",
+  "law": "Delaware",
+  "venue": "the Court of Chancery of the State of Delaware",
+  "cap": {
+   "text": "the Fees paid or payable in the twelve (12) months preceding the claim",
+   "doc": "MSA",
+   "effective": "2021-08-04",
+   "key_terms": [
+    "twelve (12) months"
+   ]
+  },
+  "termination_convenience": {
+   "days": 90,
+   "doc": "MSA",
+   "clause": "13.2",
+   "effective": "2021-08-04"
+  },
+  "payment_terms": {
+   "days": 30,
+   "doc": "MSA",
+   "effective": "2021-08-04"
+  },
+  "affiliate": "schedule 1: controlled by the Customer AND named in Annex 1-A; parents and sister companies excluded",
+  "approved_affiliates": [
+   "Oakenshaw Retail Group Holdings BV",
+   "Oakenshaw Retail Group Labs Inc."
+  ],
+  "sow_conflict": null,
+  "sow_cap": null,
+  "amendment1": null,
+  "amendment2": null,
+  "scanned": [
+   "MSA"
+  ],
+  "superseded_clauses": []
+ },
+ {
+  "id": "C058",
+  "name": "Quillfern Telecom GmbH",
+  "msa_id": "MSA-2021-65058",
+  "annual_fees": 1360000,
+  "msa_effective": "2021-10-01",
+  "law": "Germany",
+  "venue": "the courts of Frankfurt am Main",
+  "cap": {
+   "text": "the Fees paid or payable in the twelve (12) months preceding the claim",
+   "doc": "MSA",
+   "effective": "2021-10-01",
+   "key_terms": [
+    "twelve (12) months"
+   ]
+  },
+  "termination_convenience": {
+   "days": 60,
+   "doc": "MSA",
+   "clause": "13.2",
+   "effective": "2021-10-01"
+  },
+  "payment_terms": {
+   "days": 30,
+   "doc": "MSA",
+   "effective": "2021-10-01"
+  },
+  "affiliate": "schedule 1: controlled by the Customer AND named in Annex 1-A; parents and sister companies excluded",
+  "approved_affiliates": [
+   "Quillfern Telecom Logistics GmbH",
+   "Quillfern Telecom Services Ltd"
+  ],
+  "sow_conflict": null,
+  "sow_cap": null,
+  "amendment1": null,
+  "amendment2": null,
+  "scanned": [
+   "MSA"
+  ],
+  "superseded_clauses": []
+ },
+ {
+  "id": "C059",
+  "name": "Thistlecombe Energy Pte. Ltd.",
+  "msa_id": "MSA-2021-86959",
+  "annual_fees": 1890000,
+  "msa_effective": "2021-09-18",
+  "law": "Singapore",
+  "venue": "arbitration administered by the SIAC, seated in Singapore",
+  "cap": {
+   "text": "USD 5,000,000 in aggregate",
+   "doc": "Amendment No. 2",
+   "effective": "2023-02-22",
+   "key_terms": [
+    "5,000,000"
+   ]
+  },
+  "termination_convenience": {
+   "days": 90,
+   "doc": "MSA",
+   "clause": "13.2",
+   "effective": "2021-09-18"
+  },
+  "payment_terms": {
+   "days": 45,
+   "doc": "Amendment No. 1",
+   "effective": "2022-10-29"
+  },
+  "affiliate": "schedule 1: controlled by the Customer AND named in Annex 1-A; parents and sister companies excluded",
+  "approved_affiliates": [
+   "Thistlecombe Energy Digital SAS",
+   "Thistlecombe Energy Holdings BV"
+  ],
+  "sow_conflict": null,
+  "sow_cap": null,
+  "amendment1": "payment",
+  "amendment2": "B",
+  "scanned": [
+   "MSA"
+  ],
+  "superseded_clauses": [
+   "11.3",
+   "5.2"
+  ]
+ },
+ {
+  "id": "C060",
+  "name": "Dunhallow Telecom Corp.",
+  "msa_id": "MSA-2022-57560",
+  "annual_fees": 215000,
+  "msa_effective": "2022-06-23",
+  "law": "Ontario",
+  "venue": "the courts of the Province of Ontario, sitting in Toronto,",
+  "cap": {
+   "text": "two times (2x) the Fees paid or payable in the twelve (12) months preceding the claim",
+   "doc": "Amendment No. 2",
+   "effective": "2024-04-26",
+   "key_terms": [
+    "2x"
+   ]
+  },
+  "termination_convenience": {
+   "days": 90,
+   "doc": "MSA",
+   "clause": "13.2",
+   "effective": "2022-06-23"
+  },
+  "payment_terms": {
+   "days": 45,
+   "doc": "Amendment No. 1",
+   "effective": "2023-08-24"
+  },
+  "affiliate": "schedule 1: controlled by the Customer AND named in Annex 1-A; parents and sister companies excluded",
+  "approved_affiliates": [
+   "Dunhallow Telecom Holdings BV",
+   "Dunhallow Telecom Logistics GmbH"
+  ],
+  "sow_conflict": null,
+  "sow_cap": null,
+  "amendment1": "payment",
+  "amendment2": "A",
+  "scanned": [
+   "MSA"
+  ],
+  "superseded_clauses": [
+   "11.3",
+   "5.2"
+  ]
+ }
+]

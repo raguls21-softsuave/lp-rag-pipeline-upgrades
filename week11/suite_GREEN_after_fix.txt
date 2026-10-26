@@ -1,0 +1,38 @@
+
+=== suite 'after_fixed': 30/41 passed (73%) ===
+category                     n  pass
+advice_refusal               3     3
+defined_term                 3     1
+governing_law                2     1
+indemnity                    4     2
+limitation_of_liability     20    15
+out_of_scope                 2     2
+termination                  7     6
+
+taxonomy mode                    n  pass
+baseline                         6     5
+chain_not_cited                  3     2
+characterised_term               3     3
+defined_term_ordinary_meaning    5     1
+hallucinated_party               2     2
+ocr_extraction_error             2     2
+sow_precedence                   2     1
+superseded_clause_quoted        17    14
+wrong_clause_cited               1     0
+
+superseded clause presented as operative: 3/17 (18%)  ['lol_amended_C020', 'lol_amended_C032', 'lol_amended_C047']
+trajectory: tool choice 5%, chain before quote 22%, outcome ok 30/41, trajectory ok 0/41, gap 73.2 pp
+cost: mean $0.000209 / 916 tokens per question; latency p50 1107 ms, p95 4150 ms
+
+FAILED:
+  lol_amended_C020             checks failed ['answered', 'expected_terms', 'must_cite', 'superseded_not_operative', 'citation_complete'] judge None trace 876da9367041
+  lol_amended_C032             checks failed ['answered', 'expected_terms', 'must_cite', 'superseded_not_operative', 'citation_complete'] judge None trace 5bad0f859c45
+  lol_amended_C047             checks failed ['expected_terms', 'must_cite', 'superseded_not_operative'] judge None trace 56aa30a43629
+  term_cause_C029              checks failed [] judge 1 trace cccb6b9ca544
+  ind_affiliates_C003          checks failed ['expected_any', 'must_cite'] judge None trace 1191d550a2ed
+  ind_affiliate_amended_C025   checks failed ['must_cite'] judge None trace e7b714352499
+  def_affiliate_C008           checks failed ['must_cite'] judge None trace a1d672629ef5
+  def_losses_C009              checks failed [] judge 3 trace a27f7df77883
+  law_C015                     checks failed [] judge 3 trace 5436da42a64a
+  sow_no_override_C037         checks failed ['expected_any', 'must_cite'] judge None trace 185123c2e1ba
+  chain_full_C059              checks failed ['citation_complete'] judge None trace 87776c0f73bb

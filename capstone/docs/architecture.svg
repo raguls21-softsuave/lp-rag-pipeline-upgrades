@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 760" font-family="Segoe UI, Arial, sans-serif" font-size="13">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/>
+    </marker>
+  </defs>
+  <rect width="1100" height="760" fill="#ffffff"/>
+  <text x="24" y="34" font-size="20" font-weight="700" fill="#0f172a">Contract Review Assistant -- one entry point, one trace id across every hop</text>
+  <text x="24" y="56" fill="#475569">Orange = a model call (where the money goes). Grey = local work (no tokens). Dashed = trace / log data.</text>
+
+  <!-- callers -->
+  <g fill="#f1f5f9" stroke="#94a3b8">
+    <rect x="24" y="84" width="150" height="40" rx="6"/><rect x="24" y="134" width="150" height="40" rx="6"/><rect x="24" y="184" width="150" height="40" rx="6"/>
+  </g>
+  <g fill="#0f172a"><text x="36" y="109">Web app (chat, tabs)</text><text x="36" y="159">CLI: ask / find / trace</text><text x="36" y="209">Eval suite (39 + 2)</text></g>
+
+  <!-- entry -->
+  <rect x="224" y="84" width="230" height="140" rx="8" fill="#e0f2fe" stroke="#0284c7"/>
+  <text x="236" y="106" font-weight="700" fill="#0c4a6e">contract_assistant.py</text>
+  <text x="236" y="126" fill="#0c4a6e">ContractAssistant.ask()</text>
+  <text x="236" y="146" fill="#334155">root span invoke_agent</text>
+  <text x="236" y="166" fill="#334155">router: path=auto (code rule)</text>
+  <text x="236" y="186" fill="#334155">guard: counsel referral (code)</text>
+  <text x="236" y="206" fill="#334155">citations expanded by code</text>
+  <line x1="174" y1="104" x2="222" y2="130" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="174" y1="154" x2="222" y2="154" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="174" y1="204" x2="222" y2="180" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <!-- two paths -->
+  <rect x="510" y="84" width="250" height="64" rx="8" fill="#fff7ed" stroke="#c2410c"/>
+  <text x="522" y="106" font-weight="700" fill="#7c2d12">Agent: Week 7 hand-built loop</text>
+  <text x="522" y="126" fill="#334155">about 3.3 model calls / question</text>
+  <text x="522" y="142" fill="#334155">tools DISCOVERED via tools/list</text>
+  <rect x="510" y="164" width="250" height="60" rx="8" fill="#fff7ed" stroke="#c2410c"/>
+  <text x="522" y="186" font-weight="700" fill="#7c2d12">Fixed: Week 3-4 RAG pipeline</text>
+  <text x="522" y="206" fill="#334155">1 search + 1 model call</text>
+  <line x1="454" y1="130" x2="508" y2="116" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="454" y1="180" x2="508" y2="194" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <!-- LLM -->
+  <rect x="830" y="84" width="246" height="140" rx="8" fill="#ffedd5" stroke="#c2410c" stroke-width="2"/>
+  <text x="842" y="108" font-weight="700" fill="#7c2d12">Groq: openai/gpt-oss-120b</text>
+  <text x="842" y="130" fill="#334155">agent $0.000554 / question</text>
+  <text x="842" y="148" fill="#334155">fixed $0.000209 / question</text>
+  <text x="842" y="166" fill="#334155">87% of agent cost = generation,</text>
+  <text x="842" y="182" fill="#334155">mostly ~955 prompt+schema tokens</text>
+  <text x="842" y="198" fill="#334155">re-sent per call (51% cached)</text>
+  <text x="842" y="216" fill="#b91c1c">limit: 8k TPM, 200k TPD, 1k RPD</text>
+  <line x1="760" y1="112" x2="828" y2="130" stroke="#c2410c" stroke-width="2" marker-end="url(#m)"/>
+  <line x1="760" y1="194" x2="828" y2="180" stroke="#c2410c" stroke-width="2" marker-end="url(#m)"/>
+
+  <!-- MCP client -->
+  <rect x="510" y="270" width="250" height="56" rx="8" fill="#f1f5f9" stroke="#64748b"/>
+  <text x="522" y="292" font-weight="700" fill="#0f172a">MCP client (Week 9 registry)</text>
+  <text x="522" y="312" fill="#334155">Streamable HTTP + bearer token</text>
+  <line x1="600" y1="148" x2="600" y2="268" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="660" y1="224" x2="660" y2="268" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="768" y="292" fill="#475569">_meta.traceparent</text>
+  <text x="768" y="308" fill="#475569">(same trace id)</text>
+
+  <!-- MCP server -->
+  <rect x="380" y="372" width="520" height="150" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+  <text x="394" y="396" font-weight="700" fill="#064e3b">contract-review MCP server -- 127.0.0.1:8790/mcp (ours, exposed)</text>
+  <text x="394" y="418" fill="#334155">lookup_counterparty | resolve_amendment_chain | resolve_defined_term | search_clauses</text>
+  <text x="394" y="440" fill="#334155">token scopes: counsel (privileged) / sales / external fresh-eyes reviewer, rate-limited</text>
+  <text x="394" y="462" fill="#334155">PII masked on every result; privileged playbook only for counsel tokens</text>
+  <text x="394" y="484" fill="#334155">writes its own span per call under the caller's trace id</text>
+  <text x="394" y="506" fill="#059669">no model call: $0, ~1-60 ms per tool</text>
+  <line x1="635" y1="326" x2="635" y2="370" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <!-- external client -->
+  <rect x="930" y="400" width="146" height="64" rx="8" fill="#f1f5f9" stroke="#64748b"/>
+  <text x="940" y="424" fill="#0f172a">Another squad's</text>
+  <text x="940" y="442" fill="#0f172a">MCP client</text>
+  <line x1="928" y1="432" x2="902" y2="432" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <!-- knowledge + index -->
+  <rect x="380" y="566" width="250" height="88" rx="8" fill="#f1f5f9" stroke="#64748b"/>
+  <text x="392" y="588" font-weight="700" fill="#0f172a">Knowledge layer</text>
+  <text x="392" y="608" fill="#334155">amendment-chain resolver</text>
+  <text x="392" y="626" fill="#334155">defined-term resolver, lookup</text>
+  <text x="392" y="644" fill="#334155">(from extracted text, never truth)</text>
+  <rect x="650" y="566" width="250" height="88" rx="8" fill="#f1f5f9" stroke="#64748b"/>
+  <text x="662" y="588" font-weight="700" fill="#0f172a">Scoped hybrid retrieval</text>
+  <text x="662" y="608" fill="#334155">bge-small + Qdrant + BM25 + RRF</text>
+  <text x="662" y="626" fill="#334155">one account + Schedule 1 + table</text>
+  <text x="662" y="644" fill="#334155">r3: marks SUPERSEDED, adds amendment</text>
+  <line x1="505" y1="522" x2="505" y2="564" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="775" y1="522" x2="775" y2="564" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <!-- ingest -->
+  <rect x="380" y="690" width="520" height="52" rx="8" fill="#f8fafc" stroke="#94a3b8"/>
+  <text x="392" y="712" font-weight="700" fill="#0f172a">Ingest (once): 154 PDFs, pypdf + Tesseract OCR on 23 scans, Week 3-4 chunker, 2,445 chunks</text>
+  <text x="392" y="732" fill="#334155">OCR: CER 2.6%, critical tokens misread 13.1% -- local CPU, no tokens</text>
+  <line x1="640" y1="688" x2="640" y2="656" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <!-- observability -->
+  <rect x="24" y="300" width="300" height="190" rx="8" fill="#faf5ff" stroke="#7c3aed"/>
+  <text x="36" y="324" font-weight="700" fill="#4c1d95">Observability (Week 11)</text>
+  <text x="36" y="346" fill="#334155">spans: invoke_agent, chat (tokens, cached,</text>
+  <text x="36" y="364" fill="#334155">cost, latency), execute_tool (client + server)</text>
+  <text x="36" y="386" fill="#334155">logs/requests.jsonl + mcp_server_spans.jsonl</text>
+  <text x="36" y="404" fill="#334155">index.db: FTS over question AND answer,</text>
+  <text x="36" y="422" fill="#334155">slices: time, user, prompt, input type, cost</text>
+  <text x="36" y="444" fill="#334155">v2: citation_status / superseded_citation</text>
+  <text x="36" y="466" fill="#334155">find / drill / plant / backfill CLIs</text>
+  <path d="M339 230 L180 298" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="5 4" fill="none" marker-end="url(#a)"/>
+  <path d="M380 470 L326 440" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="5 4" fill="none" marker-end="url(#a)"/>
+
+  <!-- judge -->
+  <rect x="24" y="530" width="300" height="90" rx="8" fill="#ffedd5" stroke="#c2410c"/>
+  <text x="36" y="554" font-weight="700" fill="#7c2d12">Eval judge: qwen/qwen3.8-27b</text>
+  <text x="36" y="574" fill="#334155">only after assertions pass; 88.5% agreement</text>
+  <text x="36" y="592" fill="#334155">about $0.0012 per judged answer -- more</text>
+  <text x="36" y="610" fill="#334155">than the answer itself costs</text>
+  <line x1="99" y1="224" x2="99" y2="528" stroke="#c2410c" stroke-width="1.5" stroke-dasharray="2 3" marker-end="url(#m)"/>
+</svg>

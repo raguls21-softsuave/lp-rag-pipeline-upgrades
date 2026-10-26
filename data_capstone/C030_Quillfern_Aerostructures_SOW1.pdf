@@ -1,0 +1,66 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Length 1367 >>
+stream
+BT
+/F1 10 Tf
+12 TL
+56 760 Td
+(STATEMENT OF WORK No. 1) Tj T*
+(Under Master Services Agreement No. MSA-2022-88730 between Kestrel Systems Ltd and Quillfern) Tj T*
+(Aerostructures Corp..) Tj T*
+(Effective Date: 31 August 2022) Tj T*
+() Tj T*
+(Section 1 Services) Tj T*
+(Managed analytics platform operation, including hosting, monitoring and quarterly model reviews.) Tj T*
+() Tj T*
+(Section 2 Fees) Tj T*
+(Annual Fees: USD 2,315,000, invoiced quarterly in advance.) Tj T*
+() Tj T*
+(Section 3 Term) Tj T*
+(This Statement of Work runs from its Effective Date until terminated in accordance with the) Tj T*
+(Agreement.) Tj T*
+() Tj T*
+(Section 4 Service levels) Tj T*
+(Platform availability of 99.5% per calendar month, measured at the Supplier's network edge.) Tj T*
+() Tj T*
+(Section 5 Payment details) Tj T*
+(Bank: Harbour Mercantile Bank. IBAN GB54 HMBK 3211 6734 9839 79. Remittance contact: Priya) Tj T*
+(Raman, accounts@quillfern-aerostructures.example.) Tj T*
+() Tj T*
+(Section 6 Annex 1-A Approved Affiliates) Tj T*
+(The following entities are Approved Affiliates of the Customer for the purposes of Schedule 1:) Tj T*
+(- Quillfern Aerostructures Holdings BV) Tj T*
+(- Quillfern Aerostructures Logistics GmbH) Tj T*
+() Tj T*
+(SIGNED for Kestrel Systems Ltd by Bastian Kruger. SIGNED for Quillfern Aerostructures Corp. by) Tj T*
+(Isla McKenzie.) Tj T*
+() Tj T*
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 4 0 R >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000212 00000 n 
+0000001631 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1757
+%%EOF
