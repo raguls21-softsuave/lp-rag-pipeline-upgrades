@@ -4,3 +4,11 @@
 .env
 __pycache__/
 *.pyc
+.pytest_cache/
+*.lock
+*.log
+
+# Generated / runtime artifacts (regenerable, kept local)
+.qdrant_capstone/
+logs/
+*.out
