@@ -1,7 +1,6 @@
 # Weeks 8, 9 & 10 -- consolidated report (Task Set F, Legal Contracts)
 
-Status: Week 8 and Week 9 complete and verified, with real numbers.
-Week 10's race is next.
+Status: Weeks 8, 9 and 10 complete, with real numbers (Week 9 bonus done; Week 10 bonus done).
 
 **Everything below is real, measured data from actual runs against a live
 model (Groq, `openai/gpt-oss-120b`) -- no fabricated numbers.** Where a
@@ -147,11 +146,11 @@ no observed regression elsewhere in the taxonomy.
 
 Real local commits in the `Rag` repo (not pushed anywhere):
 ```
-3f33bc9  Baseline: agent_loops through Week 8 (before Week 9 MCP servers)
-32cd92d  Week 9: bolt on the contract-repository MCP server via config only
-1625f1c  Week 9: canonical mcp_config.json, server one only (pre-swap state)
-905aac7  Week 9: add contract-repository server to mcp_config.json (config-only)
-f1eb8a9  Week 9: commit the diff-proof evidence files
+e609db2  Baseline: agent_loops through Week 8 (before Week 9 MCP servers)
+d4334dd  Week 9: bolt on the contract-repository MCP server via config only
+82cbc64  Week 9: canonical mcp_config.json, server one only (pre-swap state)
+7e2f67f  Week 9: add contract-repository server to mcp_config.json (config-only)
+2eca372  Week 9: commit the diff-proof evidence files
 ```
 
 `week9/agent_diff.txt` -- **genuinely 0 lines.** `git diff` of
@@ -204,34 +203,51 @@ outputs and why that nuance matters.
 
 ---
 
+### Bonus: one gateway, audit line, scoped token (done)
+
+`week9/gateway/gateway_server.py` -- one MCP front door. It connects to both servers as a
+client, re-exposes all 8 tools, refuses to start on a tool-name collision, checks the caller's
+token (`tokens.json`) on every `tools/call`, and writes one audit line per call to
+`week9/gateway/audit.log` (time, caller, tool, server, contract_id, decision, latency).
+
+The scoped token denies `contract-repository.get_amendment_chain` and allows `lookup_contract`.
+`week9/gateway/scoped_denial_transcript.txt`: the unmodified agent called `get_amendment_chain`
+once, received the recoverable denial ("a permission decision, not an outage -- do not retry
+... tools this token may use: ..."), did not retry, and answered "I'm unable to verify the
+presence or effective date of clause 12 ... with the tools available to me" instead of guessing.
+
 ## Week 10 -- Multi-Agent & A2A: race the orchestrator
 
-Code: `week10/case_selection.py` (10 of Week 6's real 20 eval cases,
-stratified by problem_type, deterministic selection -- no new cases
-written), `week10/orchestrator.py` (clause-retrieval worker +
-defined-terms worker + synthesis, reusing the exact same
-`LLMService.generate_answer()` the single agent uses, so both arms are
-graded identically), `week10/race.py` (the harness).
+**Status: complete.** Files in `week10/`: `race_table.md`, `handoffs.log`, `failure_case.md`,
+`verdict.md`, plus the bonus `agent_card.json` and `a2a_lifecycle.md`. Raw data in `week10/results/`.
 
-### Status: PENDING (background run in progress)
+- **Single agent:** the LangGraph chat agent (`src/agent/chat_agent.py`).
+- **Orchestrator:** a LangGraph graph (`week10/orchestrator.py`). A planner splits the
+  question; a clause-retrieval worker and a defined-terms worker run in parallel, each with a
+  narrow prompt and only its own evidence; then the synthesizer uses the same Week 6
+  `generate_answer`. Each hand-off logs its exact billed tokens.
+- **Same 10 Week-6 cases, same Week 6 checks and judge.** Latency is measured with a
+  cool-down between runs, and judging happens afterwards, so neither the rate limiter nor
+  the judge inflates it.
 
-This section will be filled with real race_table.md / handoffs.log /
-failure_case.md / verdict.md content once the run completes -- not
-estimated in advance.
+| Metric | Single agent | Orchestrator |
+|---|---|---|
+| Pass rate | 50% | 50% |
+| Latency p50 / p99 (s) | 4.0 / 69.3 | 2.6 / 8.2 |
+| Total tokens | 77,000 | 48,619 |
+| Cost per question | $0.00136 | $0.00097 |
 
-**Design decisions made explicit, per the Week-10 "common mistakes" list:**
-- Each worker gets only a short retrieval query, never the full corpus or
-  full conversation -- avoiding the "resend everything, then blame the
-  pattern for being expensive" trap.
-- Both arms use the identical `LLMService.generate_answer()` call for
-  synthesis (same system prompt, same citation rules) -- the only
-  difference between arms is how many/which source chunks feed that call.
-- The worker-failure injection (`Orchestrator.defined_terms_worker(...,
-  inject_failure=True)`) is a real exception path the orchestrator's own
-  `try/except` handles by degrading to a partial answer -- not a
-  hypothetical description of what it "would" do.
-
----
+- **Multiplier:** 0.6x (48,619 / 77,000). The dominant hand-off is "orchestrator ->
+  clause_worker", at 70% of all orchestrator tokens.
+- **Injected failure (q07):** the defined-terms worker returned 500 twice. The orchestrator
+  retried once, degraded, and the answer did not disclose the missing definitions, even
+  though the synthesizer was told to.
+- **Verdict:** keep, conditionally. Equal pass rate, 29% cheaper, a much better p99, but only
+  after fixing the summary-question refusal (q19) and putting the failure disclosure in code.
+  Sunk cost is named first.
+- **Checker fix (disclosed):** Week 6's expected-terms check missed typographic variants
+  (U+2011 hyphen, U+202F space). It now folds typography only, for both arms. With the old
+  checker the pass rates were 50% / 40%.
 
 ## How to run every piece yourself
 
@@ -251,9 +267,9 @@ python -m week9.run_with_mcp --config week9/mcp_config_server1_and_2.json --list
 python -m week9.capture_wire
 python -m week9.docstring_rewrite.capture_transcript
 
-# Week 10 (from Rag/, not agent_loops/)
+# Week 10 (from Rag/, not agent_loops/; app stopped)
 cd ..
-python -m agent_loops.week10.race
+python -m agent_loops.week10.race            # resumable; --report / --regrade use saved results only
 ```
 
 ## How to see this without reading files (the honest answer on "UI")

@@ -1,0 +1,58 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "Contract Squad Orchestrator",
+  "description": "Answers questions about executed AI-procurement contracts. Decomposes the question, delegates to a clause-retrieval worker and a defined-terms worker in parallel, and synthesises a cited answer. Answers only from the indexed contracts; refuses when they do not cover the question.",
+  "url": "https://contracts.example.internal/a2a/v1",
+  "preferredTransport": "JSONRPC",
+  "version": "1.0.0",
+  "provider": {
+    "organization": "Legal Engineering (course project, synthetic)",
+    "url": "https://contracts.example.internal"
+  },
+  "capabilities": {
+    "streaming": true,
+    "pushNotifications": false,
+    "stateTransitionHistory": true
+  },
+  "defaultInputModes": ["text/plain"],
+  "defaultOutputModes": ["text/plain", "application/json"],
+  "skills": [
+    {
+      "id": "answer-contract-question",
+      "name": "Answer a contract question with citations",
+      "description": "Finds the governing clause, resolves any defined terms it depends on, and returns an answer citing article and page. Pauses with input-required when the governing version is ambiguous (e.g. which amendment date applies).",
+      "tags": ["legal", "contracts", "clauses", "defined-terms", "citations"],
+      "examples": [
+        "What must the Supplier do before Delivery of the AI System regarding risk?",
+        "What counts as a Substantial Modification, and what must happen to the technical documentation?"
+      ],
+      "inputModes": ["text/plain"],
+      "outputModes": ["text/plain", "application/json"]
+    },
+    {
+      "id": "resolve-defined-terms",
+      "name": "Resolve defined terms",
+      "description": "Returns the verbatim definitions of named capitalised terms from the contract's Definitions article, or says a term is not defined.",
+      "tags": ["legal", "definitions"],
+      "examples": ["Define 'Delivery' and 'Intended Purpose'."],
+      "inputModes": ["text/plain"],
+      "outputModes": ["application/json"]
+    }
+  ],
+  "securitySchemes": {
+    "oauth2": {
+      "type": "oauth2",
+      "description": "Client-credentials tokens issued per calling agent; scopes limit which contracts and skills it may use.",
+      "flows": {
+        "clientCredentials": {
+          "tokenUrl": "https://auth.example.internal/oauth2/token",
+          "scopes": {
+            "contracts:read": "Read clauses and definitions of contracts the caller is entitled to",
+            "contracts:amendments:read": "Read amendment chains"
+          }
+        }
+      }
+    }
+  },
+  "security": [{ "oauth2": ["contracts:read"] }]
+}

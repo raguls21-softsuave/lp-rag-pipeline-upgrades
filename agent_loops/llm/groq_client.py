@@ -1,20 +1,17 @@
 """
-A second LLMClient implementation, backed by Groq instead of Anthropic.
+The LLMClient implementation, backed by Groq. This is the project's only
+supported provider.
 
 Why this exists: Weeks 8/9/10's practicals need REAL measured numbers from
 a REAL model (the rubrics explicitly zero-score fabricated/demo numbers).
-No Anthropic key is available in this environment, but a working Groq key
-already is (it's what powers the Rag chat service). Because AgentReviewer
-was built against the LLMClient *interface*, not the Anthropic SDK
-directly, swapping the backend for these experiments means writing this
-one file -- nothing in reviewers/, tools/, or policies/ changes. This is
-exactly the payoff the project's own Dependency Inversion section claims;
-this file is the proof.
+Because AgentReviewer was built against the LLMClient *interface*, not any
+provider SDK directly, this one file is all that's needed to run the whole
+project against a real model -- nothing in reviewers/, tools/, or
+policies/ changes. This is exactly the payoff the project's own Dependency
+Inversion section claims; this file is the proof.
 
 Groq's chat.completions API is OpenAI-compatible: tool calls and tool
-results use OpenAI's message shape, not Anthropic's -- so this class's
-message-building methods differ from AnthropicLLMClient's, but the
-external LLMClient contract is identical.
+results use OpenAI's message shape.
 
 Pricing (openai/gpt-oss-120b, sourced from
 https://console.groq.com/docs/model/openai/gpt-oss-120b on 2026-09-22):
@@ -48,9 +45,8 @@ _PRICE_PER_MTOK_OUTPUT = 0.60
 _logger = logging.getLogger(__name__)
 
 # Rate limits (429) are the real, expected failure mode on Groq's free
-# tier -- wait longer and retry more than AnthropicLLMClient does, since
-# Groq's TPM cap (8000 on this key) is genuinely tight for a multi-step
-# agent loop and each 429 is transient, not a real error.
+# tier -- Groq's TPM cap (8000 on this key) is genuinely tight for a
+# multi-step agent loop and each 429 is transient, not a real error.
 _RETRYABLE_EXCEPTIONS = (groq.RateLimitError, groq.APIConnectionError, groq.InternalServerError)
 
 # Groq's 429 body states its OWN suggested wait, e.g. "Please try again
@@ -62,32 +58,66 @@ _RETRYABLE_EXCEPTIONS = (groq.RateLimitError, groq.APIConnectionError, groq.Inte
 # attempt while still short of the real wait needed. Parsing Groq's own
 # number and sleeping exactly that (plus a small buffer) survives both.
 _WAIT_PATTERN = re.compile(r"try again in (?:(\d+)m)?([\d.]+)s")
-_MAX_WAIT_SECONDS = 25 * 60  # refuse to sleep longer than this per attempt
+
+# Process-wide: batch scripts (evals) keep the default and sit out even a
+# daily-cap wait; the interactive web app calls configure_retry() once at
+# startup so a user never stares at a 20-minute sleep -- it fails fast with
+# Groq's own "try again in ..." message instead.
+_retry_config = {"max_wait_seconds": 25 * 60}
+
+
+def configure_retry(max_wait_seconds: float) -> None:
+    _retry_config["max_wait_seconds"] = max_wait_seconds
+
+
+def _requested_wait(retry_state) -> float | None:
+    exc = retry_state.outcome.exception() if retry_state.outcome else None
+    match = _WAIT_PATTERN.search(str(exc) if exc else "")
+    if not match:
+        return None
+    return float(match.group(1) or 0) * 60 + float(match.group(2)) + 2  # +2s past Groq's own estimate
 
 
 def _wait_for_groq_retry(retry_state) -> float:
-    exc = retry_state.outcome.exception() if retry_state.outcome else None
-    message = str(exc) if exc else ""
-    match = _WAIT_PATTERN.search(message)
-    if match:
-        minutes = float(match.group(1) or 0)
-        seconds = float(match.group(2))
-        return min(minutes * 60 + seconds + 2, _MAX_WAIT_SECONDS)  # +2s buffer past Groq's own estimate
+    requested = _requested_wait(retry_state)
+    if requested is not None:
+        return requested
     return wait_exponential(multiplier=1, min=2, max=45)(retry_state)
 
 
-def _to_openai_tool_schema(anthropic_schema: dict) -> dict:
-    """AgentReviewer's ToolRegistry.schemas() returns Anthropic-format tool
-    defs ({name, description, input_schema}). Groq/OpenAI wants
+def _stop_groq_retry(retry_state) -> bool:
+    requested = _requested_wait(retry_state) or 0
+    return stop_after_attempt(8)(retry_state) or requested > _retry_config["max_wait_seconds"]
+
+
+# The one retry policy for every Groq call in the project (agent loops, the
+# RAG chat's LLMService, the Week 6 judge) -- import this, don't copy it.
+groq_retry = retry(
+    retry=retry_if_exception_type(_RETRYABLE_EXCEPTIONS),
+    stop=_stop_groq_retry,
+    wait=_wait_for_groq_retry,
+    before_sleep=before_sleep_log(_logger, logging.WARNING),
+    reraise=True,
+)
+
+
+def _to_openai_tool_schema(native_schema: dict) -> dict:
+    """AgentReviewer's ToolRegistry.schemas() returns this project's own
+    tool-def shape ({name, description, input_schema}). Groq/OpenAI wants
     {"type": "function", "function": {name, description, parameters}}."""
     return {
         "type": "function",
         "function": {
-            "name": anthropic_schema["name"],
-            "description": anthropic_schema["description"],
-            "parameters": anthropic_schema["input_schema"],
+            "name": native_schema["name"],
+            "description": native_schema["description"],
+            "parameters": native_schema["input_schema"],
         },
     }
+
+
+class RequestTooLargeError(Exception):
+    """HTTP 413: one request exceeds the per-minute token cap (8000 on the
+    free tier) on its own -- no retry can fix it; the context must shrink."""
 
 
 class GroqLLMClient(LLMClient):
@@ -95,13 +125,7 @@ class GroqLLMClient(LLMClient):
         self._model = model
         self._client = Groq(api_key=api_key or os.environ.get("GROQ_API_KEY"))
 
-    @retry(
-        retry=retry_if_exception_type(_RETRYABLE_EXCEPTIONS),
-        stop=stop_after_attempt(8),  # each wait can now be minutes long, not seconds -- fewer attempts needed
-        wait=_wait_for_groq_retry,
-        before_sleep=before_sleep_log(_logger, logging.WARNING),
-        reraise=True,
-    )
+    @groq_retry
     def _create(self, **kwargs):
         return self._client.chat.completions.create(**kwargs)
 
@@ -120,7 +144,12 @@ class GroqLLMClient(LLMClient):
         if tools:
             kwargs["tools"] = [_to_openai_tool_schema(t) for t in tools]
 
-        response = self._create(**kwargs)
+        try:
+            response = self._create(**kwargs)
+        except groq.APIStatusError as error:
+            if error.status_code == 413:
+                raise RequestTooLargeError(str(error)) from error
+            raise
         choice = response.choices[0]
         msg = choice.message
 
@@ -139,6 +168,7 @@ class GroqLLMClient(LLMClient):
                 output_tokens=response.usage.completion_tokens,
             ),
             raw=msg,
+            reasoning=getattr(msg, "reasoning", None) or "",
         )
 
     def build_assistant_message(self, response: LLMResponse) -> dict:
@@ -155,9 +185,9 @@ class GroqLLMClient(LLMClient):
         return msg
 
     def build_tool_results_message(self, results: list[tuple[ToolCall, dict]]) -> list[dict]:
-        """Groq/OpenAI wants ONE tool_result message PER tool call, unlike
-        Anthropic's single message holding every tool_result block --
-        this is exactly why the interface contract returns a list."""
+        """Groq/OpenAI wants ONE tool_result message PER tool call -- this
+        is exactly why the interface contract returns a list rather than
+        a single message."""
         return [
             {"role": "tool", "tool_call_id": call.id, "content": json.dumps(output)}
             for call, output in results

@@ -2,19 +2,22 @@
 
 ## Requirement 1 & 2: config-only server addition, proven by git diff
 
-Real git commits in this repo (`Rag`), local only, not pushed:
+Real git commits in this repo (`Rag`), local only, not pushed. (Ids updated: a later
+history rewrite that removed a commit-message trailer renamed every commit.)
 
 ```
-3f33bc9  Baseline: agent_loops through Week 8 (before Week 9 MCP servers)
-32cd92d  Week 9: bolt on the contract-repository MCP server via config only
-1625f1c  Week 9: canonical mcp_config.json, server one only (pre-swap state)
-905aac7  Week 9: add contract-repository server to mcp_config.json (config-only)
-f1eb8a9  Week 9: commit the diff-proof evidence files
+e609db2  Baseline: agent_loops through Week 8 (before Week 9 MCP servers)
+d4334dd  Week 9: bolt on the contract-repository MCP server via config only
+82cbc64  Week 9: canonical mcp_config.json, server one only (pre-swap state)
+7e2f67f  Week 9: add contract-repository server to mcp_config.json (config-only)
+2eca372  Week 9: commit the diff-proof evidence files
 ```
 
-**agent_diff.txt** -- `git diff 1625f1c HEAD -- agent_loops/reviewers/agent_reviewer.py`:
-genuinely empty, 0 lines. `reviewers/agent_reviewer.py` (AgentReviewer, the
-hand-rolled loop from Week 7) was never touched by any of this Week 9 work.
+**agent_diff.txt** -- `git diff 82cbc64 7e2f67f -- agent_loops/reviewers/agent_reviewer.py`:
+genuinely empty, 0 lines. Across that whole commit pair, `git diff 82cbc64 7e2f67f --stat`
+shows exactly one file changed: `mcp_config.json`, 5 insertions. Diff the commit pair, not
+HEAD: `agent_reviewer.py` was edited later for Week 7-8 work (step reasoning, prompts moved
+to `reviewers/prompts.py`), which is unrelated to adding the server.
 
 **config_diff.txt** -- the only real change between those two states: 5
 lines added to `mcp_config.json`, the `contract-repository` server block.
@@ -48,11 +51,28 @@ contract-repository) -- none are hand-typed into this report from memory.
 
 ## Requirement 1 (continued): one query, real cross-server tool call
 
-*(This section is completed once the live query run against
-`mcp_config_server1_and_2.json` finishes -- deferred to avoid contending
-with Week 8's trajectory eval for the same Groq rate limit. See
-`run_with_mcp.py --config mcp_config_server1_and_2.json --query "..."`
-output, appended below once captured.)*
+`cross_server_query.txt` -- the unmodified `AgentReviewer`, given the MCP registry built from
+`mcp_config_server1_and_2.json`, asked:
+
+> Contract MSA-2021-0142: does it have a clause 12, and if so since when is it in force?
+
+```
+tool_call_sequence (proves which server each call actually hit):
+  - get_amendment_chain  (server: contract-repository)
+final_answer: Yes. Clause 12 was added by Amendment 2 and has been in force since 2023-06-01.
+stopped_reason: completed
+cost_usd: 0.00047
+```
+
+The tool name and its server come from the registry's own routing table (`server_of`), filled
+from `tools/list`. Clause 12 only exists through Amendment 2, so the answer is correct only if
+server two's amendment chain was actually read.
+
+Running it the first time exposed a latent bug in `mcp_tool_registry.py` (not the agent): it read
+the SDK's `Tool.inputSchema` / `CallToolResult.structuredContent`, but `mcp` 2.x names them
+`input_schema` / `structured_content`. `--list-only` never touched those attributes, which is
+why the tool-count evidence worked while the live query could not. Fixed, and the registry now
+raises the real startup error (e.g. a wrong `--config` path) instead of a misleading 30 s timeout.
 
 ## Requirement 4: raw JSON-RPC wire capture, annotated
 
@@ -86,6 +106,19 @@ not assuming, which is the whole point of this requirement.
 
 `risk_note.md` -- exactly 5 lines: who wrote it, what it can reach, what
 it logs, what a stolen token could do, ship-or-don't.
+
+## Bonus: one gateway, audit line, scoped token (done)
+
+`week9/gateway/gateway_server.py` -- one MCP front door. It connects to both servers as a
+client, re-exposes all 8 tools, refuses to start on a tool-name collision, checks the caller's
+token (`tokens.json`) on every `tools/call`, and writes one audit line per call to
+`week9/gateway/audit.log` (time, caller, tool, server, contract_id, decision, latency).
+
+The scoped token denies `contract-repository.get_amendment_chain` and allows `lookup_contract`.
+`week9/gateway/scoped_denial_transcript.txt`: the unmodified agent called `get_amendment_chain`
+once, received the recoverable denial ("a permission decision, not an outage -- do not retry
+... tools this token may use: ..."), did not retry, and answered "I'm unable to verify the
+presence or effective date of clause 12 ... with the tools available to me" instead of guessing.
 
 ## Honesty notes
 

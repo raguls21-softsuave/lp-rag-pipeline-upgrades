@@ -1,0 +1,16 @@
+Discovered 8 tools via tools/list (real discovery, no hardcoding):
+  - get_playbook_clause  (server: contract-gateway)
+  - search_similar_contracts  (server: contract-gateway)
+  - draft_redline  (server: contract-gateway)
+  - list_required_clause_types  (server: contract-gateway)
+  - flag_missing_clause  (server: contract-gateway)
+  - lookup_contract  (server: contract-gateway)
+  - get_effective_date  (server: contract-gateway)
+  - get_amendment_chain  (server: contract-gateway)
+
+=== RESULT ===
+tool_call_sequence (proves which server each call actually hit):
+  - get_amendment_chain  (server: contract-gateway)
+final_answer: I’m unable to verify the presence or effective date of clause 12 for contract MSA‑2021‑0142 with the tools available to me.
+stopped_reason: completed
+cost_usd: 0.0005383499999999999

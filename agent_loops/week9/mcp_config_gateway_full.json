@@ -1,0 +1,6 @@
+{
+  "servers": [
+    {"name": "contract-gateway", "command": "D:/Personal/Learning_stuffs/RAG_SS/Rag/.venv/Scripts/python.exe",
+     "args": ["-m", "week9.gateway.gateway_server"], "env": {"MCP_GATEWAY_TOKEN": "demo-token-full"}}
+  ]
+}

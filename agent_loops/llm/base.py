@@ -1,8 +1,8 @@
 """
-LLM client interface. Reviewers depend on this abstraction, not on the
-Anthropic SDK. Swap providers (OpenAI, a local model, a mock for tests)
-by writing a new class that implements `send()` -- agent_reviewer.py and
-fixed_reviewer.py never change (Dependency Inversion + Open/Closed).
+LLM client interface. Reviewers depend on this abstraction, not on any
+specific provider's SDK. Swap providers (Groq, a local model, a mock for
+tests) by writing a new class that implements `send()` -- agent_reviewer.py
+and fixed_reviewer.py never change (Dependency Inversion + Open/Closed).
 """
 
 from __future__ import annotations
@@ -33,9 +33,8 @@ class LLMClient(ABC):
     ) -> list[dict]:
         """Wrap executed-tool outputs into the message-history entries a
         follow-up `send()` call expects. Always a LIST of messages, even
-        when a provider only ever needs one (Anthropic packs every tool
-        result into a single message; OpenAI-compatible APIs, including
-        Groq, want one message per tool result) -- callers always
+        when a provider only ever needs one -- OpenAI-compatible APIs,
+        including Groq, want one message per tool result -- callers always
         `messages.extend(...)` the result, never `.append(...)`."""
 
     @abstractmethod

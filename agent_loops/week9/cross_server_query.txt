@@ -1,0 +1,16 @@
+Discovered 8 tools via tools/list (real discovery, no hardcoding):
+  - get_playbook_clause  (server: clause-search)
+  - search_similar_contracts  (server: clause-search)
+  - draft_redline  (server: clause-search)
+  - list_required_clause_types  (server: clause-search)
+  - flag_missing_clause  (server: clause-search)
+  - lookup_contract  (server: contract-repository)
+  - get_effective_date  (server: contract-repository)
+  - get_amendment_chain  (server: contract-repository)
+
+=== RESULT ===
+tool_call_sequence (proves which server each call actually hit):
+  - get_amendment_chain  (server: contract-repository)
+final_answer: Yes. Clause 12 was added by Amendment 2 and has been in force since 2023‑06‑01.
+stopped_reason: completed
+cost_usd: 0.00046995

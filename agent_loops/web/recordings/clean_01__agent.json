@@ -1,0 +1,174 @@
+{
+  "source": "live",
+  "recorded_at": "2026-09-25 16:33:13",
+  "reviewer": "agent",
+  "reviewer_label": "Agent (LangGraph)",
+  "trajectory_graded": true,
+  "contract_id": "clean_01",
+  "contract_label": "Clean contract -- 3 standard clauses, 2 missing",
+  "steps": [
+    {
+      "step": 1,
+      "kind": "tool_call",
+      "thought": "We need to follow steps:\n\n1. Call list_required_clause_types to get the 5 required clause types. Then we have list.\n\n2. For each clause present in contract, we need to call get_playbook_clause (or search_similar_contracts) for its type.\n\nThe contract has Liability, Termination, Governing Law. No Indemnification, Confidentiality.\n\nWe need to check for each required clause type: liability_cap, indemnification, termination, governing_law, confidentiality.\n\nWe must call get_playbook_clause for each present clause type, and then if non-standard, draft_redline.\n\nAlso after reviewing all present clauses, we must flag missing clause types: any required clause type not present at all. That would be indemnification and confidentiality.\n\nWe must ensure we call flag_missing_clause for those.\n\nWe must also ensure we call get_playbook_clause for each present clause type.\n\nSo steps:\n\n- list_required_clause_types -> get list.\n\n- get_playbook_clause for liability_cap (Clause 1). Then evaluate.\n\n- get_playbook_clause for termination (Clause 2).\n\n- get_playbook_clause for governing_law (Clause 3).\n\n- For each, if standard, note; if non-standard, draft_redline.\n\n- Then flag_missing_clause for indemnification and confidentiality.\n\nWe need to possibly also call get_playbook_clause for indemnification and confidentiality? No, they are missing, so we flag missing.\n\nNow we need to call the functions in order.\n\nLet's start.",
+      "tool_name": "list_required_clause_types",
+      "tool_input": {},
+      "observation": {
+        "required_clause_types": [
+          {
+            "clause_type": "liability_cap",
+            "summary": "Each party's total liability shall not exceed the total fees paid under this Agr..."
+          },
+          {
+            "clause_type": "indemnification",
+            "summary": "Each party shall indemnify the other only for third-party claims arising from it..."
+          },
+          {
+            "clause_type": "termination",
+            "summary": "Either party may terminate for convenience with 30 days' written notice; for cau..."
+          },
+          {
+            "clause_type": "governing_law",
+            "summary": "This Agreement is governed by the laws of the State of Delaware, without regard ..."
+          },
+          {
+            "clause_type": "confidentiality",
+            "summary": "Confidential information must be protected for 5 years post-termination using at..."
+          }
+        ]
+      },
+      "detail": null
+    },
+    {
+      "step": 2,
+      "kind": "tool_call",
+      "thought": "We have required clause types: liability_cap, indemnification, termination, governing_law, confidentiality.\n\nNow review contract clauses present: Liability (liability_cap), Termination, Governing Law. No indemnification, no confidentiality.\n\nWe need to call get_playbook_clause for each present clause type before judging.\n\nFirst liability_cap.",
+      "tool_name": "get_playbook_clause",
+      "tool_input": {
+        "clause_type": "liability_cap"
+      },
+      "observation": {
+        "found": true,
+        "standard_text": "Each party's total liability shall not exceed the total fees paid under this Agreement in the preceding 12 months.",
+        "acceptable_numeric_range": "capped at 12 months' fees (not uncapped)"
+      },
+      "detail": null
+    },
+    {
+      "step": 3,
+      "kind": "tool_call",
+      "thought": "We have the contract with three clauses: Liability, Termination, Governing Law. Required clause types: liability_cap, indemnification, termination, governing_law, confidentiality.\n\nWe have looked up liability_cap. It matches standard exactly. So it's standard.\n\nNow need to handle termination: call get_playbook_clause for termination.",
+      "tool_name": "get_playbook_clause",
+      "tool_input": {
+        "clause_type": "termination"
+      },
+      "observation": {
+        "found": true,
+        "standard_text": "Either party may terminate for convenience with 30 days' written notice; for cause, immediately upon material breach uncured after 15 days.",
+        "acceptable_numeric_range": "30 days notice (convenience) / 15 day cure"
+      },
+      "detail": null
+    },
+    {
+      "step": 4,
+      "kind": "tool_call",
+      "thought": "We have contract with three clauses: liability, termination, governing law. Required clause types list: liability_cap, indemnification, termination, governing_law, confidentiality.\n\nWe have already fetched standard for liability_cap and termination. Need to fetch for governing_law. Also need to check indemnification and confidentiality: they are missing, so we need to flag_missing_clause for each.\n\nAlso need to compare actual clauses to standard. For liability, the contract clause text matches standard exactly? The standard_text returned is same as clause. So it's standard. No redline needed.\n\nTermination clause: same as standard, matches. So standard.\n\nGoverning law: need to get playbook clause.",
+      "tool_name": "get_playbook_clause",
+      "tool_input": {
+        "clause_type": "governing_law"
+      },
+      "observation": {
+        "found": true,
+        "standard_text": "This Agreement is governed by the laws of the State of Delaware, without regard to conflict of law principles.",
+        "acceptable_numeric_range": null
+      },
+      "detail": null
+    },
+    {
+      "step": 5,
+      "kind": "tool_call",
+      "thought": "We have required clause types: liability_cap, indemnification, termination, governing_law, confidentiality.\n\nWe have contract clauses for liability, termination, governing law. No indemnification, no confidentiality.\n\nWe need to check each clause present against playbook.\n\nWe have already retrieved playbook for liability_cap, termination, governing_law. Need to compare the contract text to standard. The standard texts match exactly the contract text? Let's compare.\n\nLiability clause: contract: \"Each party's total liability shall not exceed the total fees paid under this Agreement in the preceding 12 months.\" Standard: same. So it's standard. No redline needed.\n\nTermination clause: contract: \"Either party may terminate for convenience with 30 days' written notice; for cause, immediately upon material breach uncured after 15 days.\" Standard: same. So standard.\n\nGoverning law clause: matches.\n\nThus no redlines needed.\n\nNow we need to flag missing required clauses: indemnification, confidentiality.\n\nWe need to call flag_missing_clause for each.\n\n",
+      "tool_name": "flag_missing_clause",
+      "tool_input": {
+        "clause_type": "indemnification",
+        "note": "The contract contains no indemnification clause."
+      },
+      "observation": {
+        "missing_clause_flagged": "MISSING CLAUSE: 'indemnification' does not appear anywhere in this contract. The contract contains no indemnification clause. A clause should be ADDED, not redlined -- there is no existing text to replace."
+      },
+      "detail": null
+    },
+    {
+      "step": 6,
+      "kind": "tool_call",
+      "thought": "We have required clause types: liability_cap, indemnification, termination, governing_law, confidentiality.\n\nWe have processed liability_cap, termination, governing_law. We flagged indemnification as missing. Need to handle confidentiality: contract does not have confidentiality clause. So must flag_missing_clause for confidentiality.\n\nWe also need to check if any clause present is non-standard. The get_playbook_clause returned standard_text matching exactly the contract clauses. So they are standard. No redline needed.\n\nNow we need to call flag_missing_clause for confidentiality.\n\nAfter that we must ensure we have called get_playbook_clause for each present clause type (we did) and flag_missing_clause for missing types (indemnification, confidentiality). Then produce final summary.\n\nProceed to flag confidentiality.",
+      "tool_name": "flag_missing_clause",
+      "tool_input": {
+        "clause_type": "confidentiality",
+        "note": "The contract contains no confidentiality clause."
+      },
+      "observation": {
+        "missing_clause_flagged": "MISSING CLAUSE: 'confidentiality' does not appear anywhere in this contract. The contract contains no confidentiality clause. A clause should be ADDED, not redlined -- there is no existing text to replace."
+      },
+      "detail": null
+    },
+    {
+      "step": 7,
+      "kind": "final_answer",
+      "thought": "We have contract with 3 clauses: liability, termination, governing law. We have retrieved playbook clauses for those three and they match exactly. Need to check if they are standard. The standard texts are identical to contract clauses. So they are standard, no redline needed.\n\nWe flagged missing indemnification and confidentiality.\n\nNow need to ensure we have called get_playbook_clause or search_similar_contracts for each required clause type. The required list: liability_cap, indemnification, termination, governing_law, confidentiality. We have:\n\n- liability_cap: called get_playbook_clause.\n- indemnification: flagged missing (no get_playbook_clause because missing). That's acceptable per checklist: we must either call get_playbook_clause/search_similar_contracts if present, OR flag_missing_clause if not. We have flagged missing. Good.\n\n- termination: called get_playbook_clause.\n\n- governing_law: called get_playbook_clause.\n\n- confidentiality: flagged missing.\n\nThus all accounted.\n\nNow produce final plain-text summary listing each clause, whether standard, any redline drafted (none), and missing required clause types.\n\nLet's format.\n\n",
+      "tool_name": null,
+      "tool_input": null,
+      "observation": null,
+      "detail": "**Contract Review Summary**\n\n| Clause | Present in Contract? | Standard vs. Non\u2011Standard | Action Taken |\n|--------|----------------------|---------------------------|--------------|\n| **Liability Cap** (Clause\u202f1) | Yes | **Standard** \u2013 The clause text matches the company\u2019s playbook exactly. | No redline needed. |\n| **Termination** (Clause\u202f2) | Yes | **Standard** \u2013 The clause text matches the company\u2019s playbook exactly. | No redline needed. |\n| **Governing Law** (Clause\u202f3) | Yes | **Standard** \u2013 The clause text matches the company\u2019s playbook exactly. | No redline needed. |\n| **Indemnification** | No | **Missing Required Clause** | Flagged as missing (see note below). |\n| **Confidentiality** | No | **Missing Required Clause** | Flagged as missing (see note below). |\n\n### Notes on Missing Required Clauses\n- **Indemnification** \u2013 The contract contains no indemnification provision. The playbook requires an indemnification clause; a suitable clause should be added to the agreement.\n- **Confidentiality** \u2013 The contract contains no confidentiality provision. The playbook requires a confidentiality clause; a suitable clause should be added to the agreement.\n\n**Overall Assessment:**  \nAll present clauses (Liability Cap, Termination, Governing Law) are fully compliant with the company\u2019s standard playbook, so no redline suggestions are required. However, the contract is missing two mandatory clauses\u2014Indemnification and Confidentiality\u2014and should be revised to include them before final execution."
+    }
+  ],
+  "tool_call_sequence": [
+    "list_required_clause_types",
+    "get_playbook_clause",
+    "get_playbook_clause",
+    "get_playbook_clause",
+    "flag_missing_clause",
+    "flag_missing_clause"
+  ],
+  "redlines": [],
+  "missing_clauses": [
+    "{\"missing_clause_flagged\": \"MISSING CLAUSE: 'indemnification' does not appear anywhere in this contract. The contract contains no indemnification clause. A clause should be ADDED, not redlined -- there is no existing text to replace.\"}",
+    "{\"missing_clause_flagged\": \"MISSING CLAUSE: 'confidentiality' does not appear anywhere in this contract. The contract contains no confidentiality clause. A clause should be ADDED, not redlined -- there is no existing text to replace.\"}"
+  ],
+  "final_answer": "**Contract Review Summary**\n\n| Clause | Present in Contract? | Standard vs. Non\u2011Standard | Action Taken |\n|--------|----------------------|---------------------------|--------------|\n| **Liability Cap** (Clause\u202f1) | Yes | **Standard** \u2013 The clause text matches the company\u2019s playbook exactly. | No redline needed. |\n| **Termination** (Clause\u202f2) | Yes | **Standard** \u2013 The clause text matches the company\u2019s playbook exactly. | No redline needed. |\n| **Governing Law** (Clause\u202f3) | Yes | **Standard** \u2013 The clause text matches the company\u2019s playbook exactly. | No redline needed. |\n| **Indemnification** | No | **Missing Required Clause** | Flagged as missing (see note below). |\n| **Confidentiality** | No | **Missing Required Clause** | Flagged as missing (see note below). |\n\n### Notes on Missing Required Clauses\n- **Indemnification** \u2013 The contract contains no indemnification provision. The playbook requires an indemnification clause; a suitable clause should be added to the agreement.\n- **Confidentiality** \u2013 The contract contains no confidentiality provision. The playbook requires a confidentiality clause; a suitable clause should be added to the agreement.\n\n**Overall Assessment:**  \nAll present clauses (Liability Cap, Termination, Governing Law) are fully compliant with the company\u2019s standard playbook, so no redline suggestions are required. However, the contract is missing two mandatory clauses\u2014Indemnification and Confidentiality\u2014and should be revised to include them before final execution.",
+  "total_input_tokens": 9016,
+  "total_output_tokens": 1686,
+  "total_cost_usd": 0.00236,
+  "elapsed_seconds": 71.91,
+  "stopped_reason": "completed",
+  "verdict": {
+    "case_id": "clean_01",
+    "actual_tools": [
+      "list_required_clause_types",
+      "get_playbook_clause",
+      "get_playbook_clause",
+      "get_playbook_clause",
+      "flag_missing_clause",
+      "flag_missing_clause"
+    ],
+    "expected_counts": {
+      "list_required_clause_types": 1,
+      "get_playbook_clause": 3,
+      "flag_missing_clause": 2
+    },
+    "tool_choice_accuracy": 1.0,
+    "arg_valid": 5,
+    "arg_total": 5,
+    "step_efficiency": 1.0,
+    "cost_usd": 0.002364,
+    "outcome_ok": true,
+    "trajectory_ok": true,
+    "stopped_reason": "completed",
+    "modes": [],
+    "redlines_count": 0,
+    "missing_clauses_count": 2,
+    "final_answer_present": true,
+    "arg_problems": [],
+    "lucky": false
+  }
+}

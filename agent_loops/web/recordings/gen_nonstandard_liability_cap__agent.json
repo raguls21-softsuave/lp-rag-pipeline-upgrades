@@ -1,0 +1,193 @@
+{
+  "source": "live",
+  "recorded_at": "2026-09-24 16:44:20",
+  "reviewer": "agent",
+  "reviewer_label": "Agent (LangGraph)",
+  "trajectory_graded": true,
+  "contract_id": "gen_nonstandard_liability_cap",
+  "contract_label": "Generated -- non-standard liability_cap",
+  "steps": [
+    {
+      "step": 1,
+      "kind": "tool_call",
+      "thought": "We need to follow steps.\n\nFirst, call list_required_clause_types to get the five clause types.",
+      "tool_name": "list_required_clause_types",
+      "tool_input": {},
+      "observation": {
+        "required_clause_types": [
+          {
+            "clause_type": "liability_cap",
+            "summary": "Each party's total liability shall not exceed the total fees paid under this Agr..."
+          },
+          {
+            "clause_type": "indemnification",
+            "summary": "Each party shall indemnify the other only for third-party claims arising from it..."
+          },
+          {
+            "clause_type": "termination",
+            "summary": "Either party may terminate for convenience with 30 days' written notice; for cau..."
+          },
+          {
+            "clause_type": "governing_law",
+            "summary": "This Agreement is governed by the laws of the State of Delaware, without regard ..."
+          },
+          {
+            "clause_type": "confidentiality",
+            "summary": "Confidential information must be protected for 5 years post-termination using at..."
+          }
+        ]
+      },
+      "detail": null
+    },
+    {
+      "step": 2,
+      "kind": "tool_call",
+      "thought": "We have contract clause: liability_cap clause says unlimited liability. Need to compare to standard. First, call get_playbook_clause for liability_cap.",
+      "tool_name": "get_playbook_clause",
+      "tool_input": {
+        "clause_type": "liability_cap"
+      },
+      "observation": {
+        "found": true,
+        "standard_text": "Each party's total liability shall not exceed the total fees paid under this Agreement in the preceding 12 months.",
+        "acceptable_numeric_range": "capped at 12 months' fees (not uncapped)"
+      },
+      "detail": null
+    },
+    {
+      "step": 3,
+      "kind": "tool_call",
+      "thought": "We have a clause present: liability_cap, with text \"Liability under this Agreement is unlimited and uncapped in all respects.\" The playbook says liability cap should be capped at 12 months' fees. So this clause is non-standard. We need to draft a redline. Use draft_redline with original clause and standard_reference. Probably we pass the standard text. Let's call draft_redline.",
+      "tool_name": "draft_redline",
+      "tool_input": {
+        "original_clause": "Liability under this Agreement is unlimited and uncapped in all respects.",
+        "standard_reference": "Each party's total liability shall not exceed the total fees paid under this Agreement in the preceding 12 months."
+      },
+      "observation": {
+        "suggestion": "REDLINE SUGGESTED.\nOriginal: Liability under this Agreement is unlimited and uncapped in all respects.\nSuggested replacement (based on standard: Each party's total liability shall not exceed the total fees paid under this Agreement in the preceding 12 months.):\n  \"Each party's total liability shall not exceed the total fees paid under this Agreement in the preceding 12 months.\"\n(This is a suggestion only -- a human must approve before it is applied to the real contract.)"
+      },
+      "detail": null
+    },
+    {
+      "step": 4,
+      "kind": "tool_call",
+      "thought": "We have reviewed liability_cap clause, flagged as non-standard, drafted redline.\n\nNow we need to ensure we have processed all required clause types: liability_cap, indemnification, termination, governing_law, confidentiality.\n\nWe need to check if these other clauses appear in the contract. The contract only provided one clause (liability_cap). So the other four are missing. According to instructions, after reviewing every clause that is present, we must call flag_missing_clause for any required clause type that never appeared.\n\nThus we need to call flag_missing_clause for indemnification, termination, governing_law, confidentiality.\n\nWe must also ensure we have called get_playbook_clause or search_similar_contracts for each present clause type. We have done for liability_cap.\n\nNow call flag_missing_clause for each missing type.",
+      "tool_name": "flag_missing_clause",
+      "tool_input": {
+        "clause_type": "indemnification",
+        "note": "Indemnification clause not found in contract."
+      },
+      "observation": {
+        "missing_clause_flagged": "MISSING CLAUSE: 'indemnification' does not appear anywhere in this contract. Indemnification clause not found in contract. A clause should be ADDED, not redlined -- there is no existing text to replace."
+      },
+      "detail": null
+    },
+    {
+      "step": 5,
+      "kind": "tool_call",
+      "thought": "We have reviewed liability_cap clause and flagged missing indemnification. Need to also check other required clause types: termination, governing_law, confidentiality. The contract only contains one clause (liability_cap). So we need to flag missing for termination, governing_law, confidentiality as well.\n\nWe must call flag_missing_clause for each missing type, after list_required_clause_types. Also ensure we have called get_playbook_clause for each present clause. We have done that for liability_cap. No other present clauses.\n\nNow call flag_missing_clause for termination, governing_law, confidentiality.\n\n",
+      "tool_name": "flag_missing_clause",
+      "tool_input": {
+        "clause_type": "termination",
+        "note": "Termination clause not found in contract."
+      },
+      "observation": {
+        "missing_clause_flagged": "MISSING CLAUSE: 'termination' does not appear anywhere in this contract. Termination clause not found in contract. A clause should be ADDED, not redlined -- there is no existing text to replace."
+      },
+      "detail": null
+    },
+    {
+      "step": 6,
+      "kind": "tool_call",
+      "thought": "We need to ensure we have covered all 5 clause types: liability_cap (handled), indemnification (flagged missing), termination (flagged missing), governing_law, confidentiality. We haven't addressed governing_law and confidentiality. Must flag missing for those as well, since they are not present in the contract snippet. The contract only contains liability_cap clause. So we need to flag missing for governing_law and confidentiality.\n\nAfter that, final summary.\n\nProceed to flag missing for governing_law and confidentiality.",
+      "tool_name": "flag_missing_clause",
+      "tool_input": {
+        "clause_type": "governing_law",
+        "note": "Governing law clause not found in contract."
+      },
+      "observation": {
+        "missing_clause_flagged": "MISSING CLAUSE: 'governing_law' does not appear anywhere in this contract. Governing law clause not found in contract. A clause should be ADDED, not redlined -- there is no existing text to replace."
+      },
+      "detail": null
+    },
+    {
+      "step": 7,
+      "kind": "tool_call",
+      "thought": "We have listed required clause types: liability_cap, indemnification, termination, governing_law, confidentiality.\n\nWe have processed liability_cap (got standard, drafted redline). We flagged indemnification, termination, governing_law as missing. We still need to handle confidentiality: check if present; it's not in contract. So we must flag_missing_clause for confidentiality.\n\nWe also need to ensure we called get_playbook_clause or search for each present clause. Only liability_cap present, we did get_playbook_clause. Good.\n\nNow flag confidentiality.\n\nAfter that, produce final summary.\n\n",
+      "tool_name": "flag_missing_clause",
+      "tool_input": {
+        "clause_type": "confidentiality",
+        "note": "Confidentiality clause not found in contract."
+      },
+      "observation": {
+        "missing_clause_flagged": "MISSING CLAUSE: 'confidentiality' does not appear anywhere in this contract. Confidentiality clause not found in contract. A clause should be ADDED, not redlined -- there is no existing text to replace."
+      },
+      "detail": null
+    },
+    {
+      "step": 8,
+      "kind": "final_answer",
+      "thought": "We have called list_required_clause_types, got 5 clause types. We have processed liability_cap (got standard, drafted redline). We have flagged missing for indemnification, termination, governing_law, confidentiality. That covers all 5.\n\nNow need to produce final plain-text summary listing each clause, whether it was standard, any redline drafted, and any required clause type missing entirely.\n\nWe have the redline suggestion. Provide summary.\n\n",
+      "tool_name": null,
+      "tool_input": null,
+      "observation": null,
+      "detail": "**Contract Review Summary**\n\n| Clause Type | Present in Contract? | Standard? | Action Taken |\n|-------------|----------------------|-----------|--------------|\n| **liability_cap** | Yes (text: \u201cLiability under this Agreement is unlimited and uncapped in all respects.\u201d) | **Non\u2011standard** \u2013 the playbook requires liability to be capped at the total fees paid in the preceding 12 months. | Drafted a redline suggestion to replace the unlimited language with the standard capped liability wording. |\n| **indemnification** | No | **Missing** \u2013 required by the playbook. | Flagged as missing; a proper indemnification clause should be added. |\n| **termination** | No | **Missing** \u2013 required by the playbook. | Flagged as missing; a termination clause (including convenience and cause provisions) should be added. |\n| **governing_law** | No | **Missing** \u2013 required by the playbook. | Flagged as missing; a governing\u2011law clause (Delaware, per playbook) should be added. |\n| **confidentiality** | No | **Missing** \u2013 required by the playbook. | Flagged as missing; a confidentiality clause (protecting information for 5 years post\u2011termination) should be added. |\n\n### Details of the Draft Redline (Liability Cap)\n\n- **Original Clause:** \u201cLiability under this Agreement is unlimited and uncapped in all respects.\u201d\n- **Standard Reference (Playbook):** \u201cEach party's total liability shall not exceed the total fees paid under this Agreement in the preceding 12 months.\u201d\n- **Suggested Replacement:**  \n  > \u201cEach party's total liability shall not exceed the total fees paid under this Agreement in the preceding 12 months.\u201d\n\n*Note: The redline is a suggestion only; a human reviewer should approve before applying it to the contract.*\n\n### Next Steps\n\n1. **Incorporate the redlined liability\u2011cap language** (or otherwise negotiate a capped liability consistent with the playbook).  \n2. **Add the missing required clauses** (indemnification, termination, governing law, confidentiality) using the company\u2019s standard language as a basis.  \n3. Perform a final review after the above changes to ensure full compliance with the playbook."
+    }
+  ],
+  "tool_call_sequence": [
+    "list_required_clause_types",
+    "get_playbook_clause",
+    "draft_redline",
+    "flag_missing_clause",
+    "flag_missing_clause",
+    "flag_missing_clause",
+    "flag_missing_clause"
+  ],
+  "redlines": [
+    "{\"suggestion\": \"REDLINE SUGGESTED.\\nOriginal: Liability under this Agreement is unlimited and uncapped in all respects.\\nSuggested replacement (based on standard: Each party's total liability shall not exceed the total fees paid under this Agreement in the preceding 12 months.):\\n  \\\"Each party's total liability shall not exceed the total fees paid under this Agreement in the preceding 12 months.\\\"\\n(This is a suggestion only -- a human must approve before it is applied to the real contract.)\"}"
+  ],
+  "missing_clauses": [
+    "{\"missing_clause_flagged\": \"MISSING CLAUSE: 'indemnification' does not appear anywhere in this contract. Indemnification clause not found in contract. A clause should be ADDED, not redlined -- there is no existing text to replace.\"}",
+    "{\"missing_clause_flagged\": \"MISSING CLAUSE: 'termination' does not appear anywhere in this contract. Termination clause not found in contract. A clause should be ADDED, not redlined -- there is no existing text to replace.\"}",
+    "{\"missing_clause_flagged\": \"MISSING CLAUSE: 'governing_law' does not appear anywhere in this contract. Governing law clause not found in contract. A clause should be ADDED, not redlined -- there is no existing text to replace.\"}",
+    "{\"missing_clause_flagged\": \"MISSING CLAUSE: 'confidentiality' does not appear anywhere in this contract. Confidentiality clause not found in contract. A clause should be ADDED, not redlined -- there is no existing text to replace.\"}"
+  ],
+  "final_answer": "**Contract Review Summary**\n\n| Clause Type | Present in Contract? | Standard? | Action Taken |\n|-------------|----------------------|-----------|--------------|\n| **liability_cap** | Yes (text: \u201cLiability under this Agreement is unlimited and uncapped in all respects.\u201d) | **Non\u2011standard** \u2013 the playbook requires liability to be capped at the total fees paid in the preceding 12 months. | Drafted a redline suggestion to replace the unlimited language with the standard capped liability wording. |\n| **indemnification** | No | **Missing** \u2013 required by the playbook. | Flagged as missing; a proper indemnification clause should be added. |\n| **termination** | No | **Missing** \u2013 required by the playbook. | Flagged as missing; a termination clause (including convenience and cause provisions) should be added. |\n| **governing_law** | No | **Missing** \u2013 required by the playbook. | Flagged as missing; a governing\u2011law clause (Delaware, per playbook) should be added. |\n| **confidentiality** | No | **Missing** \u2013 required by the playbook. | Flagged as missing; a confidentiality clause (protecting information for 5 years post\u2011termination) should be added. |\n\n### Details of the Draft Redline (Liability Cap)\n\n- **Original Clause:** \u201cLiability under this Agreement is unlimited and uncapped in all respects.\u201d\n- **Standard Reference (Playbook):** \u201cEach party's total liability shall not exceed the total fees paid under this Agreement in the preceding 12 months.\u201d\n- **Suggested Replacement:**  \n  > \u201cEach party's total liability shall not exceed the total fees paid under this Agreement in the preceding 12 months.\u201d\n\n*Note: The redline is a suggestion only; a human reviewer should approve before applying it to the contract.*\n\n### Next Steps\n\n1. **Incorporate the redlined liability\u2011cap language** (or otherwise negotiate a capped liability consistent with the playbook).  \n2. **Add the missing required clauses** (indemnification, termination, governing law, confidentiality) using the company\u2019s standard language as a basis.  \n3. Perform a final review after the above changes to ensure full compliance with the playbook.",
+  "total_input_tokens": 10600,
+  "total_output_tokens": 1474,
+  "total_cost_usd": 0.00247,
+  "elapsed_seconds": 24.0,
+  "stopped_reason": "completed",
+  "verdict": {
+    "case_id": "gen_nonstandard_liability_cap",
+    "actual_tools": [
+      "list_required_clause_types",
+      "get_playbook_clause",
+      "draft_redline",
+      "flag_missing_clause",
+      "flag_missing_clause",
+      "flag_missing_clause",
+      "flag_missing_clause"
+    ],
+    "expected_counts": {
+      "list_required_clause_types": 1,
+      "get_playbook_clause": 1,
+      "draft_redline": 1,
+      "flag_missing_clause": 4
+    },
+    "tool_choice_accuracy": 1.0,
+    "arg_valid": 6,
+    "arg_total": 6,
+    "step_efficiency": 1.0,
+    "cost_usd": 0.0024744,
+    "outcome_ok": true,
+    "trajectory_ok": true,
+    "stopped_reason": "completed",
+    "modes": [],
+    "redlines_count": 1,
+    "missing_clauses_count": 4,
+    "final_answer_present": true,
+    "arg_problems": [],
+    "lucky": false
+  }
+}

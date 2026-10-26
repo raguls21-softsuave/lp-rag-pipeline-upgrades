@@ -1,0 +1,37 @@
+{
+  "summary": {
+    "single": {
+      "n": 10,
+      "n_graded": 10,
+      "pass_rate": 0.5,
+      "pass_rate_strict": 0.5,
+      "p50": 3.985,
+      "p99": 69.27550000000001,
+      "total_tokens": 77000,
+      "mean_tokens": 7700,
+      "cost_per_question": 0.001361235,
+      "rate_limit_wait": 0.0
+    },
+    "orchestrator": {
+      "n": 10,
+      "n_graded": 10,
+      "pass_rate": 0.5,
+      "pass_rate_strict": 0.4,
+      "p50": 2.63,
+      "p99": 8.2409,
+      "total_tokens": 48619,
+      "mean_tokens": 4861.9,
+      "cost_per_question": 0.000967875,
+      "rate_limit_wait": 0.0
+    }
+  },
+  "multiplier": 0.6,
+  "dominant_handoff": "orchestrator -> clause_worker",
+  "dominant_share": 0.699,
+  "handoff_totals": {
+    "user -> orchestrator.plan": 3191,
+    "orchestrator -> clause_worker": 33978,
+    "orchestrator -> defined_terms_worker": 4303,
+    "workers -> synthesizer": 7147
+  }
+}

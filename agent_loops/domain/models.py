@@ -11,11 +11,16 @@ from dataclasses import dataclass, field
 
 @dataclass
 class StepLog:
+    """One think -> act -> observe step. `thought` is the model's reasoning
+    for the turn that chose this action; `observation` is the tool's raw
+    output dict (`detail` keeps the string form the eval harness parses)."""
     step: int
     kind: str  # "tool_call" | "final_answer" | "stopped_budget" | "check"
     detail: str
     tool_name: str | None = None
     tool_input: dict | None = None
+    thought: str = ""
+    observation: dict | None = None
 
 
 @dataclass
@@ -51,9 +56,9 @@ class ToolCall:
 
 @dataclass
 class LLMResponse:
-    """Vendor-neutral response shape. AnthropicLLMClient maps the raw SDK
-    response into this; the agent loop never sees the Anthropic SDK's own
-    types, so swapping providers only touches llm/anthropic_client.py.
+    """Vendor-neutral response shape. GroqLLMClient maps the raw SDK
+    response into this; the agent loop never sees the provider SDK's own
+    types, so swapping providers only touches llm/groq_client.py.
 
     `raw` carries the provider's own content blocks so the *same* client
     can turn a response back into the next request's assistant message
@@ -66,3 +71,4 @@ class LLMResponse:
     stop_reason: str  # "tool_use" | "end_turn" | ...
     usage: LLMUsage
     raw: object = None
+    reasoning: str = ""

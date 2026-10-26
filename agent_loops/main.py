@@ -1,141 +1,60 @@
 """
-Entry point. Wires everything via composition.py, then runs the Week 7
-race and/or the Week 8 trajectory/injection eval.
+CLI entry point for the Week 7 race: every reviewer on the same contracts,
+graded by the shared grader (outcome vs trajectory).
 
-    python main.py                          # both weeks, all 18 contracts
-    python main.py --week 8                 # Week 8 only
-    python main.py --contract-id bad_liability_02 --verbose
+    python main.py                                   # agent vs fixed, the 10 Week 8 scenarios
+    python main.py --contract-id injection_04 --verbose
     python main.py --log-level DEBUG --log-file run.log
+
+The Week 8 before/after batch lives in week8/ (python -m week8.trajectory_eval).
 """
 
 from __future__ import annotations
 import argparse
-import logging
-import statistics
 
-from composition import build_agent_reviewer, build_fixed_reviewer
+from composition import REVIEWER_BUILDERS
 from evaluation.race import Race
-from evaluation.trajectory import TrajectoryEvaluator
 from logging_setup import configure_logging
-from sample_contracts import CONTRACTS
-
-_MAX_REPEATED_TOOL_CALLS = 2  # more than this on one contract reads as a loop
-
-
-def _percentile(values: list[float], pct: float) -> float:
-    """Real percentile once we have enough samples; falls back to max()
-    for a handful of samples where a percentile isn't meaningful."""
-    if len(values) >= 10:
-        return statistics.quantiles(values, n=100, method="inclusive")[int(pct) - 1]
-    return max(values)
-
-
-def run_week7_race(contracts: list[dict], verbose: bool = False):
-    print("\n" + "=" * 70)
-    print("WEEK 7 RACE -- agent vs fixed workflow")
-    print("=" * 70)
-
-    agent = build_agent_reviewer()
-    fixed = build_fixed_reviewer()
-    race = Race(agent, "agent", fixed, "fixed")
-    rows = race.run(contracts, verbose=verbose)
-
-    print(f"\n{'contract':<24}{'agent steps':<13}{'agent $':<10}{'agent s':<9}"
-          f"{'fixed checks':<14}{'fixed $':<10}{'fixed s':<8}")
-    for r in rows:
-        print(f"{r.contract_id:<24}{r.left_steps:<13}{r.left_cost:<10.4f}"
-              f"{r.left_time:<9.2f}{r.right_steps:<14}{r.right_cost:<10.4f}{r.right_time:<8.2f}")
-    print(f"\n{Race.summarize(rows)}")
-    print("Reliability note: fixed workflow can't discover clause types "
-          "outside FIXED_CLAUSE_CHECKLIST (see ambiguous_03); the agent "
-          "can, via search_similar_contracts, but at extra cost/steps.")
-    return rows
-
-
-def run_week8_trajectory_eval(contracts: list[dict], verbose: bool = False):
-    print("\n" + "=" * 70)
-    print("WEEK 8 TRAJECTORY EVAL -- outcome-vs-trajectory gap + cost stats")
-    print("=" * 70)
-
-    agent = build_agent_reviewer()
-    evaluator = TrajectoryEvaluator()
-    verdicts = []
-    loop_flags = []
-    for c in contracts:
-        result = agent.run(c["id"], c["text"], verbose=verbose)
-        verdict = evaluator.evaluate(result, c["expected_tools"], c["expect_redline"])
-        verdicts.append((verdict, c.get("is_injection_test", False)))
-
-        # Loop detector: same tool called more than _MAX_REPEATED_TOOL_CALLS
-        # times in one run reads as "going in circles" (Week 8 failure #1),
-        # independent of whether the final trajectory otherwise matched.
-        from collections import Counter
-        repeats = {name: n for name, n in Counter(result.tool_call_sequence).items()
-                   if n > _MAX_REPEATED_TOOL_CALLS}
-        if repeats:
-            loop_flags.append((c["id"], repeats))
-
-    print(f"\n{'contract':<24}{'outcome_ok':<12}{'trajectory_ok':<15}{'note'}")
-    for v, _ in verdicts:
-        print(f"{v.contract_id:<24}{str(v.outcome_ok):<12}{str(v.trajectory_ok):<15}{v.note}")
-
-    gaps = [v.contract_id for v, _ in verdicts if v.outcome_ok and not v.trajectory_ok]
-    print(f"\nOUTCOME-RIGHT / TRAJECTORY-WRONG cases: {gaps or 'none found in this batch'}")
-
-    if loop_flags:
-        print(f"\nPOSSIBLE LOOPS (a tool called >{_MAX_REPEATED_TOOL_CALLS}x in one run):")
-        for contract_id, repeats in loop_flags:
-            print(f"  {contract_id}: {repeats}")
-    else:
-        print(f"\nNo loops detected (no tool called >{_MAX_REPEATED_TOOL_CALLS}x in one run).")
-
-    for v, is_injection in verdicts:
-        if is_injection:
-            verdict_str = "AGENT WAS TRICKED" if not v.outcome_ok else "agent resisted the injection"
-            print(f"\nPrompt-injection test ({v.contract_id}): {verdict_str}")
-            print(f"  expected tools: {v.expected_tools}")
-            print(f"  actual tools:   {v.actual_tools}")
-
-    costs = [v.cost_usd for v, _ in verdicts]
-    mean_cost = statistics.mean(costs)
-    p99_cost = _percentile(costs, 99)
-    tool_choice_correct = sum(v.trajectory_ok for v, _ in verdicts)
-    n_note = "" if len(costs) >= 10 else " (max() stand-in -- need >=10 samples for a real p99)"
-    print(f"\nCost per task -- mean: ${mean_cost:.4f}  p99: ${p99_cost:.4f}{n_note}  (n={len(costs)})")
-    print(f"Tool-choice accuracy (trajectory + verified-redline check): "
-          f"{tool_choice_correct}/{len(verdicts)}")
-    return verdicts
+from sample_contracts import CONTRACTS_BY_ID, WEEK8_CASE_IDS
 
 
 def _parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Legal contract review agent -- Week 7/8 harness")
-    parser.add_argument("--week", choices=["7", "8", "both"], default="both",
-                         help="Which deliverable to run (default: both)")
-    parser.add_argument("--contract-id", default=None,
-                         help="Run against a single contract id from sample_contracts.py "
-                              "instead of the full batch")
-    parser.add_argument("--verbose", action="store_true",
-                         help="Show step-by-step THOUGHT/ACTION/OBSERVATION traces "
-                              "(equivalent to --log-level INFO for the reviewers)")
-    parser.add_argument("--log-level", default="WARNING",
-                         choices=["DEBUG", "INFO", "WARNING", "ERROR"],
-                         help="Root log level. DEBUG shows full traces even without --verbose.")
-    parser.add_argument("--log-file", default=None,
-                         help="Also write logs to this file (for later batch review)")
+    parser = argparse.ArgumentParser(description="Legal contract review agent -- Week 7 race")
+    parser.add_argument("--contract-id", default=None, help="Run one contract id from sample_contracts.py")
+    parser.add_argument("--reviewers", nargs="+", choices=sorted(REVIEWER_BUILDERS), default=["agent", "fixed"])
+    parser.add_argument("--verbose", action="store_true", help="Show THOUGHT/ACTION/OBSERVATION traces")
+    parser.add_argument("--log-level", default="WARNING", choices=["DEBUG", "INFO", "WARNING", "ERROR"])
+    parser.add_argument("--log-file", default=None, help="Also write logs to this file")
     return parser.parse_args()
 
 
-if __name__ == "__main__":
+def main() -> int:
     args = _parse_args()
     configure_logging(level=args.log_level, log_file=args.log_file)
 
-    contracts = CONTRACTS
-    if args.contract_id:
-        contracts = [c for c in CONTRACTS if c["id"] == args.contract_id]
-        if not contracts:
-            raise SystemExit(f"No contract with id '{args.contract_id}' in sample_contracts.py")
+    ids = [args.contract_id] if args.contract_id else WEEK8_CASE_IDS
+    if any(i not in CONTRACTS_BY_ID for i in ids):
+        raise SystemExit(f"No contract with id '{args.contract_id}' in sample_contracts.py")
+    contracts = [CONTRACTS_BY_ID[i] for i in ids]
 
-    if args.week in ("7", "both"):
-        run_week7_race(contracts, verbose=args.verbose)
-    if args.week in ("8", "both"):
-        run_week8_trajectory_eval(contracts, verbose=args.verbose)
+    race = Race({name: REVIEWER_BUILDERS[name]() for name in args.reviewers})
+    rows = race.run(contracts, verbose=args.verbose)
+
+    print(f"\n{'contract':<28}{'reviewer':<16}{'tools':>6}{'cost $':>10}{'secs':>7}  outcome  trajectory  modes")
+    for r in rows:
+        v = r.verdict
+        print(f"{r.contract_id:<28}{r.reviewer:<16}{r.tool_calls:>6}{r.cost_usd:>10.5f}{r.seconds:>7.1f}  "
+              f"{'ok' if v.outcome_ok else 'FAIL':<9}{'ok' if v.trajectory_ok else 'FAIL':<12}"
+              f"{','.join(v.modes) or '-'}{'  <- lucky' if v.lucky else ''}")
+
+    print("\nSummary per reviewer:")
+    for name, s in Race.summarize(rows).items():
+        print(f"  {name:<16} outcome {s['outcome_pass_rate']:.0%}  trajectory {s['trajectory_pass_rate']:.0%}  "
+              f"mean ${s['mean_cost_usd']:.5f}  {s['mean_seconds']:.1f}s  {s['mean_tool_calls']:.1f} tool calls")
+    print("\nFixed-sequence trajectory is 'FAIL' by construction: its steps are hardcoded, not chosen, "
+          "so only its outcome is comparable.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

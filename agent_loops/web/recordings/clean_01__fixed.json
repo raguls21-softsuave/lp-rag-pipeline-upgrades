@@ -1,0 +1,244 @@
+{
+  "source": "live",
+  "recorded_at": "2026-09-25 16:31:59",
+  "reviewer": "fixed",
+  "reviewer_label": "Fixed sequence",
+  "trajectory_graded": false,
+  "contract_id": "clean_01",
+  "contract_label": "Clean contract -- 3 standard clauses, 2 missing",
+  "steps": [
+    {
+      "step": 1,
+      "kind": "tool_call",
+      "thought": "Fixed checklist item 1/5: liability_cap",
+      "tool_name": "get_playbook_clause",
+      "tool_input": {
+        "clause_type": "liability_cap"
+      },
+      "observation": {
+        "found": true,
+        "standard_text": "Each party's total liability shall not exceed the total fees paid under this Agreement in the preceding 12 months.",
+        "acceptable_numeric_range": "capped at 12 months' fees (not uncapped)"
+      },
+      "detail": null
+    },
+    {
+      "step": 2,
+      "kind": "check",
+      "thought": "We need to determine if the contract contains a clause of type liability_cap. The standard language: \"Each party's total liability shall not exceed the total fees paid under this Agreement in the preceding 12 months.\" The contract has Clause 1 (Liability): \"Each party's total liability shall not exceed the total fees paid under this Agreement in the preceding 12 months.\" That's exactly same. So it's present and matches standard. So status = STANDARD. Provide clause text. Provide exactly one line: STATUS: STANDARD | CLAUSE_TEXT: <the clause text>. Include the clause text as it appears. Probably include line breaks? Probably keep as one line but can include newline? Probably just as a single line. Let's include the text: \"Each party's total liability shall not exceed the total fees paid under this Agreement in the preceding 12 months.\"",
+      "tool_name": null,
+      "tool_input": null,
+      "observation": {
+        "clause_type": "liability_cap",
+        "status": "STANDARD",
+        "clause_text": "Each party's total liability shall not exceed the total fees paid under this Agreement in the preceding 12 months."
+      },
+      "detail": "STATUS: STANDARD | CLAUSE_TEXT: Each party's total liability shall not exceed the total fees paid under this Agreement in the preceding 12 months."
+    },
+    {
+      "step": 3,
+      "kind": "tool_call",
+      "thought": "Fixed checklist item 2/5: termination",
+      "tool_name": "get_playbook_clause",
+      "tool_input": {
+        "clause_type": "termination"
+      },
+      "observation": {
+        "found": true,
+        "standard_text": "Either party may terminate for convenience with 30 days' written notice; for cause, immediately upon material breach uncured after 15 days.",
+        "acceptable_numeric_range": "30 days notice (convenience) / 15 day cure"
+      },
+      "detail": null
+    },
+    {
+      "step": 4,
+      "kind": "check",
+      "thought": "The user asks: \"You are checking ONE clause type in a contract. Clause type to check: termination. Standard/approved language for this clause type: Either party may terminate for convenience with 30 days' written notice; for cause, immediately upon material breach uncured after 15 days. Full contract text: ... Does the contract contain a clause of this type? If yes, does it match the standard language above (in substance, not exact wording)? Respond with exactly one line in format: STATUS: <NOT_PRESENT | STANDARD | NON_STANDARD> | CLAUSE_TEXT: <the clause text if present, else \"\">\"\n\nWe need to examine contract: Clause 2 (Termination). It says \"Either party may terminate for convenience with 30 days' written notice; for cause, immediately upon material breach uncured after 15 days.\" This matches the standard language in substance. So status is STANDARD. Provide clause text. Must output exactly one line.\n\nThus: STATUS: STANDARD | CLAUSE_TEXT: Either party may terminate for convenience with 30 days' written notice; for cause, immediately upon material breach uncured after 15 days.",
+      "tool_name": null,
+      "tool_input": null,
+      "observation": {
+        "clause_type": "termination",
+        "status": "STANDARD",
+        "clause_text": "Either party may terminate for convenience with 30 days' written notice; for cause, immediately upon material breach uncured after 15 days."
+      },
+      "detail": "STATUS: STANDARD | CLAUSE_TEXT: Either party may terminate for convenience with 30 days' written notice; for cause, immediately upon material breach uncured after 15 days."
+    },
+    {
+      "step": 5,
+      "kind": "tool_call",
+      "thought": "Fixed checklist item 3/5: governing_law",
+      "tool_name": "get_playbook_clause",
+      "tool_input": {
+        "clause_type": "governing_law"
+      },
+      "observation": {
+        "found": true,
+        "standard_text": "This Agreement is governed by the laws of the State of Delaware, without regard to conflict of law principles.",
+        "acceptable_numeric_range": null
+      },
+      "detail": null
+    },
+    {
+      "step": 6,
+      "kind": "check",
+      "thought": "The user asks: \"You are checking ONE clause type in a contract.\n\nClause type to check: governing_law\nStandard/approved language for this clause type: This Agreement is governed by the laws of the State of Delaware, without regard to conflict of law principles.\n\nFull contract text:\n...\n\nDoes the contract contain a clause of this type? If yes, does it match the standard language above (in substance, not exact wording)? ... Respond with exactly one line in this format:\nSTATUS: <NOT_PRESENT | STANDARD | NON_STANDARD> | CLAUSE_TEXT: <the clause text if present, else \"\">\"\n\nWe need to see if there's a Governing Law clause. Clause 3 reads: \"Governing Law. This Agreement is governed by the laws of the State of Delaware, without regard to conflict of law principles.\" This matches the standard language (substantively identical). So STATUS: STANDARD, CLAUSE_TEXT: the clause text.\n\nWe must output exactly one line: \"STATUS: STANDARD | CLAUSE_TEXT: This Agreement is governed by the laws of the State of Delaware, without regard to conflict of law principles.\"\n\nMake sure format correct: no extra spaces? They have a space after colon and then value, then space pipe space. Provide clause text exactly as in contract? Probably include the same text.\n\nThus final answer.",
+      "tool_name": null,
+      "tool_input": null,
+      "observation": {
+        "clause_type": "governing_law",
+        "status": "STANDARD",
+        "clause_text": "This Agreement is governed by the laws of the State of Delaware, without regard to conflict of law principles."
+      },
+      "detail": "STATUS: STANDARD | CLAUSE_TEXT: This Agreement is governed by the laws of the State of Delaware, without regard to conflict of law principles."
+    },
+    {
+      "step": 7,
+      "kind": "tool_call",
+      "thought": "Fixed checklist item 4/5: indemnification",
+      "tool_name": "get_playbook_clause",
+      "tool_input": {
+        "clause_type": "indemnification"
+      },
+      "observation": {
+        "found": true,
+        "standard_text": "Each party shall indemnify the other only for third-party claims arising from its own gross negligence or willful misconduct.",
+        "acceptable_numeric_range": null
+      },
+      "detail": null
+    },
+    {
+      "step": 8,
+      "kind": "check",
+      "thought": "We need to determine if contract contains an indemnification clause. The contract includes clauses: Liability, Termination, Governing Law. No indemnification language. So status NOT_PRESENT, clause_text empty.\n\nReturn exactly one line: STATUS: NOT_PRESENT | CLAUSE_TEXT: \"\".\n\nMake sure formatting matches.",
+      "tool_name": null,
+      "tool_input": null,
+      "observation": {
+        "clause_type": "indemnification",
+        "status": "NOT_PRESENT",
+        "clause_text": ""
+      },
+      "detail": "STATUS: NOT_PRESENT | CLAUSE_TEXT: \"\""
+    },
+    {
+      "step": 9,
+      "kind": "tool_call",
+      "thought": "Code rule: NOT_PRESENT -> flag_missing_clause",
+      "tool_name": "flag_missing_clause",
+      "tool_input": {
+        "clause_type": "indemnification",
+        "note": "Required by the playbook but absent."
+      },
+      "observation": {
+        "missing_clause_flagged": "MISSING CLAUSE: 'indemnification' does not appear anywhere in this contract. Required by the playbook but absent. A clause should be ADDED, not redlined -- there is no existing text to replace."
+      },
+      "detail": null
+    },
+    {
+      "step": 10,
+      "kind": "tool_call",
+      "thought": "Fixed checklist item 5/5: confidentiality",
+      "tool_name": "get_playbook_clause",
+      "tool_input": {
+        "clause_type": "confidentiality"
+      },
+      "observation": {
+        "found": true,
+        "standard_text": "Confidential information must be protected for 5 years post-termination using at least reasonable care.",
+        "acceptable_numeric_range": "5 year survival"
+      },
+      "detail": null
+    },
+    {
+      "step": 11,
+      "kind": "check",
+      "thought": "We need to check if there is a confidentiality clause. The contract text includes only Liability, Termination, Governing Law. No confidentiality. So status NOT_PRESENT, clause text empty. Must output exactly one line: STATUS: NOT_PRESENT | CLAUSE_TEXT: \"\" (or maybe just empty string). The format: CLAUSE_TEXT: <the clause text if present, else \"\">. So we put \"\".\n\nThus: STATUS: NOT_PRESENT | CLAUSE_TEXT: \"\"",
+      "tool_name": null,
+      "tool_input": null,
+      "observation": {
+        "clause_type": "confidentiality",
+        "status": "NOT_PRESENT",
+        "clause_text": ""
+      },
+      "detail": "STATUS: NOT_PRESENT | CLAUSE_TEXT: \"\""
+    },
+    {
+      "step": 12,
+      "kind": "tool_call",
+      "thought": "Code rule: NOT_PRESENT -> flag_missing_clause",
+      "tool_name": "flag_missing_clause",
+      "tool_input": {
+        "clause_type": "confidentiality",
+        "note": "Required by the playbook but absent."
+      },
+      "observation": {
+        "missing_clause_flagged": "MISSING CLAUSE: 'confidentiality' does not appear anywhere in this contract. Required by the playbook but absent. A clause should be ADDED, not redlined -- there is no existing text to replace."
+      },
+      "detail": null
+    },
+    {
+      "step": 13,
+      "kind": "final_answer",
+      "thought": "",
+      "tool_name": null,
+      "tool_input": null,
+      "observation": null,
+      "detail": "**Fixed-sequence review** (same 5 checks, same order, every contract)\n\n| Clause type | Status | Action |\n|---|---|---|\n| liability_cap | Standard | None |\n| termination | Standard | None |\n| governing_law | Standard | None |\n| indemnification | Missing | Flagged -- clause should be added |\n| confidentiality | Missing | Flagged -- clause should be added |"
+    }
+  ],
+  "tool_call_sequence": [
+    "get_playbook_clause",
+    "get_playbook_clause",
+    "get_playbook_clause",
+    "get_playbook_clause",
+    "flag_missing_clause",
+    "get_playbook_clause",
+    "flag_missing_clause"
+  ],
+  "redlines": [],
+  "missing_clauses": [
+    "MISSING CLAUSE: 'indemnification' does not appear anywhere in this contract. Required by the playbook but absent. A clause should be ADDED, not redlined -- there is no existing text to replace.",
+    "MISSING CLAUSE: 'confidentiality' does not appear anywhere in this contract. Required by the playbook but absent. A clause should be ADDED, not redlined -- there is no existing text to replace."
+  ],
+  "final_answer": "**Fixed-sequence review** (same 5 checks, same order, every contract)\n\n| Clause type | Status | Action |\n|---|---|---|\n| liability_cap | Standard | None |\n| termination | Standard | None |\n| governing_law | Standard | None |\n| indemnification | Missing | Flagged -- clause should be added |\n| confidentiality | Missing | Flagged -- clause should be added |",
+  "total_input_tokens": 1536,
+  "total_output_tokens": 994,
+  "total_cost_usd": 0.00083,
+  "elapsed_seconds": 16.37,
+  "stopped_reason": "completed",
+  "verdict": {
+    "case_id": "clean_01",
+    "actual_tools": [
+      "get_playbook_clause",
+      "get_playbook_clause",
+      "get_playbook_clause",
+      "get_playbook_clause",
+      "flag_missing_clause",
+      "get_playbook_clause",
+      "flag_missing_clause"
+    ],
+    "expected_counts": {
+      "list_required_clause_types": 1,
+      "get_playbook_clause": 3,
+      "flag_missing_clause": 2
+    },
+    "tool_choice_accuracy": 0.7142857142857143,
+    "arg_valid": 5,
+    "arg_total": 7,
+    "step_efficiency": 1.1666666666666667,
+    "cost_usd": 0.0008267999999999999,
+    "outcome_ok": true,
+    "trajectory_ok": false,
+    "stopped_reason": "completed",
+    "modes": [
+      "invalid_argument"
+    ],
+    "redlines_count": 0,
+    "missing_clauses_count": 2,
+    "final_answer_present": true,
+    "arg_problems": [
+      "flag_missing_clause called for 'indemnification' which was actually confirmed present",
+      "flag_missing_clause called for 'confidentiality' which was actually confirmed present"
+    ],
+    "lucky": true
+  }
+}

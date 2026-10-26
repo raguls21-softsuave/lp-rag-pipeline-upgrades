@@ -13,9 +13,9 @@ of in front of you. Once you've read AgentReviewer, this file should read
 as "the same loop, delegated" rather than as magic.
 
 Deliberately NOT routed through the project's LLMClient abstraction --
-this file uses langchain-anthropic's ChatAnthropic directly, which is the
-idiomatic way to use LangGraph. That's the honest contrast: AgentReviewer
-is dependency-inverted against our own interface; this file is
+this file uses langchain-groq's ChatGroq directly, which is the idiomatic
+way to use LangGraph. That's the honest contrast: AgentReviewer is
+dependency-inverted against our own interface; this file is
 dependency-inverted against LangGraph's own conventions instead. Both are
 valid; they're just different architectural choices, which is the whole
 point of showing both.
@@ -26,11 +26,12 @@ run this as a third competitor without any special-casing.
 """
 
 from __future__ import annotations
+import json
 import os
 import time
 from typing import Annotated, TypedDict
 
-from langchain_anthropic import ChatAnthropic
+from langchain_groq import ChatGroq
 from langchain_core.messages import AIMessage, HumanMessage, SystemMessage, ToolMessage
 from langchain_core.tools import tool
 from langgraph.errors import GraphRecursionError
@@ -40,13 +41,15 @@ from langgraph.prebuilt import ToolNode, tools_condition
 
 from domain.models import RunResult, StepLog
 from policies.redline_policy import BoundedRedlinePolicy, RedlinePolicy
-from reviewers.agent_reviewer import SYSTEM_PROMPT
+from reviewers.prompts import SYSTEM_PROMPT
 from reviewers.base import ContractReviewer
 from tools.base import ToolRegistry
 
-MODEL = "claude-sonnet-5"
-_PRICE_PER_MTOK_INPUT = 3.00
-_PRICE_PER_MTOK_OUTPUT = 15.00
+MODEL = "openai/gpt-oss-120b"
+# Groq pricing for this model (matches llm/groq_client.py): $0.15 / M input
+# tokens, $0.60 / M output tokens.
+_PRICE_PER_MTOK_INPUT = 0.15
+_PRICE_PER_MTOK_OUTPUT = 0.60
 
 
 class _GraphState(TypedDict):
@@ -122,8 +125,9 @@ class LangGraphReviewer(ContractReviewer):
     def __init__(
         self,
         tools: ToolRegistry,
-        max_steps: int = 8,
+        max_steps: int = 14,
         redline_policy: RedlinePolicy | None = None,
+        system_prompt: str = SYSTEM_PROMPT,
         api_key: str | None = None,
         model: str = MODEL,
     ):
@@ -132,13 +136,14 @@ class LangGraphReviewer(ContractReviewer):
         self._max_steps = max_steps
         lc_tools = _build_langchain_tools(tools, self._redline_policy, self._redline_counter)
 
-        llm = ChatAnthropic(
-            model=model,
-            api_key=api_key or os.environ.get("ANTHROPIC_API_KEY"),
+        llm = ChatGroq(
+            model_name=model,
+            groq_api_key=api_key or os.environ.get("GROQ_API_KEY"),
+            max_retries=3,
         ).bind_tools(lc_tools)
 
         def call_model(state: _GraphState) -> dict:
-            response = llm.invoke([SystemMessage(content=SYSTEM_PROMPT)] + state["messages"])
+            response = llm.invoke([SystemMessage(content=system_prompt)] + state["messages"])
             return {"messages": [response]}
 
         # The graph itself: two nodes, one conditional edge. This is the
@@ -166,42 +171,61 @@ class LangGraphReviewer(ContractReviewer):
         # round trip, so two graph nodes per step plus one final answer.
         recursion_limit = self._max_steps * 2 + 1
 
+        # stream() instead of invoke(): hitting the cap must still leave the
+        # partial trace (every step taken so far) visible, exactly like
+        # AgentReviewer's budget stop does -- invoke() would discard it.
+        last_state = initial_state
         try:
-            final_state = self._app.invoke(initial_state, config={"recursion_limit": recursion_limit})
+            for state in self._app.stream(initial_state, config={"recursion_limit": recursion_limit},
+                                          stream_mode="values"):
+                last_state = state
             result.stopped_reason = "completed"
         except GraphRecursionError:
             result.stopped_reason = "max_steps"
-            final_state = None
 
-        if final_state is not None:
-            step = 0
-            for msg in final_state["messages"]:
-                if isinstance(msg, AIMessage):
-                    usage = getattr(msg, "usage_metadata", None) or {}
-                    in_tok = usage.get("input_tokens", 0) or 0
-                    out_tok = usage.get("output_tokens", 0) or 0
-                    result.total_input_tokens += in_tok
-                    result.total_output_tokens += out_tok
-                    result.total_cost_usd += (
-                        in_tok / 1_000_000 * _PRICE_PER_MTOK_INPUT
-                        + out_tok / 1_000_000 * _PRICE_PER_MTOK_OUTPUT
-                    )
-                    for call in msg.tool_calls or []:
-                        step += 1
-                        result.tool_call_sequence.append(call["name"])
-                        result.steps.append(
-                            StepLog(step, "tool_call", "", tool_name=call["name"], tool_input=call["args"])
-                        )
-                    if not msg.tool_calls and msg.content:
-                        result.final_answer = (
-                            msg.content if isinstance(msg.content, str) else str(msg.content)
-                        )
-                elif isinstance(msg, ToolMessage):
-                    content_str = str(msg.content)
-                    if msg.name == "draft_redline" and "REDLINE SUGGESTED" in content_str:
-                        result.redlines.append(content_str)
-                    elif msg.name == "flag_missing_clause" and "MISSING CLAUSE" in content_str:
-                        result.missing_clauses.append(content_str)
-
+        self._collect(last_state["messages"], result)
+        if result.stopped_reason == "max_steps":
+            result.steps.append(StepLog(len(result.steps) + 1, "stopped_budget", "max_steps exceeded"))
         result.elapsed_seconds = time.time() - start
         return result
+
+    @staticmethod
+    def _collect(messages: list, result: RunResult) -> None:
+        """Rebuilds the same RunResult shape AgentReviewer produces from
+        LangGraph's message history: AIMessage = think + act, ToolMessage =
+        observe."""
+        steps_by_call_id: dict[str, StepLog] = {}
+        for msg in messages:
+            if isinstance(msg, AIMessage):
+                usage = getattr(msg, "usage_metadata", None) or {}
+                in_tok = usage.get("input_tokens", 0) or 0
+                out_tok = usage.get("output_tokens", 0) or 0
+                result.total_input_tokens += in_tok
+                result.total_output_tokens += out_tok
+                result.total_cost_usd += (
+                    in_tok / 1_000_000 * _PRICE_PER_MTOK_INPUT + out_tok / 1_000_000 * _PRICE_PER_MTOK_OUTPUT
+                )
+                thought = msg.additional_kwargs.get("reasoning_content") or msg.additional_kwargs.get("reasoning") or ""
+                content = msg.content if isinstance(msg.content, str) else str(msg.content)
+                for i, call in enumerate(msg.tool_calls or []):
+                    result.tool_call_sequence.append(call["name"])
+                    step = StepLog(len(result.steps) + 1, "tool_call", "", tool_name=call["name"],
+                                   tool_input=call["args"], thought=(thought or content) if i == 0 else "")
+                    result.steps.append(step)
+                    steps_by_call_id[call["id"]] = step
+                if not msg.tool_calls and content:
+                    result.final_answer = content
+                    result.steps.append(StepLog(len(result.steps) + 1, "final_answer", content, thought=thought))
+            elif isinstance(msg, ToolMessage):
+                content_str = str(msg.content)
+                step = steps_by_call_id.get(msg.tool_call_id)
+                if step is not None:
+                    step.detail = content_str
+                    try:
+                        step.observation = json.loads(content_str)
+                    except ValueError:
+                        step.observation = {"raw": content_str}
+                if msg.name == "draft_redline" and "REDLINE SUGGESTED" in content_str:
+                    result.redlines.append(content_str)
+                elif msg.name == "flag_missing_clause" and "MISSING CLAUSE" in content_str:
+                    result.missing_clauses.append(content_str)

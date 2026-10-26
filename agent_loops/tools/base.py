@@ -23,7 +23,7 @@ class Tool(ABC):
     @property
     @abstractmethod
     def schema(self) -> dict:
-        """JSON-schema tool definition in Anthropic's tool-use format."""
+        """JSON-schema tool definition in this project's own tool-use format."""
 
     @abstractmethod
     def execute(self, **kwargs) -> dict: ...

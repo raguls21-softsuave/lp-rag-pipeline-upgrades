@@ -2,7 +2,7 @@
 Test doubles. FakeLLMClient implements the real LLMClient interface with
 scripted responses, so AgentReviewer/FixedReviewer can be tested without
 any network call or API key -- this is the entire payoff of routing them
-through an LLMClient abstraction instead of the Anthropic SDK directly.
+through an LLMClient abstraction instead of a provider SDK directly.
 """
 
 from __future__ import annotations

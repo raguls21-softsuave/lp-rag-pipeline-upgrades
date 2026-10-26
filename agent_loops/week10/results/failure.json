@@ -1,0 +1,66 @@
+{
+  "case_id": "q07",
+  "question": "What must the Supplier do before Delivery of the AI System regarding risk?",
+  "answer": "Before delivery, the Supplier must (i) establish and implement a risk\u2011management system for the AI System, and (ii) test the AI System to confirm it complies with the contract clauses and that the risk\u2011management measures are effective in light of its intended purpose and reasonably foreseeable misuse[S1].",
+  "refused": false,
+  "plan": {
+    "sub_question": "What actions must the Supplier take regarding risk prior to Delivery of the AI System?",
+    "defined_terms": [
+      "AI System",
+      "Delivery",
+      "Supplier"
+    ],
+    "dropped_terms": []
+  },
+  "handoffs": [
+    {
+      "handoff": "user -> orchestrator.plan",
+      "payload_chars": 570,
+      "status": "ok",
+      "input_tokens": 192,
+      "output_tokens": 138,
+      "tokens": 330
+    },
+    {
+      "handoff": "orchestrator -> clause_worker",
+      "payload_chars": 10443,
+      "status": "ok",
+      "input_tokens": 2268,
+      "output_tokens": 317,
+      "tokens": 2585
+    },
+    {
+      "handoff": "orchestrator -> defined_terms_worker",
+      "payload_chars": 2439,
+      "status": "failed: HTTP 500 Internal Server Error (injected)",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "tokens": 0,
+      "attempt": 1
+    },
+    {
+      "handoff": "orchestrator -> defined_terms_worker",
+      "payload_chars": 2439,
+      "status": "failed: HTTP 500 Internal Server Error (injected)",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "tokens": 0,
+      "attempt": 2
+    },
+    {
+      "handoff": "workers -> synthesizer",
+      "payload_chars": 1396,
+      "status": "ok",
+      "input_tokens": 648,
+      "output_tokens": 206,
+      "tokens": 854
+    }
+  ],
+  "defined_terms_status": "failed",
+  "unchecked_terms_used": [
+    "AI System",
+    "Supplier"
+  ],
+  "input_tokens": 3108,
+  "output_tokens": 661
+}

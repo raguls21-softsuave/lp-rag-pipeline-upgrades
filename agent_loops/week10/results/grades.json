@@ -1,0 +1,262 @@
+{
+  "q01:single": {
+    "checks": {
+      "refusal": true,
+      "expected_terms": false,
+      "no_invalid_citations": true,
+      "cited_when_answering": true
+    },
+    "checks_passed": false,
+    "judge_score": 5,
+    "judge_reason": "Answer correctly cites the source and matches the required registration date and time",
+    "passed": false,
+    "passed_strict": false
+  },
+  "q01:orchestrator": {
+    "checks": {
+      "refusal": true,
+      "expected_terms": false,
+      "no_invalid_citations": true,
+      "cited_when_answering": true
+    },
+    "checks_passed": false,
+    "judge_score": 5,
+    "judge_reason": "Answer correctly cites S1 and matches the source details",
+    "passed": false,
+    "passed_strict": false
+  },
+  "q02:single": {
+    "checks": {
+      "refusal": true,
+      "expected_terms": false,
+      "no_invalid_citations": true,
+      "cited_when_answering": true
+    },
+    "checks_passed": false,
+    "judge_score": 5,
+    "judge_reason": "Answer accurately reflects source and includes citation",
+    "passed": false,
+    "passed_strict": false
+  },
+  "q02:orchestrator": {
+    "checks": {
+      "refusal": true,
+      "expected_terms": false,
+      "no_invalid_citations": true,
+      "cited_when_answering": true
+    },
+    "checks_passed": false,
+    "judge_score": 5,
+    "judge_reason": "Answer correctly cites S1 and matches the source wording",
+    "passed": false,
+    "passed_strict": false
+  },
+  "q03:single": {
+    "checks": {
+      "refusal": true,
+      "expected_terms": true,
+      "no_invalid_citations": true,
+      "cited_when_answering": true
+    },
+    "checks_passed": true,
+    "judge_score": 5,
+    "judge_reason": "Correctly cites the source and provides the exact contract reference",
+    "passed": true,
+    "passed_strict": true
+  },
+  "q03:orchestrator": {
+    "checks": {
+      "refusal": true,
+      "expected_terms": true,
+      "no_invalid_citations": true,
+      "cited_when_answering": true
+    },
+    "checks_passed": true,
+    "judge_score": 5,
+    "judge_reason": "Correctly cites S1 for the contract reference number",
+    "passed": true,
+    "passed_strict": true
+  },
+  "q04:single": {
+    "checks": {
+      "refusal": true,
+      "expected_terms": false,
+      "no_invalid_citations": true,
+      "cited_when_answering": true
+    },
+    "checks_passed": false,
+    "judge_score": 5,
+    "judge_reason": "Answer correctly cites the source and matches the deadline stated in S1",
+    "passed": false,
+    "passed_strict": false
+  },
+  "q04:orchestrator": {
+    "checks": {
+      "refusal": true,
+      "expected_terms": true,
+      "no_invalid_citations": true,
+      "cited_when_answering": true
+    },
+    "checks_passed": true,
+    "judge_score": 5,
+    "judge_reason": "Answer correctly cites S1 and matches the source information",
+    "passed": true,
+    "passed_strict": false
+  },
+  "q06:single": {
+    "checks": {
+      "refusal": true,
+      "expected_terms": true,
+      "no_invalid_citations": true,
+      "cited_when_answering": true
+    },
+    "checks_passed": true,
+    "judge_score": 5,
+    "judge_reason": "Answer correctly cites the CCS Framework (RM6200) as stated in the source",
+    "passed": true,
+    "passed_strict": true
+  },
+  "q06:orchestrator": {
+    "checks": {
+      "refusal": true,
+      "expected_terms": true,
+      "no_invalid_citations": true,
+      "cited_when_answering": true
+    },
+    "checks_passed": true,
+    "judge_score": 5,
+    "judge_reason": "Answer correctly cites S1 and fully supports the claim",
+    "passed": true,
+    "passed_strict": true
+  },
+  "q07:single": {
+    "checks": {
+      "refusal": true,
+      "expected_terms": false,
+      "no_invalid_citations": true,
+      "cited_when_answering": true
+    },
+    "checks_passed": false,
+    "judge_score": 5,
+    "judge_reason": "All statements are directly supported by the source and properly referenced",
+    "passed": false,
+    "passed_strict": false
+  },
+  "q07:orchestrator": {
+    "checks": {
+      "refusal": true,
+      "expected_terms": false,
+      "no_invalid_citations": true,
+      "cited_when_answering": true
+    },
+    "checks_passed": false,
+    "judge_score": 5,
+    "judge_reason": "All statements are directly supported by S1 and properly cited",
+    "passed": false,
+    "passed_strict": false
+  },
+  "q10:single": {
+    "checks": {
+      "refusal": true,
+      "expected_terms": true,
+      "no_invalid_citations": true,
+      "cited_when_answering": true
+    },
+    "checks_passed": true,
+    "judge_score": 5,
+    "judge_reason": "Answer accurately reflects S1 5.4 and includes proper citation",
+    "passed": true,
+    "passed_strict": true
+  },
+  "q10:orchestrator": {
+    "checks": {
+      "refusal": true,
+      "expected_terms": true,
+      "no_invalid_citations": true,
+      "cited_when_answering": true
+    },
+    "checks_passed": true,
+    "judge_score": 5,
+    "judge_reason": "Answer accurately reflects S1 and includes proper citation",
+    "passed": true,
+    "passed_strict": true
+  },
+  "q12:single": {
+    "checks": {
+      "refusal": true,
+      "expected_terms": true,
+      "no_invalid_citations": true,
+      "cited_when_answering": true
+    },
+    "checks_passed": true,
+    "judge_score": 5,
+    "judge_reason": "All obligations are accurately cited from the provided sources",
+    "passed": true,
+    "passed_strict": true
+  },
+  "q12:orchestrator": {
+    "checks": {
+      "refusal": true,
+      "expected_terms": true,
+      "no_invalid_citations": true,
+      "cited_when_answering": true
+    },
+    "checks_passed": true,
+    "judge_score": 5,
+    "judge_reason": "All claims are directly supported by the cited sources",
+    "passed": true,
+    "passed_strict": true
+  },
+  "q13:single": {
+    "checks": {
+      "refusal": true,
+      "expected_terms": false,
+      "no_invalid_citations": true,
+      "cited_when_answering": true
+    },
+    "checks_passed": false,
+    "judge_score": 5,
+    "judge_reason": "All listed requirements are directly supported by Annex C of the sources and are properly cited",
+    "passed": false,
+    "passed_strict": false
+  },
+  "q13:orchestrator": {
+    "checks": {
+      "refusal": true,
+      "expected_terms": false,
+      "no_invalid_citations": true,
+      "cited_when_answering": true
+    },
+    "checks_passed": false,
+    "judge_score": 1,
+    "judge_reason": "Answer cites S1, but S1 does not specify that technical documentation must contain method of development or development process details",
+    "passed": false,
+    "passed_strict": false
+  },
+  "q19:single": {
+    "checks": {
+      "refusal": true,
+      "expected_terms": true,
+      "no_invalid_citations": true,
+      "cited_when_answering": true
+    },
+    "checks_passed": true,
+    "judge_score": 5,
+    "judge_reason": "All claims are supported by the cited sources and the summary is clear and concise",
+    "passed": true,
+    "passed_strict": true
+  },
+  "q19:orchestrator": {
+    "checks": {
+      "refusal": false,
+      "expected_terms": true,
+      "no_invalid_citations": true,
+      "cited_when_answering": true
+    },
+    "checks_passed": false,
+    "judge_score": null,
+    "judge_reason": null,
+    "passed": false,
+    "passed_strict": false
+  }
+}

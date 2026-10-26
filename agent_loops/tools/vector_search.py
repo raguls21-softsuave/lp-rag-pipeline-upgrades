@@ -4,10 +4,10 @@ numpy/sklearn/embedding-API dependency) -- this is what turns
 `search_similar_contracts` from naive keyword overlap into an actual
 instance of the "vector memory" technique named in the Week 7 topic list.
 
-For a production system you'd swap this for real embeddings (OpenAI/
-Anthropic/local sentence-transformers) behind the same `VectorIndex`
-interface -- callers (SearchSimilarContractsTool) never see the
-difference, since they only depend on `search(query, top_k)`.
+For a production system you'd swap this for real embeddings (Groq/OpenAI/
+local sentence-transformers) behind the same `VectorIndex` interface --
+callers (SearchSimilarContractsTool) never see the difference, since they
+only depend on `search(query, top_k)`.
 """
 
 from __future__ import annotations

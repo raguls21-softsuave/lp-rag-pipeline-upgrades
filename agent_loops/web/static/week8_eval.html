@@ -98,7 +98,7 @@
 <body>
 
 <header>
-  <a href="/" class="back-link">&larr; Back to Agent Loop Showcase</a>
+  <a href="./" class="back-link">&larr; Back to the contract review agent</a>
   <h1>Week 8 <span>Trajectory Eval</span></h1>
   <div class="subtitle">Task Set F &middot; Agent Failure Modes &amp; Trajectory Evals &mdash; real results from a live run against Groq (openai/gpt-oss-120b)</div>
 </header>
@@ -148,6 +148,8 @@
   <div class="panel">
     <h2>Mitigation applied &amp; regression check <span class="req-tag">Requirement 4 &amp; 5</span></h2>
     <p class="desc">One mitigation was applied to the single worst failure mode found in the before run, then all 10 cases were re-run. Every failure mode's count is reported before vs after, including anything that got worse.</p>
+    <p class="desc"><b>Top failure mode:</b> <code>under_flagging</code> (5 of 10 cases) &mdash; the agent gave its final answer before calling <code>flag_missing_clause</code> for every required clause type that was absent from the contract.<br>
+    <b>The one mitigation (a tighter instruction, nothing else changed):</b> a <i>completeness checklist</i> appended to the system prompt &mdash; "After calling list_required_clause_types you have exactly 5 clause types. Before your final answer, go through all 5 by name; for each, confirm you called get_playbook_clause / search_similar_contracts (present) or flag_missing_clause (absent). If unsure, flag it rather than silently skipping it." Same tools, same step budget, same model &mdash; see <code>reviewers/prompts.py</code> (<code>COMPLETENESS_CHECKLIST</code>) and <code>week8/run_mitigated.py</code>.</p>
     <div class="table-wrap">
       <table id="regressionTable"></table>
     </div>
@@ -335,7 +337,7 @@ function renderRegression() {
 
 async function load() {
   try {
-    const res = await fetch("/api/week8/results");
+    const res = await fetch("api/week8/results");
     if (!res.ok) throw new Error("HTTP " + res.status);
     DATA = await res.json();
     document.getElementById("loading").style.display = "none";

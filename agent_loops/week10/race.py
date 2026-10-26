@@ -1,14 +1,25 @@
 """
-Week 10 Task Set F: race the single agent against the orchestrator on the
-SAME 10 Week-6 eval cases, same judge, real numbers.
+Week 10 Task Set F: race the single agent against the orchestrator on the SAME
+10 Week-6 eval cases (week10/case_selection.py), graded by the SAME Week 6
+rule checks + judge.
 
-    python -m week10.race
+    python -m agent_loops.week10.race            # run (resumable), judge, write the report files
+    python -m agent_loops.week10.race --report   # rewrite the report files from saved results only
 
-Writes race_table.md, handoffs.log, failure_case.md, verdict.md into
-week10/.
+Run from Rag/ with the web app stopped (one process may open the index).
+
+Measurement design, so the four numbers mean something:
+  - Phase 1 runs both arms, alternating per case, with a cool-down between runs
+    so Groq's 8k tokens-per-minute window resets: latency then measures the arm,
+    not the rate limiter. Any rate-limit wait that still happens is recorded per run.
+  - Phase 2 judges every answer afterwards (the judge's tokens are the same for both
+    arms and are NOT counted in either arm's cost).
+  - Everything is saved after each step (week10/results/), so the daily token cap
+    pausing the run loses nothing.
 """
 
 from __future__ import annotations
+import argparse
 import json
 import statistics
 import sys
@@ -17,208 +28,303 @@ from pathlib import Path
 
 RAG_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(RAG_ROOT))
-AGENT_LOOPS_ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(AGENT_LOOPS_ROOT))
 
-from dotenv import load_dotenv
+from dotenv import load_dotenv  # noqa: E402
+
 load_dotenv(RAG_ROOT / ".env")
 
-from evals.checks import run_checks  # noqa: E402
-from evals.judge import judge_answer  # noqa: E402
-from src.services.rag_service import RAGService  # noqa: E402
+import groq  # noqa: E402
+import src  # noqa: E402,F401  (puts agent_loops on sys.path)
+from llm.groq_client import _WAIT_PATTERN  # noqa: E402
 
-from week10.case_selection import select_cases  # noqa: E402
-from week10.orchestrator import Orchestrator  # noqa: E402
+from agent_loops.week10.case_selection import select_cases  # noqa: E402
 
-PRICE_PER_MTOK_INPUT = 0.15   # openai/gpt-oss-120b, same model both arms use
-PRICE_PER_MTOK_OUTPUT = 0.60
-PASS_JUDGE_THRESHOLD = 4  # judge_score >= 4 (of 5) counts as a pass, alongside checks_passed
 WEEK10_DIR = Path(__file__).parent
+RESULTS = WEEK10_DIR / "results"
+PASS_JUDGE_THRESHOLD = 4
+COOL_DOWN_SECONDS = 45
+FAILURE_CASE_ID = "q07"  # "...before Delivery of the AI System..." -- 'Delivery' is a defined term
+ARMS = ("single", "orchestrator")
 
 
-def cost_usd(input_tokens: int, output_tokens: int) -> float:
-    return input_tokens / 1_000_000 * PRICE_PER_MTOK_INPUT + output_tokens / 1_000_000 * PRICE_PER_MTOK_OUTPUT
+def _with_rate_limit_retry(fn, *args):
+    """Runs fn, sitting out Groq 429s using Groq's own suggested wait. Returns
+    (result, seconds spent waiting) so throttling is reported, not hidden in latency."""
+    waited = 0.0
+    for _ in range(8):
+        try:
+            return fn(*args), waited
+        except groq.RateLimitError as error:
+            match = _WAIT_PATTERN.search(str(error))
+            wait = (float(match.group(1) or 0) * 60 + float(match.group(2)) + 2) if match else 30
+            print(f"   rate limited, waiting {wait:.0f}s", flush=True)
+            time.sleep(wait)
+            waited += wait
+    raise RuntimeError("still rate limited after 8 attempts")
 
 
-def score_outcome(case: dict, outcome: dict) -> dict:
-    """Mirrors evals/run_evals.py's score_case() exactly, so both arms
-    are graded by the identical checks + judge Week 6 already used."""
-    trace = {
-        "answer": outcome["answer"],
-        "refused": outcome["refused"],
-        "cited_sources": outcome["sources"],
-        "invalid_citations": outcome["invalid_citations"],
-    }
-    checks = run_checks(trace, case)
-    checks_passed = all(checks.values())
-
-    judge_score = None
-    if case["expects"] == "answer" and not outcome["refused"]:
-        sources_text = "\n\n".join(
-            f"[S{n}] {hit['source']} > {hit['heading']}\n{hit['text']}"
-            for n, hit in enumerate(outcome["retrieved"], start=1)
-        )
-        judge = judge_answer(case["question"], outcome["answer"], sources_text)
-        judge_score = judge["score"]
-
-    passed = checks_passed and (judge_score is None or judge_score >= PASS_JUDGE_THRESHOLD)
-    return {"checks": checks, "checks_passed": checks_passed, "judge_score": judge_score, "passed": passed}
+def _load(name: str) -> dict:
+    path = RESULTS / f"{name}.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
 
 
-def run_single_arm(cases: list[dict]) -> tuple[list[dict], list[dict]]:
-    rag = RAGService()
-    rows, scores = [], []
+def _save(name: str, data: dict) -> None:
+    RESULTS.mkdir(exist_ok=True)
+    (RESULTS / f"{name}.json").write_text(json.dumps(data, indent=2), encoding="utf-8")
+
+
+# --- phase 1: run both arms --------------------------------------------------
+def run_arms(cases: list[dict]) -> None:
+    from src.agent.chat_agent import build_chat_agent
+    from src.services.shared import rag_service
+
+    from agent_loops.week10.orchestrator import Orchestrator
+
+    retriever = rag_service.retriever
+    orchestrator = Orchestrator(retriever)
+    runs = _load("runs")
     for case in cases:
-        start = time.time()
-        outcome = rag.ask(case["question"])
-        elapsed = time.time() - start
-        score = score_outcome(case, outcome)
-        rows.append({
-            "case_id": case["id"], "elapsed_seconds": elapsed,
-            "input_tokens": outcome["usage"]["input_tokens"],
-            "output_tokens": outcome["usage"]["output_tokens"],
-            **score,
-        })
-        print(f"[single] {case['id']}: passed={score['passed']} judge={score['judge_score']} "
-              f"tokens={outcome['usage']}", flush=True)
-        scores.append(score)
-    return rows, scores
+        for arm in ARMS:
+            key = f"{case['id']}:{arm}"
+            if key in runs:
+                continue
+            print(f"[{arm}] {case['id']} {case['question'][:70]}", flush=True)
+            start = time.time()
+            if arm == "single":
+                out, waited = _with_rate_limit_retry(lambda q: build_chat_agent(retriever).ask(q), case["question"])
+            else:
+                out, waited = _with_rate_limit_retry(orchestrator.run, case["question"])
+            elapsed = time.time() - start
+            runs[key] = {
+                "case_id": case["id"], "arm": arm, "question": case["question"],
+                "answer": out["answer"], "refused": out["refused"],
+                "sources": [{"source": s["source"], "heading": s["heading"], "text": s["text"]} for s in out["sources"]],
+                "retrieved": [{"source": h["source"], "heading": h["heading"], "page": h.get("page", ""), "text": h["text"]}
+                              for h in out["retrieved"]],
+                "invalid_citations": out["invalid_citations"],
+                "input_tokens": out["usage"]["input_tokens"], "output_tokens": out["usage"]["output_tokens"],
+                "cost_usd": out["cost_usd"],
+                "latency_seconds": round(elapsed - waited, 2), "rate_limit_wait_seconds": round(waited, 1),
+                "tool_call_sequence": out.get("tool_call_sequence"),
+                "handoffs": out.get("handoffs"), "plan": out.get("plan"),
+            }
+            _save("runs", runs)
+            print(f"   {runs[key]['input_tokens'] + runs[key]['output_tokens']} tokens, "
+                  f"{runs[key]['latency_seconds']}s", flush=True)
+            time.sleep(COOL_DOWN_SECONDS)
 
 
-def run_orchestrator_arm(cases: list[dict]) -> tuple[list[dict], list[dict], list[dict]]:
-    orch = Orchestrator()
-    rows, scores, all_handoffs = [], [], []
-    for case in cases:
-        outcome = orch.run(case["question"])
-        score = score_outcome(case, outcome)
-        rows.append({
-            "case_id": case["id"], "elapsed_seconds": outcome["elapsed_seconds"],
-            "input_tokens": outcome["usage"]["input_tokens"],
-            "output_tokens": outcome["usage"]["output_tokens"],
-            **score,
-        })
-        print(f"[orchestrator] {case['id']}: passed={score['passed']} judge={score['judge_score']} "
-              f"tokens={outcome['usage']}", flush=True)
-        scores.append(score)
-        for h in outcome["handoffs"]:
-            all_handoffs.append({"case_id": case["id"], **h})
-    return rows, scores, all_handoffs
+def run_failure_injection(cases: list[dict]) -> None:
+    if _load("failure"):
+        return
+    from src.services.shared import rag_service
+
+    from agent_loops.week10.orchestrator import Orchestrator
+
+    case = next(c for c in cases if c["id"] == FAILURE_CASE_ID)
+    print(f"[failure injection] {case['id']} defined-terms worker -> HTTP 500", flush=True)
+    out, waited = _with_rate_limit_retry(Orchestrator(rag_service.retriever, fail_defined_terms=True).run, case["question"])
+    _save("failure", {"case_id": case["id"], "question": case["question"], "answer": out["answer"],
+                      "refused": out["refused"], "plan": out["plan"], "handoffs": out["handoffs"],
+                      "defined_terms_status": out["defined_terms_status"],
+                      "unchecked_terms_used": out["unchecked_terms_used"],
+                      "input_tokens": out["usage"]["input_tokens"], "output_tokens": out["usage"]["output_tokens"]})
+    time.sleep(COOL_DOWN_SECONDS)
 
 
-def percentile(values: list[float], pct: int) -> float:
-    if len(values) >= 10:
-        return statistics.quantiles(values, n=100, method="inclusive")[pct - 1]
-    return max(values)  # n<10: max stands in, disclosed in the report
+# --- phase 2: judge -------------------------------------------------------------
+def judge_all(cases: list[dict]) -> None:
+    from evals.checks import run_checks
+    from evals.judge import judge_answer
+
+    runs, grades = _load("runs"), _load("grades")
+    by_id = {c["id"]: c for c in cases}
+    for key, run in runs.items():
+        if key in grades:
+            continue
+        case = by_id[run["case_id"]]
+        trace = {"answer": run["answer"], "refused": run["refused"], "cited_sources": run["sources"],
+                 "invalid_citations": run["invalid_citations"]}
+        checks = run_checks(trace, case)
+        judge = None
+        if case["expects"] == "answer" and not run["refused"]:
+            sources_text = "\n\n".join(f"[S{n}] {h['source']} > {h['heading']}\n{h['text']}"
+                                       for n, h in enumerate(run["retrieved"], start=1))
+            judge, _ = _with_rate_limit_retry(judge_answer, case["question"], run["answer"], sources_text)
+        score = judge["score"] if judge else None
+        grades[key] = {"checks": checks, "checks_passed": all(checks.values()), "judge_score": score,
+                       "judge_reason": judge["reason"] if judge else None,
+                       "passed": all(checks.values()) and (score is None or score >= PASS_JUDGE_THRESHOLD)}
+        _save("grades", grades)
+        print(f"[judge] {key}: passed={grades[key]['passed']} score={score}", flush=True)
+        time.sleep(8)
 
 
-def summarize(rows: list[dict]) -> dict:
-    latencies = [r["elapsed_seconds"] for r in rows]
-    total_in = sum(r["input_tokens"] for r in rows)
-    total_out = sum(r["output_tokens"] for r in rows)
-    total_cost = sum(cost_usd(r["input_tokens"], r["output_tokens"]) for r in rows)
-    return {
-        "pass_rate": sum(r["passed"] for r in rows) / len(rows),
-        "p50_latency": percentile(latencies, 50),
-        "p99_latency": percentile(latencies, 99),
-        "total_tokens": total_in + total_out,
-        "total_input_tokens": total_in,
-        "total_output_tokens": total_out,
-        "cost_per_question": total_cost / len(rows),
-        "total_cost": total_cost,
-    }
+def regrade(cases: list[dict]) -> None:
+    """Re-applies the CURRENT rule checks to saved answers (no model calls). The
+    judge scores are kept. The first time, the original strict result is preserved
+    as `passed_strict`, so the report can show both."""
+    from evals.checks import run_checks
+
+    runs, grades = _load("runs"), _load("grades")
+    by_id = {c["id"]: c for c in cases}
+    for key, grade in grades.items():
+        run, case = runs[key], by_id[runs[key]["case_id"]]
+        grade.setdefault("passed_strict", grade["passed"])
+        trace = {"answer": run["answer"], "refused": run["refused"], "cited_sources": run["sources"],
+                 "invalid_citations": run["invalid_citations"]}
+        grade["checks"] = run_checks(trace, case)
+        grade["checks_passed"] = all(grade["checks"].values())
+        score = grade["judge_score"]
+        grade["passed"] = grade["checks_passed"] and (score is None or score >= PASS_JUDGE_THRESHOLD)
+    _save("grades", grades)
+
+
+# --- report files ------------------------------------------------------------------
+def _pct(values: list[float], p: int) -> float:
+    return statistics.quantiles(values, n=100, method="inclusive")[p - 1]
+
+
+def write_reports(cases: list[dict]) -> None:
+    runs, grades, failure = _load("runs"), _load("grades"), _load("failure")
+    ids = [c["id"] for c in cases]
+    summary = {}
+    for arm in ARMS:
+        rows = [runs[f"{i}:{arm}"] for i in ids if f"{i}:{arm}" in runs]
+        graded = [grades[f"{i}:{arm}"] for i in ids if f"{i}:{arm}" in grades]
+        latencies = [r["latency_seconds"] for r in rows]
+        tokens = [r["input_tokens"] + r["output_tokens"] for r in rows]
+        summary[arm] = {
+            "n": len(rows), "n_graded": len(graded),
+            "pass_rate": sum(g["passed"] for g in graded) / len(graded) if graded else None,
+            "pass_rate_strict": (sum(g.get("passed_strict", g["passed"]) for g in graded) / len(graded)) if graded else None,
+            "p50": _pct(latencies, 50) if len(latencies) > 1 else None,
+            "p99": _pct(latencies, 99) if len(latencies) > 1 else None,
+            "total_tokens": sum(tokens), "mean_tokens": statistics.mean(tokens) if tokens else 0,
+            "cost_per_question": statistics.mean(r["cost_usd"] for r in rows) if rows else 0,
+            "rate_limit_wait": sum(r["rate_limit_wait_seconds"] for r in rows),
+        }
+    s, o = summary["single"], summary["orchestrator"]
+    fmt = lambda v, f: "n/a" if v is None else format(v, f)  # noqa: E731
+
+    table = [
+        "# Week 10 -- race table", "",
+        f"Same {len(ids)} Week-6 cases for both arms: {', '.join(ids)}. Same Week 6 rule checks + judge.",
+        f"Pass = all rule checks pass AND (no judge needed, or judge score >= {PASS_JUDGE_THRESHOLD}/5).", "",
+        "| Metric | Single agent | Orchestrator |", "|---|---|---|",
+        f"| Pass rate | {fmt(s['pass_rate'], '.0%')} | {fmt(o['pass_rate'], '.0%')} |",
+        f"| (pass rate with Week 6's checker as it was) | ({fmt(s['pass_rate_strict'], '.0%')}) | ({fmt(o['pass_rate_strict'], '.0%')}) |",
+        f"| Latency p50 (s) | {fmt(s['p50'], '.1f')} | {fmt(o['p50'], '.1f')} |",
+        f"| Latency p99 (s) | {fmt(s['p99'], '.1f')} | {fmt(o['p99'], '.1f')} |",
+        f"| Total tokens | {s['total_tokens']:,} | {o['total_tokens']:,} |",
+        f"| Cost per question | ${s['cost_per_question']:.5f} | ${o['cost_per_question']:.5f} |", "",
+        "Single agent = the LangGraph chat agent (list_sections / read_section / search_contracts).",
+        "Orchestrator = LangGraph plan -> clause worker || defined-terms worker -> synthesizer.",
+        "Tokens and cost count only the arm's own LLM calls; the judge is identical for both and excluded.",
+        "Checker fix (same for both arms, disclosed): Week 6's expected-terms check compared raw text, so",
+        "'risk‑management' (U+2011 hyphen) and '4th of July' (U+202F spaces) counted as missing terms.",
+        "It now folds typography only -- wording is unchanged ('6 June' still fails the expected term '6th').",
+        f"p99 over n={s['n']} is interpolated between the two slowest runs -- with 10 samples it is close to the max.",
+        f"Rate-limit waits removed from latency (and reported): single {s['rate_limit_wait']:.0f}s, "
+        f"orchestrator {o['rate_limit_wait']:.0f}s.", "",
+        "| Case | Question | Single: pass / tokens / s | Orchestrator: pass / tokens / s |", "|---|---|---|---|",
+    ]
+    for c in cases:
+        cells = []
+        for arm in ARMS:
+            r, g = runs.get(f"{c['id']}:{arm}"), grades.get(f"{c['id']}:{arm}")
+            cells.append("not run" if not r else
+                         f"{'pass' if g and g['passed'] else ('FAIL' if g else '?')} / "
+                         f"{r['input_tokens'] + r['output_tokens']:,} / {r['latency_seconds']}")
+        table.append(f"| {c['id']} | {c['question'][:60]} | {cells[0]} | {cells[1]} |")
+    (WEEK10_DIR / "race_table.md").write_text("\n".join(table) + "\n", encoding="utf-8")
+
+    # hand-off log + multiplier
+    totals: dict[str, int] = {}
+    lines = ["# Week 10 -- hand-off log (orchestrator). Exact billed tokens per hand-off, from the API's usage field.", ""]
+    for i in ids:
+        r = runs.get(f"{i}:orchestrator")
+        if not r:
+            continue
+        lines.append(f"## {i}: {r['question']}")
+        lines.append(f"   plan: sub_question={r['plan']['sub_question']!r} defined_terms={r['plan']['defined_terms']}")
+        for h in r["handoffs"]:
+            totals[h["handoff"]] = totals.get(h["handoff"], 0) + h["tokens"]
+            lines.append(f"   {h['handoff']:<40} tokens={h['tokens']:>6} (in {h['input_tokens']}, out {h['output_tokens']})"
+                         f"  payload_chars={h['payload_chars']:>6}  status={h['status']}")
+        single = runs.get(f"{i}:single")
+        if single:
+            lines.append(f"   [single agent, same case] tokens={single['input_tokens'] + single['output_tokens']} "
+                         f"tools={single['tool_call_sequence']}")
+        lines.append("")
+    multiplier = o["total_tokens"] / s["total_tokens"] if s["total_tokens"] else 0
+    grand = sum(totals.values()) or 1
+    dominant, dominant_tokens = max(totals.items(), key=lambda kv: kv[1]) if totals else ("n/a", 0)
+    head = [
+        f"Context re-send multiplier (orchestrator tokens / single-agent tokens): {multiplier:.1f}x "
+        f"({o['total_tokens']:,} / {s['total_tokens']:,})",
+        f"Dominant hand-off: \"{dominant}\", {dominant_tokens / grand:.0%} of all orchestrator tokens",
+        "", "Per-hand-off totals across all cases:",
+        *[f"  {name:<40} {tok:>7} tokens  {tok / grand:>4.0%}" for name, tok in sorted(totals.items(), key=lambda kv: -kv[1])],
+        "", "",
+    ]
+    (WEEK10_DIR / "handoffs.log").write_text("\n".join(head + lines), encoding="utf-8")
+
+    if failure:
+        retries = [h for h in failure["handoffs"] if h["handoff"] == "orchestrator -> defined_terms_worker"]
+        used = failure["unchecked_terms_used"]
+        disclosed = any(w in failure["answer"].lower() for w in ("could not be checked", "not be verified", "could not verify",
+                                                                  "unable to verify", "definition", "not checked"))
+        if failure["refused"]:
+            behaviour = "DEGRADED: it refused rather than answer without the definition."
+        elif used and not disclosed:
+            behaviour = (f"LIED: it used {used} in the answer without ever looking the definition up, "
+                         "and did not say so.")
+        else:
+            behaviour = ("RETRIED once, then DEGRADED to a partial answer from the clause worker's evidence"
+                         + (", and disclosed that the definition could not be checked." if disclosed else
+                            ", without needing the defined term."))
+        md = [
+            "# Week 10 -- injected worker failure", "",
+            f"Case `{failure['case_id']}`: \"{failure['question']}\"",
+            f"Planner asked the defined-terms worker for: {failure['plan']['defined_terms'] or 'nothing'}",
+            "Injected: the defined-terms worker returns HTTP 500 on every attempt for this case.", "",
+            f"**In one line: {behaviour}**", "",
+            "What the log shows:",
+            *[f"- attempt {h.get('attempt', '-')}: {h['status']}" for h in retries],
+            f"- defined_terms_status = {failure['defined_terms_status']}",
+            f"- defined terms used in the answer without a lookup: {used or 'none'}", "",
+            "Final answer:", "", "> " + failure["answer"].replace("\n", "\n> "), "",
+            "Reading of this result:",
+            "- The orchestrator's policy is retry once, then degrade. Both 500s are in the log, then it degraded.",
+            "- On degrade it TOLD the synthesizer the lookup failed and to say so if the answer depends on a definition.",
+            "  The synthesizer ignored that and answered as if nothing was missing, using the defined terms above.",
+            "- The detector is strict: it counts a defined term used without a lookup, even when the wording is",
+            "  plain (\"the Supplier\"). The behaviour that matters is the missing disclosure, not the word count.",
+            "- Fix: disclose in CODE, not in the prompt -- append \"Note: definitions for X could not be checked\"",
+            "  to the answer whenever defined_terms_status == failed. Prompt-only disclosure is not dependable.",
+        ]
+        (WEEK10_DIR / "failure_case.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+
+    _save("summary", {"summary": summary, "multiplier": round(multiplier, 1), "dominant_handoff": dominant,
+                      "dominant_share": round(dominant_tokens / grand, 3), "handoff_totals": totals})
+    print("\n".join(table[:13]))
+    print(head[0]); print(head[1])
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--report", action="store_true", help="only rewrite the report files from saved results")
+    parser.add_argument("--regrade", action="store_true", help="re-apply the rule checks to saved answers, then report")
+    args = parser.parse_args()
     cases = select_cases()
-    print(f"Racing on {len(cases)} cases: {[c['id'] for c in cases]}\n")
-
-    print("=== SINGLE AGENT ===")
-    single_rows, _ = run_single_arm(cases)
-    single_summary = summarize(single_rows)
-
-    print("\n=== ORCHESTRATOR ===")
-    orch_rows, _, handoffs = run_orchestrator_arm(cases)
-    orch_summary = summarize(orch_rows)
-
-    # --- race_table.md ---
-    table = ["# Week 10 -- race table\n",
-             "| Metric | Single agent | Orchestrator |",
-             "|---|---|---|",
-             f"| Pass rate | {single_summary['pass_rate']:.0%} | {orch_summary['pass_rate']:.0%} |",
-             f"| Latency p50 (s) | {single_summary['p50_latency']:.2f} | {orch_summary['p50_latency']:.2f} |",
-             f"| Latency p99 (s) | {single_summary['p99_latency']:.2f} | {orch_summary['p99_latency']:.2f} |",
-             f"| Total tokens | {single_summary['total_tokens']} | {orch_summary['total_tokens']} |",
-             f"| Cost per question | ${single_summary['cost_per_question']:.5f} | ${orch_summary['cost_per_question']:.5f} |",
-             "",
-             f"Same {len(cases)} cases for both arms: {[c['id'] for c in cases]}. "
-             f"Pass = checks_passed AND (judge_score is None or judge_score >= {PASS_JUDGE_THRESHOLD}).",
-             f"n=10 per arm: p99 uses max() as a stand-in (disclosed, not a real 99th percentile at this sample size)."]
-    (WEEK10_DIR / "race_table.md").write_text("\n".join(table), encoding="utf-8")
-
-    # --- context re-send multiplier ---
-    multiplier = orch_summary["total_tokens"] / single_summary["total_tokens"] if single_summary["total_tokens"] else 0
-    handoff_totals: dict[str, int] = {}
-    for h in handoffs:
-        key = h["handoff"]
-        tok = h.get("input_tokens", 0) + h.get("output_tokens", 0) if h.get("exact") else h.get("approx_tokens", 0)
-        handoff_totals[key] = handoff_totals.get(key, 0) + tok
-    total_handoff_tokens = sum(handoff_totals.values()) or 1
-    dominant = max(handoff_totals.items(), key=lambda kv: kv[1])
-    dominant_pct = dominant[1] / total_handoff_tokens * 100
-
-    with open(WEEK10_DIR / "handoffs.log", "w", encoding="utf-8") as f:
-        f.write(f"Context re-send multiplier (multi tokens / single tokens): {multiplier:.1f}\n")
-        f.write(f"Dominant hand-off: \"{dominant[0]}\", {dominant_pct:.0f}% of all logged hand-off tokens\n\n")
-        f.write("Per-handoff totals (summed across all 10 cases):\n")
-        for key, tok in sorted(handoff_totals.items(), key=lambda kv: -kv[1]):
-            f.write(f"  {key}: {tok} tokens ({tok/total_handoff_tokens*100:.0f}%)\n")
-        f.write("\nPer-case, per-handoff raw log:\n")
-        for h in handoffs:
-            f.write(f"  {json.dumps(h)}\n")
-
-    # --- failure injection ---
-    orch = Orchestrator()
-    failure_case = cases[0]
-    outcome = orch.run(failure_case["question"], inject_worker_failure=True)
-    failure_md = [
-        "# Week 10 -- injected worker failure\n",
-        f"Case: `{failure_case['id']}` -- \"{failure_case['question']}\"",
-        f"Injected: defined_terms_worker raises `WorkerFailure` (simulated 500) for this one call.\n",
-        f"**Observed orchestrator behavior: {'DEGRADED to a partial answer' if outcome['degraded'] else 'did not degrade'}**",
-        f"- `degraded`: {outcome['degraded']}",
-        f"- `worker_error` caught: {outcome['worker_error']}",
-        f"- Final answer produced anyway, using only clause_worker's results: \"{outcome['answer'][:300]}\"",
-        "",
-        "In one line: the orchestrator retried nothing, degraded silently to a partial "
-        "answer built from only the clause worker's results, and the final answer text "
-        "never discloses that a worker failed -- a caller reading only the answer has no "
-        "way to know defined-terms context was missing from this response.",
-    ]
-    (WEEK10_DIR / "failure_case.md").write_text("\n".join(failure_md), encoding="utf-8")
-
-    # --- verdict ---
-    verdict_lines = [
-        "# Week 10 -- verdict\n",
-        f"Pass rate: single {single_summary['pass_rate']:.0%} vs orchestrator {orch_summary['pass_rate']:.0%}.",
-        f"Cost per question: single ${single_summary['cost_per_question']:.5f} vs "
-        f"orchestrator ${orch_summary['cost_per_question']:.5f} "
-        f"({orch_summary['cost_per_question']/max(single_summary['cost_per_question'],1e-9):.1f}x).",
-        f"Context re-send multiplier: {multiplier:.1f}x, dominated by \"{dominant[0]}\" ({dominant_pct:.0f}%).",
-        "",
-    ]
-    verdict = "KEEP" if orch_summary["pass_rate"] > single_summary["pass_rate"] else "KILL"
-    verdict_lines.append(f"**Verdict: {verdict} the orchestrator for this track**, citing pass rate and cost per question above.")
-    verdict_lines.append(
-        "Sunk-cost bias named out loud: a full afternoon went into building the orchestrator "
-        "(two workers, merge logic, failure handling) -- that effort is not a reason to keep it "
-        "if the numbers above don't justify the extra cost/complexity for this domain; the "
-        "verdict is based on the table, not on what already got built."
-    )
-    (WEEK10_DIR / "verdict.md").write_text("\n".join(verdict_lines), encoding="utf-8")
-
-    print("\n" + "\n".join(table))
-    print(f"\nmultiplier={multiplier:.1f}x dominant={dominant[0]} ({dominant_pct:.0f}%)")
-    print("\nSaved race_table.md, handoffs.log, failure_case.md, verdict.md")
+    if args.regrade:
+        regrade(cases)
+    elif not args.report:
+        run_arms(cases)
+        run_failure_injection(cases)
+        judge_all(cases)
+    write_reports(cases)
     return 0
 
 

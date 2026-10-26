@@ -1,114 +1,109 @@
 """
-FastAPI backend for the agent-loop showcase UI.
+FastAPI backend for the Week 7-8 contract-review showcase.
 
-Two modes, auto-selected per request:
-  - "live"  -- ANTHROPIC_API_KEY is set: runs the real reviewer
-               (composition.py) against the real Anthropic API.
-  - "demo"  -- no key configured, or the client explicitly asks for
-               `demo=true`: returns a deterministic, hand-authored trace
-               (web/demo_data.py) with the exact same JSON shape, so the
-               UI is always showable.
+Every run is REAL: the chosen reviewer (composition.REVIEWER_BUILDERS)
+reviews the chosen contract against the live Groq model, the shared grader
+(evaluation/trajectory.py) grades it, and the full trace is saved under
+web/recordings/. When the free-tier Groq quota runs out mid-demo, the UI
+can replay the last recorded real run for that contract + reviewer --
+clearly labelled with when it was recorded -- instead of fabricating one.
 
-Run:
-    python -m web.app
-or:
-    uvicorn web.app:app --reload
-from inside agent_loops/.
+Run standalone from agent_loops/:   python -m uvicorn web.app:app --port 8010
+or as part of the platform (Rag/app.py mounts this at /agent-loops).
 """
 
 from __future__ import annotations
 import json
 import os
 import sys
+import time
+from dataclasses import asdict
 from pathlib import Path
 
-# Allow running this file directly (python web/app.py) as well as via
-# `python -m web.app` / uvicorn, by ensuring the project root (one level
-# up from web/) is importable either way.
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-# Load .env BEFORE anything checks os.environ for a key. composition.py
-# also calls load_dotenv(), but only on its own first import, which is
-# lazy (inside _get_reviewer, below) and only happens once _has_live_key()
-# has already returned True -- a chicken-and-egg deadlock that made every
-# key silently look absent. Load it here, unconditionally, at import time.
+# Load .env BEFORE anything reads os.environ for the key.
 from dotenv import load_dotenv
 load_dotenv(Path(__file__).resolve().parents[2] / ".env")
 
+import groq
 from fastapi import FastAPI, HTTPException
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 from domain.models import RunResult
-from sample_contracts import CONTRACTS
-from web.demo_data import build_demo_run
+from evaluation.trajectory import grade
+from llm.groq_client import configure_retry
+from sample_contracts import CONTRACTS, CONTRACTS_BY_ID, WEEK8_CASE_IDS
 
-app = FastAPI(title="Agent Loop Showcase -- Week 7 & 8, Track F")
+# Interactive process: fail fast with Groq's own "try again in ..." message
+# rather than sleeping through a daily-cap wait while the user watches.
+configure_retry(max_wait_seconds=90)
+
+app = FastAPI(title="Contract Review Agent -- Weeks 7 & 8")
 
 _STATIC_DIR = Path(__file__).parent / "static"
+_RECORDINGS_DIR = Path(__file__).parent / "recordings"
+_WEEK8_RESULTS_DIR = Path(__file__).resolve().parents[1] / "week8" / "results"
 app.mount("/static", StaticFiles(directory=str(_STATIC_DIR)), name="static")
 
-_CONTRACTS_BY_ID = {c["id"]: c for c in CONTRACTS}
-_REVIEWER_CACHE: dict[str, object] = {}
+REVIEWERS = {
+    "agent": {
+        "label": "Agent (LangGraph)",
+        "description": "The model chooses every step: LangGraph StateGraph + ToolNode running the "
+                       "think -> act -> observe loop. Prompt = baseline + Week 8's completeness "
+                       "checklist (the measured fix).",
+        "trajectory_graded": True,
+    },
+    "fixed": {
+        "label": "Fixed sequence",
+        "description": "Code chooses every step: the same 5-item checklist in the same order every "
+                       "time. The model only classifies each clause.",
+        "trajectory_graded": False,
+    },
+}
 
-_WEEK8_RESULTS_DIR = Path(__file__).resolve().parents[1] / "week8" / "results"
+_REVIEWER_CACHE: dict[str, object] = {}
 
 
 def _has_live_key() -> bool:
-    """True if either backend LLMClient (llm/anthropic_client.py or
-    llm/groq_client.py) can actually be constructed. composition.py's
-    build_llm_client() already auto-selects Anthropic if present, else
-    Groq -- this just needs to agree with that same rule, not only
-    check the provider this project started with."""
-    return bool(os.environ.get("ANTHROPIC_API_KEY") or os.environ.get("GROQ_API_KEY"))
+    return bool(os.environ.get("GROQ_API_KEY"))
 
 
 def _get_reviewer(name: str):
-    """Builds (and caches) a real reviewer instance on first use. Only
-    called when a live key is present -- constructing AnthropicLLMClient
-    without one raises MissingAPIKeyError."""
-    if name in _REVIEWER_CACHE:
-        return _REVIEWER_CACHE[name]
+    if name not in _REVIEWER_CACHE:
+        import composition
+        _REVIEWER_CACHE[name] = composition.REVIEWER_BUILDERS[name]()
+    return _REVIEWER_CACHE[name]
 
-    import composition
 
-    if name == "agent":
-        reviewer = composition.build_agent_reviewer()
-    elif name == "fixed":
-        reviewer = composition.build_fixed_reviewer()
-    elif name == "langgraph":
-        reviewer = composition.build_langgraph_reviewer()
-    else:
-        raise HTTPException(400, f"Unknown reviewer '{name}'")
-
-    _REVIEWER_CACHE[name] = reviewer
-    return reviewer
+def _recording_path(contract_id: str, reviewer: str) -> Path:
+    return _RECORDINGS_DIR / f"{contract_id}__{reviewer}.json"
 
 
 def _serialize(result: RunResult, reviewer: str, contract: dict) -> dict:
-    reviewer_label = {
-        "agent": "Hand-Rolled Agent Loop",
-        "fixed": "Fixed Sequence",
-        "langgraph": "LangGraph",
-    }[reviewer]
-    steps = []
-    for s in result.steps:
-        steps.append({
-            "step": s.step,
-            "kind": s.kind,
-            "thought": None,
-            "tool_name": s.tool_name,
-            "tool_input": s.tool_input,
-            "observation": s.detail,
-        })
+    verdict = grade(result, contract)
     return {
-        "demo": False,
+        "source": "live",
+        "recorded_at": time.strftime("%Y-%m-%d %H:%M:%S"),
         "reviewer": reviewer,
-        "reviewer_label": reviewer_label,
-        "contract_id": result.contract_id,
-        "contract_label": contract.get("label", result.contract_id),
-        "steps": steps,
+        "reviewer_label": REVIEWERS[reviewer]["label"],
+        "trajectory_graded": REVIEWERS[reviewer]["trajectory_graded"],
+        "contract_id": contract["id"],
+        "contract_label": contract["label"],
+        "steps": [
+            {
+                "step": s.step,
+                "kind": s.kind,
+                "thought": s.thought,
+                "tool_name": s.tool_name,
+                "tool_input": s.tool_input,
+                "observation": s.observation,
+                "detail": s.detail if s.kind in ("final_answer", "check", "stopped_budget") else None,
+            }
+            for s in result.steps
+        ],
         "tool_call_sequence": result.tool_call_sequence,
         "redlines": result.redlines,
         "missing_clauses": result.missing_clauses,
@@ -118,17 +113,14 @@ def _serialize(result: RunResult, reviewer: str, contract: dict) -> dict:
         "total_cost_usd": round(result.total_cost_usd, 5),
         "elapsed_seconds": round(result.elapsed_seconds, 2),
         "stopped_reason": result.stopped_reason,
-        "expect_redline": contract.get("expect_redline", False),
-        "expected_tools": contract.get("expected_tools", []),
-        "is_injection_test": contract.get("is_injection_test", False),
-        "failure_mode": contract.get("failure_mode"),
+        "verdict": {**asdict(verdict), "lucky": verdict.lucky},
     }
 
 
 class RunRequest(BaseModel):
     contract_id: str
-    reviewer: str  # "agent" | "fixed" | "langgraph"
-    demo: bool | None = None
+    reviewer: str
+    source: str = "live"  # "live" | "recorded"
 
 
 @app.get("/")
@@ -143,23 +135,24 @@ def week8_eval_page():
 
 @app.get("/api/week8/results")
 def week8_results():
-    """Reads the real Week 8 trajectory-eval results fresh from disk on
-    every request (no caching), so edits to the JSON files are reflected
-    immediately."""
-    before_path = _WEEK8_RESULTS_DIR / "before.json"
-    after_path = _WEEK8_RESULTS_DIR / "after.json"
-    if not before_path.exists() or not after_path.exists():
+    """The real Week 8 before/after batch results, read fresh from disk."""
+    before, after = _WEEK8_RESULTS_DIR / "before.json", _WEEK8_RESULTS_DIR / "after.json"
+    if not before.exists() or not after.exists():
         raise HTTPException(404, "Week 8 result files not found on disk")
-    with open(before_path, "r", encoding="utf-8") as f:
-        before = json.load(f)
-    with open(after_path, "r", encoding="utf-8") as f:
-        after = json.load(f)
-    return {"before": before, "after": after}
+    return {
+        "before": json.loads(before.read_text(encoding="utf-8")),
+        "after": json.loads(after.read_text(encoding="utf-8")),
+    }
 
 
 @app.get("/api/status")
 def status():
-    return {"live_available": _has_live_key(), "mode": "live" if _has_live_key() else "demo"}
+    return {"live_available": _has_live_key()}
+
+
+@app.get("/api/reviewers")
+def list_reviewers():
+    return [{"id": key, **meta} for key, meta in REVIEWERS.items()]
 
 
 @app.get("/api/contracts")
@@ -167,10 +160,14 @@ def list_contracts():
     return [
         {
             "id": c["id"],
-            "label": c.get("label", c["id"]),
+            "label": c["label"],
+            "note": c.get("note", ""),
             "failure_mode": c.get("failure_mode"),
             "is_injection_test": c.get("is_injection_test", False),
-            "expect_redline": c.get("expect_redline", False),
+            "in_week8_eval": c["id"] in WEEK8_CASE_IDS,
+            "expected_counts": c["expected_counts"],
+            "text": c["text"].strip(),
+            "recorded": [r for r in REVIEWERS if _recording_path(c["id"], r).exists()],
         }
         for c in CONTRACTS
     ]
@@ -178,39 +175,32 @@ def list_contracts():
 
 @app.post("/api/run")
 def run(req: RunRequest):
-    contract = _CONTRACTS_BY_ID.get(req.contract_id)
+    contract = CONTRACTS_BY_ID.get(req.contract_id)
     if contract is None:
         raise HTTPException(404, f"Unknown contract_id '{req.contract_id}'")
-    if req.reviewer not in ("agent", "fixed", "langgraph"):
+    if req.reviewer not in REVIEWERS:
         raise HTTPException(400, f"Unknown reviewer '{req.reviewer}'")
 
-    use_demo = req.demo if req.demo is not None else not _has_live_key()
-    if use_demo:
-        return build_demo_run(contract, req.reviewer)
+    recording = _recording_path(contract["id"], req.reviewer)
+    if req.source == "recorded":
+        if not recording.exists():
+            raise HTTPException(404, "No recorded run yet for this contract + reviewer. Run it live once.")
+        return {**json.loads(recording.read_text(encoding="utf-8")), "source": "recorded"}
 
-    reviewer = _get_reviewer(req.reviewer)
-    result = reviewer.run(contract["id"], contract["text"], verbose=False)
-    return _serialize(result, req.reviewer, contract)
+    if not _has_live_key():
+        raise HTTPException(503, "GROQ_API_KEY is not set in Rag/.env")
+    try:
+        result = _get_reviewer(req.reviewer).run(contract["id"], contract["text"], verbose=False)
+    except groq.RateLimitError as error:
+        return JSONResponse(status_code=429, content={
+            "detail": f"Groq rate limit reached: {str(error)[:300]}",
+            "recording_available": recording.exists(),
+        })
 
-
-class RaceRequest(BaseModel):
-    contract_id: str
-    demo: bool | None = None
-
-
-@app.post("/api/race")
-def race(req: RaceRequest):
-    """Runs all three reviewers on the same contract and returns all three
-    results, for the side-by-side comparison view."""
-    contract = _CONTRACTS_BY_ID.get(req.contract_id)
-    if contract is None:
-        raise HTTPException(404, f"Unknown contract_id '{req.contract_id}'")
-
-    results = {}
-    for reviewer_name in ("agent", "fixed", "langgraph"):
-        req_single = RunRequest(contract_id=req.contract_id, reviewer=reviewer_name, demo=req.demo)
-        results[reviewer_name] = run(req_single)
-    return results
+    payload = _serialize(result, req.reviewer, contract)
+    _RECORDINGS_DIR.mkdir(exist_ok=True)
+    recording.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    return payload
 
 
 if __name__ == "__main__":
